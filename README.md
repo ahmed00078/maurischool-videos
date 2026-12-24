@@ -9,6 +9,7 @@ from that kit, not from zero.
 
 | Video | What it is | Published files |
 |---|---|---|
+| [`diary-01`](src/videos/diary-01) | « Le journal de Mme Fatimetou », ép. 1 « Les bavards » (planned for January 2027): the teacher steps out for two minutes and Amadou writes the talkers on the board; whoever protests, defends or says « chut » is written, faster and faster, 26 names, until he shouts « SILENCE ! » and has to write his own. She reads the board: « Parfait. L’appel est fait. », marks the one missing name absent on her register (the current design, tap the absent only), Yahya runs in, glad not to be on the list, and Amadou adds him: 28 names, 28 present. Closes on her diary, « Journée tout à fait normale. », whose page turns onto frame 0. Nobody is punished, the teacher is never the joke. No voice, loops | FR and AR (40.5 s), cover on frame 0 |
 | [`tour-2026`](src/videos/tour-2026) | « MauriSchool en 10 points », the presentation sent to schools (October 2026), **landscape**: a cold open on a payment reaching the parent's phone, ten numbered chapters in three acts each announced by a card (your money: fees and receipts, finance, payroll; your classes: attendance, grades, report cards, timetable; your families: announcements, the parent's app), the director's dashboard where it all lands, « Et aussi… » and the offer of a demonstration. Each chapter lists its steps beside a phone whose screen stays veiled; only the section a step is about is sharp, lifted out and enlarged. It follows one pupil, Khadi (`data.ts`). Written for a narrator (`briefs/tour-2026-voix.md`); complete without one | FR and AR (2 min 53 before the voice), `out/tour-2026/MauriSchool-10-points-FR/AR.mp4` |
 | [`groupe-01`](src/videos/groupe-01) | « Le groupe des parents » (class announcements, mid-October 2026): opens on a found clip (« Quand tu ouvres le groupe des parents… », boxes falling out of a container), then 312 unread in the parents' group; on Tuesday night the director's « Composition de maths jeudi » flies past in the flood (six frames, sharp on a paused frame); on Thursday Sidi asks « c'est la compo aujourd'hui ?! » and Papa finds it, two days late. VHS rewind: the director sends one MauriSchool announcement to 5e A (78 recipients), Papa's lock screen shows it at 18:04, and on Wednesday night they revise while the phone lies face down. Generic chat app, never WhatsApp's. No voice, loops | FR and AR (29.5 s), cover on frame 0; `Groupe01-Gag-FR/AR` with the optional gag |
 | [`chevre-02`](src/videos/chevre-02) | « La chèvre a encore frappé », ép. 2 « La copie » (the first tests, end of October 2026): frame 0 is the cover, the goat chewing Sidi's test with the red 17/20 readable; a slow-motion replay (« RALENTI ») of her taking it from his hands; a « dun, dun, DUN » zoom on his face, « Papa ne le saura jamais. »; indoors, Papa's phone buzzes, « Note publiée — Sidi Ould Mocktar », and the inbox shows « 17/20 en Mathématiques » under a loupe; she fails to get the phone: Chèvre 0 – 2 MauriSchool. The end card asks the audience to name her. No voice, loops | FR and AR (24 s), cover on frame 0 |
@@ -54,7 +55,7 @@ src/
     formats.ts                PORTRAIT 1080×1920, LANDSCAPE 1920×1080
     wide.tsx                  the landscape stage: text on the reading side, the phone on the other; Veiled (a screen blurred and washed out
                               but for one Rect) and Lift (that section on a card of its own, enlarged)
-    Kit.tsx, compositions.tsx the kit on its own, to check screens against the real app (KitCast, KitInbox, KitChat, KitAnnounce and the rooms too)
+    Kit.tsx, compositions.tsx the kit on its own, to check screens against the real app (KitCast, KitDiary, KitInbox, KitChat, KitAnnounce and the rooms too)
     ui/
       appkit.tsx              the app's components: cards, stat tiles, alerts, tab bar, header…
       screens.tsx             director home, finance dashboard
@@ -62,8 +63,10 @@ src/
       admin.tsx               the director's timetable (and its blocking-conflict alert), the teachers' payroll, the term closing hub (and « Publier les bulletins ? »)
       documents.tsx           the school's documents in the layout printed since October 2026: the report card (A4, bilingual, the school's
                               colour, frame and watermark) and the payment receipt (A5)
-      teacher.tsx             the teacher's workspace: register (current design), grade entry, confirm dialog, toast, tab bar
-      Chalkboard.tsx          a classroom board, chalk that writes itself in the reading direction, the eraser
+      teacher.tsx             the teacher's workspace: register (RegisterSheetScreen: as the app has it since November 2026, only the
+                              absent are tapped; RegisterScreen: the design before it), grade entry, confirm dialog, toast, tab bar
+      Chalkboard.tsx          a classroom board (filling the frame, or WallBoard hanging on a wall), chalk that writes itself in the
+                              reading direction, the eraser
       desk.tsx                a desk at night: the wooden top, a lamp and its light, a glass of atay, a hand writing with a red pen
       Device.tsx              the phone (neutral: punch-hole, 08:15 status bar or `time`), its back, a phone that turns face down
       inbox.tsx               the notification centre, where sensitive values show (the lock screen hides them)
@@ -93,6 +96,11 @@ src/
                               replay, the drama zoom, the loupe, the end card), and the assembler (episode.tsx)
     moments/                  the cast at work, for the feed and for Reels: the director's office at 10:24 and the teacher's
                               register (before/after), as 4:5 stills and 9:16 loops (`Moments-*`); social/ renders the stills
+    diary/                    the « Le journal de Mme Fatimetou » series: its words and episodes (series.ts), the class (cast.tsx:
+                              the teacher and her diary, Amadou the class rep, Yahya, Coumba, Mariem, Sidi, the director, the guard…),
+                              the classroom, its camera, bubbles and list of names on the board (stage.tsx: staged once in French
+                              order, mirrored in Arabic), the tag and the diary page that closes every episode (marks.tsx), the
+                              assembler (episode.tsx)
   videos/<video>/
     compositions.tsx          this video's compositions, in a <Folder> named after it
     timeline.json             scenes, their length in beats, the transition after each
@@ -100,7 +108,7 @@ src/
     voice.<lang>.json         written by scripts/fit-voice.mjs — don't edit by hand
     copy.ts, scenes/…         the video's own words and scenes
 public/
-  shared/                     Ionicons font, sound effects (make-sfx.mjs, make-classroom-sfx.mjs, make-lineup-sfx.mjs, make-goat-sfx.mjs, make-chat-sfx.mjs, make-chevre-sfx.mjs)
+  shared/                     Ionicons font, sound effects (make-sfx.mjs, make-classroom-sfx.mjs, make-lineup-sfx.mjs, make-goat-sfx.mjs, make-chat-sfx.mjs, make-chevre-sfx.mjs, make-diary-sfx.mjs)
   <video>/                    that video's voices, music, mixes
 social/                       the feed posts (HTML → PNG), on the same cast and the app's real captures: see social/README.md
 scripts/                      generic tools (take the video's name)
@@ -164,6 +172,13 @@ the goal's scene and beat, where the score comes to), and its score with `script
 (every episode opens on the goat's motif). Every proof holds still long enough to read: the camera
 arrives, then stops 2 to 2.5 s, the key figure about 90 px tall (`Loupe` when it is smaller); the
 headline never changes during a hold (`briefs/chevre-02-copie.md`, section 3).
+
+**Make an episode of « Le journal de Mme Fatimetou »:** add it to `EPISODES` in
+`shared/diary/series.ts`, stage its scenes from `shared/diary/cast.tsx` and `stage.tsx` (coordinates in
+the French order; Arabic mirrors by itself), close on `DiaryPage` and turn it onto
+`<FirstFrame scene={…}/>` of the first scene (`diary-01/scenes/Diary.tsx`), and assemble it with
+`makeDiaryEpisode`. The teacher is calm and dignified, the pupils are never humiliated or punished, and
+the last line is always the same.
 
 **Show one section of a screen, not the screen** (videos for schools: a competitor must not be able
 to copy the app from the footage). Put the screen in `<Veiled windows={[{ rect }]}>` inside the
