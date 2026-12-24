@@ -15,8 +15,8 @@ export const DiaryScene: React.FC = () => {
   const { f } = useClock();
   const b = useBeat();
   const { rtl } = useLang();
-  const turnAt = b(9.3);
-  const t = tween(f, [turnAt, b(10)], [0, 1], (x) => x * x * (3 - 2 * x));
+  const turnAt = b(8.3);
+  const t = tween(f, [turnAt, b(9)], [0, 1], (x) => x * x * (3 - 2 * x));
   return (
     <AbsoluteFill style={{ perspective: 2600, overflow: 'hidden' }}>
       {t > 0 ? (
@@ -29,13 +29,13 @@ export const DiaryScene: React.FC = () => {
         <DiaryPage
           at={0}
           lines={[
-            { text: DIARY[0], at: b(1), dur: 9 },
-            { text: DIARY[1], at: b(1.9), dur: 20 },
-            { text: DIARY[2], at: b(3.4), dur: 10 },
+            { text: DIARY[0], at: b(0.5), dur: 9 },
+            { text: DIARY[1], at: b(1.2), dur: 18 },
+            { text: DIARY[2], at: b(2.5), dur: 9 },
           ]}
-          verdict={{ at: b(4.5), dur: 22 }}
-          logo={b(6.2)}
-          sketch={{ at: b(6.1), dur: 32, strokes: SKETCH }}
+          verdict={{ at: b(3.3), dur: 22 }}
+          logo={b(5)}
+          sketch={{ at: b(4.9), dur: 32, strokes: SKETCH }}
         />
         <AbsoluteFill style={{ background: 'linear-gradient(90deg, rgba(40,25,5,0.5), rgba(40,25,5,0))', opacity: t, scale: rtl ? '-1 1' : undefined }} />
       </AbsoluteFill>

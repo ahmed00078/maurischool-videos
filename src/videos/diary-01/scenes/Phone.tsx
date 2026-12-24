@@ -49,39 +49,39 @@ export const RegisterScene: React.FC = () => {
   const b = useBeat();
   const bi = useBi();
   const { lang, rtl } = useLang();
-  const tapAt = b(3.1);
+  const tapAt = b(2.5);
   const rise = spring({ frame: f + 2, fps, config: { damping: 17, stiffness: 130 } });
-  const scroll = tween(f, [b(0.9), b(1.9)], [0, SCROLL], EASE_IN_OUT);
+  const scroll = tween(f, [b(0.5), b(1.4)], [0, SCROLL], EASE_IN_OUT);
   const absent = sheetSegmentAt(ROW, 'absent', SCROLL, rtl);
-  const banner = spring({ frame: f - b(3.5), fps, config: { damping: 15, stiffness: 170 } });
+  const banner = spring({ frame: f - b(2.8), fps, config: { damping: 15, stiffness: 170 } });
   // Her finger is on its way to « Valider » when the door bangs.
-  const bang = b(6.55);
+  const bang = b(5.6);
   const shake = f >= bang ? 8 : 0;
   return (
     <AbsoluteFill style={{ background: '#eadfc6', overflow: 'hidden' }}>
       <Behind />
       <AbsoluteFill style={{ translate: shake ? `${Math.sin(f * 2.3) * shake}px ${Math.cos(f * 1.9) * shake}px` : undefined }}>
-        <CameraPath move={16} shots={[{ at: 0, zoom: 1, focus: [540, 960] }, useClose(b(2.8))]}>
+        <CameraPath move={16} shots={[{ at: 0, zoom: 1, focus: [540, 960] }, useClose(b(2.2))]}>
           <PhoneRig pose={{ ...PHONE, y: PHONE.y! + (1 - rise) * 1500, rz: (1 - rise) * (rtl ? -8 : 8) }}>
             <Device time="08:07">
               <RegisterSheetScreen klass={DIARY_CLASS} marks={{ [ROW]: f >= tapAt ? 'absent' : undefined }} scroll={scroll} />
               <Tap x={absent[0]} y={absent[1]} at={tapAt} size={74} />
-              {f > b(5.7) ? <Hover from={[absent[0], absent[1] + 40]} to={[SHEET_VALIDATE[0], SHEET_VALIDATE[1] - 34]} at={b(5.7)} until={bang} /> : null}
+              {f > b(4.8) ? <Hover from={[absent[0], absent[1] + 40]} to={[SHEET_VALIDATE[0], SHEET_VALIDATE[1] - 34]} at={b(4.8)} until={bang} /> : null}
             </Device>
           </PhoneRig>
         </CameraPath>
       </AbsoluteFill>
       <Vignette strength={0.2} />
       <Top style={{ top: 250 }}>
-        <div style={{ background: NILA, borderRadius: 34, padding: rtl ? '6px 44px 16px' : '22px 44px 26px', opacity: f < b(3.5) ? 0 : Math.min(1, banner * 1.4), scale: String(0.8 + 0.2 * banner), boxShadow: '0 14px 0 rgba(20,24,70,0.25)' }}>
-          <Headline text={bi(COPY.missing)} at={b(3.5)} size={lang === 'ar' ? 64 : 70} color="#ffffff" accent={YELLOW} />
+        <div style={{ background: NILA, borderRadius: 34, padding: rtl ? '6px 44px 16px' : '22px 44px 26px', opacity: f < b(2.8) ? 0 : Math.min(1, banner * 1.4), scale: String(0.8 + 0.2 * banner), boxShadow: '0 14px 0 rgba(20,24,70,0.25)' }}>
+          <Headline text={bi(COPY.missing)} at={b(2.8)} size={lang === 'ar' ? 64 : 70} color="#ffffff" accent={YELLOW} />
         </div>
       </Top>
       <Sfx at={0} name="soft-whoosh" volume={0.5} />
-      <Sfx at={b(0.9)} name="flick" volume={0.5} />
+      <Sfx at={b(0.5)} name="flick" volume={0.5} />
       <Sfx at={tapAt} name="mouse-click" volume={0.6} />
-      <Sfx at={b(3.5)} name="pop" volume={0.4} />
-      <Sfx at={b(5.4)} name="run" volume={0.7} />
+      <Sfx at={b(2.8)} name="pop" volume={0.4} />
+      <Sfx at={b(4.4)} name="run" volume={0.7} />
     </AbsoluteFill>
   );
 };
@@ -115,8 +115,8 @@ export const PresentScene: React.FC = () => {
   const b = useBeat();
   const bi = useBi();
   const { rtl } = useLang();
-  const tapAt = b(0.7);
-  const press = b(2);
+  const tapAt = b(0.45);
+  const press = b(1.2);
   const sent = press + 5;
   const seg = sheetSegmentAt(ROW, 'present', SCROLL, rtl);
   const total = DIARY_CLASS.roster.length;
@@ -125,7 +125,7 @@ export const PresentScene: React.FC = () => {
   return (
     <AbsoluteFill style={{ background: '#eadfc6', overflow: 'hidden' }}>
       <Behind />
-      <CameraPath move={13} shots={[useClose(0), { ...useClose(0), at: b(2.3) }, { at: b(3.2), zoom: ZOOM, focus: [540, toastY], to: [rtl ? 494 : 506, 560] }]}>
+      <CameraPath move={13} shots={[useClose(0), { ...useClose(0), at: b(1.3) }, { at: b(1.95), zoom: ZOOM, focus: [540, toastY], to: [rtl ? 494 : 506, 560] }]}>
         <PhoneRig pose={PHONE}>
           <Device time="08:08">
             <RegisterSheetScreen klass={DIARY_CLASS} marks={{ [ROW]: f >= tapAt ? 'present' : 'absent' }} validated={f >= press + 2} saved={f >= sent + 2} press={pressed} scroll={SCROLL} />

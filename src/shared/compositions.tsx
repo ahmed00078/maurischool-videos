@@ -6,7 +6,6 @@ import { KitAdmin } from './KitAdmin';
 import { KitAnnounce, KitRoom } from './KitAnnounce';
 import { KitCast } from './KitCast';
 import { KitChat } from './KitChat';
-import { KitDiary } from './KitDiary';
 import { KitFees } from './KitFees';
 import { KitFiguresCompositions } from './KitFigures';
 import { KitGoat, KitGoatClose } from './KitGoat';
@@ -33,7 +32,6 @@ export const KitCompositions: React.FC = () => (
       <Composition key={k.id} id={k.id} component={Kit} {...PORTRAIT} fps={FPS} durationInFrames={90} defaultProps={k.props} />
     ))}
     <Composition id="Kit-Cast" component={KitCast} {...PORTRAIT} fps={FPS} durationInFrames={90} defaultProps={{ lang: 'fr' as const }} />
-    <Composition id="Kit-Diary" component={KitDiary} {...PORTRAIT} fps={FPS} durationInFrames={90} defaultProps={{ lang: 'fr' as const }} />
     <Composition id="Kit-Inbox-FR" component={KitInbox} {...PORTRAIT} fps={FPS} durationInFrames={90} defaultProps={{ lang: 'fr' as const }} />
     <Composition id="Kit-Inbox-AR" component={KitInbox} {...PORTRAIT} fps={FPS} durationInFrames={90} defaultProps={{ lang: 'ar' as const }} />
     {/* TEMPORARY: before/after of the goat's redraw, delete with KitGoatCompare.tsx */}

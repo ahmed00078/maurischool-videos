@@ -6,7 +6,6 @@ import type { Bi, Lang } from '../lang';
 import { useBi, useLang } from '../lang';
 import { clamp, tween } from '../tokens';
 import { CHALK, ChalkLine, WallBoard } from '../ui/Chalkboard';
-import type { Face } from '../ui/people';
 
 /**
  * The classroom of « Le journal de Mme Fatimetou »: one continuous set, wider
@@ -15,7 +14,7 @@ import type { Face } from '../ui/people';
  *
  * Everything here is placed in the French cut's coordinates, left to right.
  * In Arabic the whole set is mirrored (the board is read from the right, the
- * door is on the left), except the writing: <Layer>, <Puppet>, <Bubble>,
+ * door is on the left), except the writing: <Layer>, <Actor> (actor.tsx), <Bubble>,
  * <StageCam> and the board do it themselves, so a scene is staged once.
  */
 
@@ -57,51 +56,11 @@ export const StageCam: React.FC<{ shots: Shot[]; move?: number; shake?: number; 
 
 // ── the cast at work ──
 
-/**
- * A figure of cast.tsx at (x, y), the corner of its 400-unit bust, `s` times
- * its size. `turn` is which way it faces, 1 as drawn to -1 mirrored: in
- * between, it turns like a sheet of paper. `squash` flattens it on its base
- * (negative stretches it), `lean` tilts the whole body.
- */
-export const Puppet: React.FC<{ x: number; y: number; s: number; turn?: number; squash?: number; lean?: number; opacity?: number; children: React.ReactNode }> = ({
-  x,
-  y,
-  s,
-  turn = 1,
-  squash = 0,
-  lean = 0,
-  opacity = 1,
-  children,
-}) => {
-  const face = turn >= 0 ? Math.max(0.08, turn) : Math.min(-0.08, turn);
-  return (
-    <g opacity={opacity} transform={`translate(${x} ${y}) scale(${s}) translate(200 900) rotate(${lean}) scale(${face * (1 + squash * 0.7)} ${1 - squash}) translate(-200 -900)`}>
-      {children}
-    </g>
-  );
-};
-
 /** A figure springing up from below: how far under its place it still is, and its stretch. */
 export const popUp = (frame: number, fps: number, at: number, from = 700) => {
   const p = spring({ frame: frame - at, fps, config: { damping: 13, stiffness: 190, mass: 0.8 } });
   return { y: (1 - p) * from, squash: frame < at ? 0 : (p - 1) * 0.12 };
 };
-
-/** Blinks on the video's clock, so a cut never catches one jumping: `seed` sets a figure's own rhythm. */
-export const blinkAt = (g: number, seed = 0) => {
-  const k = (g + seed * 41) % (88 + seed * 11);
-  return k < 6 ? Math.sin((k / 6) * Math.PI) : 0;
-};
-
-/** The breath of a figure at rest, in px. */
-export const breathAt = (g: number, seed = 0, depth = 5) => Math.sin(g / 17 + seed * 1.7) * depth;
-
-/** A mouth speaking between two frames, 0 to 1. */
-export const talkAt = (f: number, from: number, to: number) => (f < from || f > to ? 0 : (0.25 + 0.75 * Math.abs(Math.sin((f - from) * 0.55 + 0.6))) * Math.min(1, (to - f + 1) / 3));
-
-/** A face that says a line: `rest`, and over the line the mouth open, with whatever `saying` changes. */
-export const speak = (f: number, from: number, to: number, rest: Face, saying: Face = {}): Face =>
-  f >= from && f <= to ? { ...rest, ...saying, mouth: 'talk', open: talkAt(f, from, to) } : rest;
 
 // ── the board ──
 
@@ -157,6 +116,9 @@ export const BoardHeading: React.FC<{ title: Bi; date: Bi }> = ({ title, date })
 
 /** The doorway: past the end of the board. */
 export const DOOR = { x: 1130, y: 470, w: 430 };
+/** Where the wall meets the floor, and the top of the platform under the board. */
+export const FLOOR = 1700;
+export const PLATFORM = { x: -200, w: 1262, y: 1500 };
 
 /**
  * The front wall in two-tone paint, the board, the doorway onto the courtyard
@@ -188,12 +150,20 @@ export const Classroom: React.FC<{ door?: number; children?: React.ReactNode }> 
             <stop offset="1" stopColor="#dff1f2" />
           </linearGradient>
           <clipPath id={`c${id}`}>
-            <rect x={DOOR.x} y={DOOR.y} width={DOOR.w} height="1700" />
+            <rect x={DOOR.x} y={DOOR.y} width={DOOR.w} height={FLOOR - DOOR.y} />
           </clipPath>
         </defs>
         <rect x="-900" y="-500" width="3200" height="1840" fill={`url(#w${id})`} />
         <rect x="-900" y="1330" width="3200" height="1200" fill={`url(#d${id})`} />
         <rect x="-900" y="1318" width="3200" height="16" fill="#fff4dc" opacity="0.85" />
+        <rect x="-900" y={FLOOR - 26} width="3200" height="30" fill="#1f625f" />
+        <rect x="-900" y={FLOOR} width="3200" height="1100" fill="#d9b184" />
+        {[0, 1, 2, 3].map((k) => (
+          <path key={k} d={`M -900 ${FLOOR + 60 + k * k * 34 + k * 70} H 2300`} stroke="#c39a6b" strokeWidth={3 + k} />
+        ))}
+        {Array.from({ length: 13 }, (_, k) => (
+          <path key={k} d={`M ${540 + (k - 6) * 190} ${FLOOR} L ${540 + (k - 6) * 330} 2800`} stroke="#c39a6b" strokeWidth="3.5" />
+        ))}
         {/* The sun through the high windows, across the wall. */}
         <path d="M -200 -100 L 320 -100 L 900 1318 L 300 1318 Z M 460 -100 L 640 -100 L 1230 1318 L 1010 1318 Z" fill="#fff8e2" opacity="0.32" />
         <g clipPath={`url(#c${id})`}>
@@ -207,13 +177,18 @@ export const Classroom: React.FC<{ door?: number; children?: React.ReactNode }> 
           <ellipse cx={DOOR.x + 310} cy="1238" rx="120" ry="16" fill="#d9b67c" />
         </g>
         {/* The leaf swings out into the courtyard on its far side. */}
-        <path d={`M ${hinge} ${DOOR.y} L ${edge} ${DOOR.y + inset} L ${edge} ${2200 - inset} L ${hinge} 2200 Z`} fill="#2f6f8f" />
+        <path d={`M ${hinge} ${DOOR.y} L ${edge} ${DOOR.y + inset} L ${edge} ${FLOOR - inset * 0.6} L ${hinge} ${FLOOR} Z`} fill="#2f6f8f" />
         {[0, 1].map((k) => (
           <path key={k} d={`M ${panel(0.14)} ${DOOR.y + 60 + k * 470} L ${panel(0.86)} ${DOOR.y + 60 + inset * 0.8 + k * 470} L ${panel(0.86)} ${DOOR.y + 460 - inset * 0.3 + k * 470} L ${panel(0.14)} ${DOOR.y + 460 + k * 470} Z`} fill="#3f86a8" />
         ))}
         <circle cx={panel(0.9)} cy="1130" r={14 * Math.max(0.35, Math.cos(a))} fill="#f6c445" />
-        <path d={`M ${DOOR.x - 28} 2200 V ${DOOR.y - 28} H ${hinge + 28} V 2200 H ${hinge} V ${DOOR.y} H ${DOOR.x} V 2200 Z`} fill="#6a4a2e" />
+        <path d={`M ${DOOR.x - 28} ${FLOOR} V ${DOOR.y - 28} H ${hinge + 28} V ${FLOOR} H ${hinge} V ${DOOR.y} H ${DOOR.x} V ${FLOOR} Z`} fill="#6a4a2e" />
         <path d={`M ${DOOR.x - 28} ${DOOR.y - 28} H ${hinge + 28} v 8 H ${DOOR.x - 28} Z`} fill="#87623f" />
+        {/* The platform the board is read from. */}
+        <rect x={PLATFORM.x} y={PLATFORM.y + 26} width={PLATFORM.w - 14} height={FLOOR - PLATFORM.y - 10} fill="#8f5b32" />
+        <path d={`M ${PLATFORM.x} ${PLATFORM.y + 90} H ${PLATFORM.x + PLATFORM.w - 14} M ${PLATFORM.x} ${PLATFORM.y + 150} H ${PLATFORM.x + PLATFORM.w - 14}`} stroke="#75471f" strokeWidth="5" opacity="0.7" />
+        <rect x={PLATFORM.x} y={PLATFORM.y - 14} width={PLATFORM.w} height="42" rx="6" fill="#b67c48" />
+        <rect x={PLATFORM.x} y={PLATFORM.y - 14} width={PLATFORM.w} height="10" rx="5" fill="#d19a63" />
       </Layer>
       <div dir={dir}>
         <WallBoard x={side(BOARD.x, BOARD.w)} y={BOARD.y} width={BOARD.w} height={BOARD.h}>

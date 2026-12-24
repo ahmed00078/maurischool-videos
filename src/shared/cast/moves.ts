@@ -161,6 +161,12 @@ export const raise = (s: Side, v = 1): Move => (t) => ({ ...arm(s, { a: 158 + 2.
 /** Points at something: `x` outwards, `y` down, from the shoulder, in arm's lengths. */
 export const point = (s: Side, x = 0.9, y = -0.15): Move => (_, b) => ({ ...reachArm(b, s, x * (b.upper + b.fore), y * (b.upper + b.fore), y < 0 ? 1 : -1), [`w${s}`]: 0, [`h${s}`]: HAND.point, [`flip${s}`]: 1 } as Partial<Pose>);
 
+/** Points at somebody close by: the arm stays straight and shortens, so the finger still goes at them. */
+export const pointNear = (s: Side, x = 0.5, y = 0.1): Move => (_, b) => {
+  const k = between(Math.hypot(x, y) * 1.04, 0.42, 1);
+  return { ...reachArm(b, s, x * (b.upper + b.fore), y * (b.upper + b.fore), -1, k, k), [`w${s}`]: 0, [`h${s}`]: HAND.point, [`flip${s}`]: 1 } as Partial<Pose>;
+};
+
 /** An open hand offered while explaining; it beats time with the words. */
 export const beat = (s: Side, seed = 0, v = 1): Move => (t) => arm(s, { a: 24 + 6 * v * Math.sin(t * 0.16 + seed), b: 74 + 15 * v * Math.sin(t * 0.32 + seed), w: 22 + 12 * v * Math.sin(t * 0.32 + seed - 0.9), u: 0.92, k: 0.82, flip: -1 }, HAND.flat);
 /** The same towards the chest: smaller, for a calm speaker. */
@@ -181,7 +187,7 @@ export const toHead = (s: Side, x: number, y: number, o: { h?: number[]; w?: num
 export const hush = (s: Side): Move => (t, b) => ({ ...toHead(s, 24, 128, { h: HAND.point, w: 8 })(t, b), pitch: 0.1, round: 0.9, open: 0.06, smile: 0, brow: 0.5, inner: -0.25 } as Partial<Pose>);
 export const think = (s: Side): Move => (t, b) => ({ ...toHead(s, 40, 146, { h: HAND.pinch, w: 6 })(t, b), ly: -0.75, lx: -sgn(s) * 0.55, tilt: sgn(s) * -5, browD: 0.35, brow: 0.35, smile: 0.05, skew: 0.35, open: 0 });
 /** Hand over the mouth: caught, or a giggle. */
-export const cover = (s: Side): Move => toHead(s, 56, 128, { h: HAND.flat, w: 34 });
+export const cover = (s: Side): Move => toHead(s, 43, 98, { h: HAND.flat, w: 42 });
 
 export const onHip = (s: Side): Move => (_, b) => { const [x, y] = toBody(b, b.shoulder * 0.98, b.torso * 0.98); return { ...reachArm(b, s, x, y - 14, -1, 1, 0.88), [`w${s}`]: -46, [`h${s}`]: HAND.fist } as Partial<Pose>; };
 /** Hands one over the other in front: patience, politeness. */
@@ -323,6 +329,11 @@ export const arrive = (b: Build, dir: 1 | -1, by: number, g: Gait = {}): { base:
   base: walk(dir, g),
   cue: { at: by - 6, dur: 15, do: stop },
   off: (f) => { const t = Math.max(0, by - f); return -dir * pace(b, g) * (t - 3 * (1 - Math.exp(-t / 3))); },
+});
+/** Walking off from a mark at `at`, the other way round from `arrive`: the cue, and how far from the mark the figure is. `keep` is what the arms go on doing. */
+export const depart = (b: Build, dir: 1 | -1, at: number, g: Gait = {}, keep: Move[] = []): { cue: Cue; off: (f: number) => number } => ({
+  cue: { at, dur: 12, do: [walk(dir, g), ...keep] },
+  off: (f) => { const t = Math.max(0, f - at - 2); return dir * pace(b, g) * (t - 4 * (1 - Math.exp(-t / 4))); },
 });
 /** Weight on one leg, the other knee easy. */
 export const lounge = (s: Side): Partial<Pose> => ({ sway: sgn(s) * 9, lean: -sgn(s) * 2.4, crouch: 3, [`fx${other(s)}`]: -sgn(s) * 9, [`sh${s}`]: -2 }) as Partial<Pose>;
