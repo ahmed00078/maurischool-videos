@@ -185,7 +185,14 @@ export type SfxName =
   | 'freeze'
   // scripts/make-chevre-sfx.mjs
   | 'whistle'
-  | 'dun';
+  | 'dun'
+  // scripts/make-diary-sfx.mjs
+  | 'door'
+  | 'door-open'
+  | 'hush'
+  | 'murmur'
+  | 'shout'
+  | 'run';
 
 /**
  * A sound effect at a frame of the current scene (nothing when the subtree is

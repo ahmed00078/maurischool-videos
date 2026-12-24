@@ -10,7 +10,7 @@ import React from 'react';
  * family can come back from one video to the next.
  */
 
-export type Mouth = 'smile' | 'grin' | 'flat' | 'o' | 'wobble' | 'smirk' | 'talk' | 'yawn';
+export type Mouth = 'smile' | 'grin' | 'flat' | 'o' | 'wobble' | 'smirk' | 'talk' | 'shout' | 'yawn';
 
 export type Face = {
   /** Where the pupils point, -1 to 1 on each axis (x is screen left to right). */
@@ -126,6 +126,19 @@ export const FaceFeatures: React.FC<{ head: Head; face: Face; mouthY?: number; m
         <g>
           <path d={`M ${cx - mw * 0.8} ${my} Q ${cx} ${my - mw * 0.08} ${cx + mw * 0.8} ${my} Q ${cx} ${my + mw * (0.3 + o * 1.0)} ${cx - mw * 0.8} ${my} Z`} fill={lip} />
           <path d={`M ${cx - mw * 0.62} ${my + mw * 0.03} Q ${cx} ${my - mw * 0.02} ${cx + mw * 0.62} ${my + mw * 0.03} L ${cx + mw * 0.55} ${my + mw * 0.03 + o * mw * 0.18} L ${cx - mw * 0.55} ${my + mw * 0.03 + o * mw * 0.18} Z`} fill="#fff" opacity={o > 0.3 ? 1 : 0} />
+        </g>
+      );
+      break;
+    }
+    case 'shout': {
+      // Wide open, down to the chin: teeth, throat, tongue.
+      const top = my - mw * 0.3;
+      const h = mw * (1.35 + 0.35 * Math.min(1, open));
+      mouthEl = (
+        <g>
+          <path d={`M ${cx - mw * 0.95} ${top} Q ${cx} ${top - mw * 0.16} ${cx + mw * 0.95} ${top} Q ${cx + mw * 1.15} ${top + h} ${cx} ${top + h} Q ${cx - mw * 1.15} ${top + h} ${cx - mw * 0.95} ${top} Z`} fill="#4a1414" />
+          <path d={`M ${cx - mw * 0.82} ${top + mw * 0.03} Q ${cx} ${top - mw * 0.1} ${cx + mw * 0.82} ${top + mw * 0.03} L ${cx + mw * 0.76} ${top + mw * 0.36} Q ${cx} ${top + mw * 0.26} ${cx - mw * 0.76} ${top + mw * 0.36} Z`} fill="#fff" />
+          <ellipse cx={cx} cy={top + h * 0.82} rx={mw * 0.5} ry={h * 0.16} fill="#c9605a" />
         </g>
       );
       break;
