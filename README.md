@@ -101,6 +101,12 @@ src/
                               the classroom, its camera, bubbles and list of names on the board (stage.tsx: staged once in French
                               order, mirrored in Arabic), the tag and the diary page that closes every episode (marks.tsx), the
                               assembler (episode.tsx)
+    cast/                     that series' people, jointed: a skeleton and its poses (rig.ts), the turning head (face.tsx), hands,
+                              hair, clothes that hang on the joints and follow late (clothes.tsx; robes.tsx: daraa, melhfa, boubou),
+                              what they hold (props.tsx), the fifteen leads and their names (people.tsx), eight pupils for the back
+                              rows (extras.tsx), the gestures, faces, speech and gaits (moves.ts) and each one's own (habits.ts).
+                              `Cast-Meet-FR/AR` introduces them, `Cast-Sheet` is the whole cast on one page (KitMeet.tsx);
+                              `Cast-Strip`, `Cast-Habits`, `Cast-Walk-*` lay the movements out frame by frame (KitFigures.tsx)
   videos/<video>/
     compositions.tsx          this video's compositions, in a <Folder> named after it
     timeline.json             scenes, their length in beats, the transition after each
@@ -179,6 +185,13 @@ the French order; Arabic mirrors by itself), close on `DiaryPage` and turn it on
 `<FirstFrame scene={…}/>` of the first scene (`diary-01/scenes/Diary.tsx`), and assemble it with
 `makeDiaryEpisode`. The teacher is calm and dignified, the pupils are never humiliated or punished, and
 the last line is always the same.
+
+**Make somebody of the cast act:** give `act(build, cues)` (`shared/cast/moves.ts`) a list of « at this frame, do that »
+(`{ at: 30, do: [wave('R'), FACE.happy] }`) and hand the result to `<Figure who={CAST.sidi.person} play={…} f={frame} />`; it adds
+the breath, the blinks and who moves first (eyes, head, arm, fingers). `L` and `R` are the screen's. Tea, a greeting, a pen, a
+raised finger are for the RIGHT hand: `L` when the figure faces us, `R` on the mirrored Arabic stage, where the figure
+also takes `mirrored` (its clothes then keep their side). `perform(who, build, { right })` is a person's own entrance and gesture.
+A cue is a function: keep it in the module, it does not survive `defaultProps`.
 
 **Show one section of a screen, not the screen** (videos for schools: a competitor must not be able
 to copy the app from the footage). Put the screen in `<Veiled windows={[{ rect }]}>` inside the

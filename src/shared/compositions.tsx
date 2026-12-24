@@ -8,9 +8,11 @@ import { KitCast } from './KitCast';
 import { KitChat } from './KitChat';
 import { KitDiary } from './KitDiary';
 import { KitFees } from './KitFees';
+import { KitFiguresCompositions } from './KitFigures';
 import { KitGoat, KitGoatClose } from './KitGoat';
 import { KitGoatCompare } from './KitGoatCompare';
 import { KitInbox } from './KitInbox';
+import { KitMeetCompositions } from './KitMeet';
 import { FPS } from './tokens';
 
 /**
@@ -50,5 +52,7 @@ export const KitCompositions: React.FC = () => (
       <Composition key={light} id={`Kit-Room-${light}`} component={KitRoom} {...PORTRAIT} fps={FPS} durationInFrames={90} defaultProps={{ lang: 'fr' as const, light }} />
     ))}
     <Composition id="Kit-Goat-Close" component={KitGoatClose} {...PORTRAIT} fps={FPS} durationInFrames={90} defaultProps={{ lang: 'fr' as const, coat: 'caramel' as const }} />
+    <KitFiguresCompositions />
+    <KitMeetCompositions />
   </Folder>
 );
