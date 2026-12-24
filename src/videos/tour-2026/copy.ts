@@ -113,15 +113,16 @@ export const COPY = {
       act: 1,
       title: { fr: 'Présence', ar: 'الحضور' },
       role: ROLE.teacher,
-      headline: { fr: 'L’appel en *un geste*.', ar: 'تسجيل الحضور *بلمسة*.' },
+      headline: { fr: 'L’appel, *juste les absents*.', ar: 'تسجيل الحضور: *الغائبون فقط*.' },
       steps: [
-        { fr: 'L’enseignant marque toute la classe', ar: 'المعلم يسجّل القسم كله' },
+        { fr: 'L’enseignant touche « Absent »', ar: 'المعلم يلمس «غائب»' },
+        { fr: 'Il valide : les autres sont présents', ar: 'يؤكّد، فيُسجَّل الباقون حاضرين' },
         { fr: 'Le parent de l’élève absent est prévenu', ar: 'وليّ التلميذ الغائب يُبلَّغ' },
       ],
       benefit: { fr: 'Les familles le savent le matin même.', ar: 'الأسر تعلم في الصباح نفسه.' },
       voice: {
-        fr: 'Quatre. La présence. L’enseignant marque toute la classe en un geste, puis l’élève absent. Le parent le sait le matin même. Et sans réseau, l’appel reste sur le téléphone et part dès que la connexion revient.',
-        ar: 'رابعًا. الحضور. يسجّل المعلم القسم كله بلمسة ثم يحدّد الغائب، فيعلم وليّ الأمر في الصباح نفسه. وإن انقطعت الشبكة يبقى التسجيل على الهاتف ويُرسَل عند عودتها.',
+        fr: 'Quatre. La présence. L’enseignant touche seulement les absents, puis il valide : les autres sont présents. Le parent le sait le matin même. Et sans réseau, l’appel reste sur le téléphone et part dès que la connexion revient.',
+        ar: 'رابعًا. الحضور. يحدّد المعلم الغائبين فقط ثم يؤكّد، فيُسجَّل الباقون حاضرين. ويعلم وليّ الأمر في الصباح نفسه. وإن انقطعت الشبكة يبقى التسجيل على الهاتف ويُرسَل عند عودتها.',
       },
     },
     {
