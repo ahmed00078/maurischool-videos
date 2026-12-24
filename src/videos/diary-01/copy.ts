@@ -2,52 +2,38 @@ import type { Word } from '../../shared/diary/stage';
 import type { Bi } from '../../shared/lang';
 
 /**
- * Everything ép. 1 « Les bavards » says in its own voice. The series' words
- * (its name, the diary's red verdict, the hashtag) are in
- * shared/diary/series.ts; app wording is in shared/appCopy.ts.
+ * What ép. 1 « Les bavards » has written in it besides what is said, which is
+ * in script.json. The series' words (its name, the diary's red verdict, the
+ * hashtag) are in shared/diary/series.ts; app wording is in shared/appCopy.ts.
  *
- * The teacher steps out for two minutes and Amadou, the class rep, writes the
- * talkers on the board. Whoever protests, defends or says « chut » has talked:
- * the whole class ends up on it, himself included. The list is the roll call.
- * Nobody is humiliated and nobody is punished; Sidi really had said nothing.
+ * « Liste courte, récré longue. » The teacher steps out for two minutes and
+ * Amadou, the class rep, writes the talkers on the board. Whoever tries to save
+ * the break has talked: the whole class ends up on it, himself included. She
+ * crosses out « Les bavards » and writes « Présents »: the list is the roll
+ * call, and the five minutes it saved her are theirs. Nobody is humiliated and
+ * nobody is punished; Sidi really had said nothing.
  *
  * The Arabic lines are placeholders in standard Arabic, to be rewritten in
- * Hassaniya: keep them here, in one place. French puts a no-break space
- * (U+00A0) before « ? », « ! » and « : ». *Starred* words take the accent.
+ * Hassaniya. French puts a no-break space (U+00A0) before « ? », « ! » and « : ».
  */
 export const COPY = {
-  /** On the cover and the hook. */
-  hook: { fr: 'Et qui note *celui qui note ?*', ar: 'ومن يكتب *اسم الكاتب؟*' } as Bi,
-  /** The teacher, from the door. */
-  rule: { fr: '2 minutes. Qui parle, tu le notes.', ar: 'دقيقتان. من يتكلم، اكتب اسمه.' } as Bi,
-  sidi: { fr: 'J’ai rien dit !', ar: 'لم أقل شيئا!' } as Bi,
-  coumba: { fr: 'C’est vrai, il a rien dit !', ar: 'صحيح، لم يقل شيئا!' } as Bi,
-  mariem: { fr: 'Chuuut !', ar: 'هشششش!' } as Bi,
   /** The class, all at once: one word each. */
   chatter: [
     { fr: 'Moi ?', ar: 'أنا؟' },
     { fr: 'Mais non !', ar: 'لا، لا!' },
-    { fr: 'Hihi', ar: 'ههه' },
+    { fr: 'La récré !', ar: 'الاستراحة!' },
     { fr: 'Pas moi !', ar: 'لستُ أنا!' },
-    { fr: 'Quoi ?', ar: 'ماذا؟' },
+    { fr: 'Taisez-vous !', ar: 'اسكتوا!' },
     { fr: 'C’est lui !', ar: 'إنه هو!' },
-    { fr: 'Encore ?!', ar: 'مرة أخرى؟!' },
+    { fr: 'Encore ?!', ar: 'مرة أخرى؟!' },
     { fr: 'Oh là là', ar: 'يا سلام' },
   ] as Bi[],
-  /** The count over the board as it fills: {n} names. */
-  count: (n: number): Bi => ({ fr: `${n} noms.`, ar: n > 10 ? `${n} اسما.` : `${n} أسماء.` }),
-  inTwo: { fr: '*En 2 minutes.*', ar: '*في دقيقتين.*' } as Bi,
-  shout: { fr: 'SILENCE !', ar: 'سكوووت!' } as Bi,
-  oups: { fr: '…⁠Oups.', ar: '…⁠آه.' } as Bi,
-  /** The teacher, reading the board. */
-  perfect: { fr: 'Parfait. L’appel est fait.', ar: 'ممتاز. النداء جاهز.' } as Bi,
-  missing: { fr: 'Il manque *un seul nom.*', ar: 'ينقص اسم *واحد فقط.*' } as Bi,
-  saved: { fr: 'Ouf ! Je ne suis pas sur la liste !', ar: 'نجوتُ! اسمي ليس في القائمة!' } as Bi,
-  /** Yahya's name goes up too. */
-  full: { fr: '28 noms. *Personne ne manque.*', ar: '28 اسما. *لا أحد ينقص.*' } as Bi,
+  /** The count beside the board as it fills: {n} names. */
+  count: (n: number): Bi => ({ fr: `${n} noms`, ar: n > 10 ? `${n} اسما` : `${n} أسماء` }),
+  cheer: { fr: 'OUAIS !', ar: 'ياااي!' } as Bi,
 };
 
-/** The diary: the day, and what she makes of it. The verdict is the series'. */
+/** Her page, line by line: what the narrator says there, as it is written. The verdict is the series'. */
 export const DIARY: Bi[] = [
   { fr: 'Jeudi.', ar: 'الخميس.' },
   { fr: 'La classe a fait l’appel', ar: 'أنجز القسم النداء' },
@@ -71,6 +57,8 @@ export const SKETCH: string[] = [
 
 /** On the board. */
 export const BOARD_TITLE: Bi = { fr: 'Les bavards', ar: 'أسماء المشاغبين' };
+/** What the list becomes. */
+export const PRESENT: Bi = { fr: 'Présents', ar: 'الحاضرون' };
 export const BOARD_DATE: Bi = { fr: 'Jeudi 14 janvier', ar: 'الخميس 14 يناير' };
 export const TWICE: Word = { text: { fr: '× 2', ar: '× 2' }, em: { fr: 1.32, ar: 1.32 } };
 
@@ -112,6 +100,6 @@ export const YAHYA = 27;
 
 /** Suggested caption for the post (not in the video): it teases and asks, never tells the ending. */
 export const CAPTION: Bi = {
-  fr: 'Deux minutes. Que peut-il arriver ? Dans votre classe, qui notait les noms ? Et a-t-il déjà noté le sien ? #JournalDeMmeFatimetou #MauriSchool #Mauritanie',
-  ar: 'دقيقتان فقط. ماذا يمكن أن يحدث؟ في قسمكم، من كان يكتب الأسماء؟ وهل كتب اسمه يوما؟ #يوميات_الأستاذة_فاطمتو #MauriSchool #موريتانيا',
+  fr: 'Deux minutes. Une craie. Et Amadou. Dans votre classe, qui notait les noms ? Identifiez-le. #JournalDeMmeFatimetou #MauriSchool #Mauritanie',
+  ar: 'دقيقتان. طباشير. وآمادو. في قسمكم، من كان يكتب الأسماء؟ أشيروا إليه. #يوميات_الأستاذة_فاطمتو #MauriSchool #موريتانيا',
 };

@@ -3,7 +3,7 @@ import { Diary01 } from './Diary';
 
 /**
  * diary-01 — « Le journal de Mme Fatimetou », ép. 1 « Les bavards » (January
- * 2027), French and Arabic, 40.5 s, no voice, looping.
+ * 2027), told by the teacher, French (98.5 s) and Arabic (106 s), looping.
  *
  *   Diary01-FR/AR          the published cuts, the cover on frame 0
  *   Diary01-FR/AR-Check    the same with the Reels/TikTok zones drawn

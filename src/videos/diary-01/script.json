@@ -1,0 +1,68 @@
+{
+  "comment": "What is said in ép. 1 « Les bavards », in order: the source of the subtitles, the bubbles, the voice files and the timing. Times are in beats (0.5 s): `at` from the scene's cut, or `gap` after the line before; `tail` is what the scene lasts after its last line, `min` the least it lasts. who N is the narrator, Mme Fatimetou reading her diary; `join` adds the line under the one before on the same strip. `len` lines have a sound effect instead of a voice. `say` is how it is pronounced, when not as written. The Arabic is a placeholder in standard Arabic, to be rewritten in Hassaniya. scripts/diary/guide-voice.mjs makes a guide voice from it, scripts/diary/lay-voice.mjs the timing.",
+  "scenes": [
+    { "id": "hook", "min": 10, "tail": 0.9, "strip": false, "lines": [
+      { "id": "never", "who": "N", "at": 0.2, "fr": "Ne donnez jamais la craie à Amadou.", "ar": "لا تعطوا آمادو الطباشير أبدا.", "say": { "ar": "لا تُعطوا آمادو الطَّباشيرَ أبدًا." } },
+      { "id": "already", "who": "N", "gap": 1.1, "fr": "J’étais encore dans la classe. Il avait déjà un nom.", "ar": "كنتُ ما زلتُ في القسم. وكان قد كتب اسما.", "say": { "ar": "كُنتُ ما زِلتُ في القِسم. وكانَ قَد كَتَبَ اسمًا." } }
+    ] },
+    { "id": "rule", "min": 10, "tail": 4.2, "lines": [
+      { "id": "two", "who": "fatimetou", "at": 0.7, "fr": "Deux minutes. Qui parle, tu le notes.", "ar": "دقيقتان وأعود. من يتكلم، اكتب اسمه.", "say": { "ar": "دقيقتانِ وأعود. مَن يَتَكَلَّم، اُكتُبِ اسمَه." } },
+      { "id": "short", "who": "fatimetou", "gap": 0.8, "fr": "Liste courte… récré longue.", "ar": "قائمة قصيرة… استراحة طويلة.", "say": { "ar": "قائمةٌ قصيرة. استراحةٌ طويلة." } }
+    ] },
+    { "id": "silence", "min": 10, "tail": 0.5, "lines": [
+      { "id": "quiet", "who": "N", "at": 0.5, "fr": "Il suffisait de se taire.", "ar": "كان يكفي أن يسكتوا.", "say": { "ar": "كانَ يَكفي أن يَسكُتوا." } },
+      { "id": "held", "who": "N", "gap": 1.1, "fr": "Ils ont tenu…", "ar": "صمدوا…", "say": { "ar": "صَمَدوا." } },
+      { "id": "four", "who": "N", "gap": 4.4, "join": true, "fr": "…quatre secondes.", "ar": "…أربع ثوان.", "say": { "fr": "Quatre secondes.", "ar": "أربَعَ ثَوانٍ." } }
+    ] },
+    { "id": "sidi", "min": 8, "tail": 1.3, "lines": [
+      { "id": "nothing", "who": "sidi", "at": 0.3, "fr": "Mais… j’ai rien dit, moi !", "ar": "لكن… أنا لم أقل شيئا!", "say": { "ar": "لكِن! أنا لَم أقُل شَيئًا!" } },
+      { "id": "true", "who": "N", "gap": 0.6, "fr": "C’était vrai.", "ar": "كان صحيحا.", "say": { "ar": "كانَ صحيحًا." } },
+      { "id": "until", "who": "N", "gap": 2.1, "join": true, "fr": "Jusqu’à ce qu’il le dise.", "ar": "إلى أن قاله.", "say": { "ar": "إلى أن قالَه." } }
+    ] },
+    { "id": "coumba", "min": 7, "tail": 0.8, "lines": [
+      { "id": "defends", "who": "coumba", "at": 0.6, "fr": "C’est vrai, il a rien dit !", "ar": "صحيح، لم يقل شيئا!", "say": { "ar": "صحيح! لَم يَقُل شَيئًا!" } },
+      { "id": "right", "who": "N", "gap": 1.7, "fr": "Coumba avait raison. Ça n’a pas aidé.", "ar": "كمبا على حق. لكن هذا لم ينفعها.", "say": { "fr": "Koumba avait raison. Ça n’a pas aidé.", "ar": "كُمبا على حَق. لكنَّ هذا لَم يَنفَعها." } }
+    ] },
+    { "id": "mariem", "min": 7, "tail": 1, "lines": [
+      { "id": "hush", "who": "mariem", "at": 0.5, "len": 1.6, "fr": "Chuuut !", "ar": "هشششش!" },
+      { "id": "asked", "who": "N", "gap": 0.3, "fr": "Mariem a demandé le silence.", "ar": "مريم طلبت السكوت.", "say": { "fr": "Mariame a demandé le silence.", "ar": "مَريَم طَلَبَتِ السُّكوت." } },
+      { "id": "aloud", "who": "N", "gap": 1.1, "join": true, "fr": "À voix haute.", "ar": "بصوت عالٍ.", "say": { "ar": "بِصَوتٍ عالٍ." } }
+    ] },
+    { "id": "names", "min": 14, "tail": 0.9, "lines": [
+      { "id": "all", "who": "N", "at": 0.3, "fr": "Alors toute la classe a voulu sauver la récré.", "ar": "عندها أراد الجميع إنقاذ الاستراحة.", "say": { "ar": "عِندَها أرادَ الجَميعُ إنقاذَ الاستِراحة." } },
+      { "id": "once", "who": "N", "gap": 8.9, "fr": "En même temps.", "ar": "دفعة واحدة.", "say": { "ar": "دُفعَةً واحِدة." } }
+    ] },
+    { "id": "oups", "min": 12, "tail": 1.2, "lines": [
+      { "id": "shout", "who": "amadou", "at": 0.4, "len": 1.4, "fr": "SILENCE !", "ar": "سكوووت!" },
+      { "id": "oups", "who": "amadou", "gap": 2.9, "fr": "…⁠Oups.", "ar": "…⁠آه.", "say": { "fr": "Oups.", "ar": "آه." } },
+      { "id": "honest", "who": "N", "gap": 2.6, "fr": "Amadou est un garçon honnête.", "ar": "آمادو ولد صادق.", "say": { "ar": "آمادو وَلَدٌ صادِق." } }
+    ] },
+    { "id": "door", "min": 10, "tail": 1.4, "lines": [
+      { "id": "read", "who": "N", "at": 2.1, "fr": "J’ai lu la liste.", "ar": "قرأتُ القائمة.", "say": { "ar": "قَرَأتُ القائمة." } },
+      { "id": "whole", "who": "N", "gap": 1, "join": true, "fr": "Toute la liste.", "ar": "كلها.", "say": { "ar": "كُلَّها." } },
+      { "id": "perfect", "who": "fatimetou", "gap": 1.5, "fr": "Parfait.", "ar": "ممتاز.", "say": { "ar": "مُمتاز." } }
+    ] },
+    { "id": "title", "min": 9, "tail": 0.9, "lines": [
+      { "id": "done", "who": "fatimetou", "at": 3.3, "fr": "L’appel est fait.", "ar": "النداء جاهز.", "say": { "ar": "النِّداءُ جاهِز." } },
+      { "id": "five", "who": "N", "gap": 0.9, "fr": "D’habitude, l’appel me prend cinq minutes.", "ar": "النداء يأخذ مني عادة خمس دقائق.", "say": { "ar": "النِّداءُ يأخُذُ مِنّي عادةً خَمسَ دَقائق." } }
+    ] },
+    { "id": "register", "min": 9, "tail": 3.1, "lines": [
+      { "id": "missing", "who": "N", "at": 1.7, "fr": "Il ne manquait qu’un seul nom.", "ar": "لم ينقص إلا اسم واحد.", "say": { "ar": "لَم يَنقُص إلّا اسمٌ واحِد." } }
+    ] },
+    { "id": "yahya", "min": 8, "tail": 2.6, "lines": [
+      { "id": "saved", "who": "yahya", "at": 2.4, "fr": "Ouf ! Je ne suis pas sur la liste !", "ar": "نجوتُ! اسمي ليس في القائمة!", "say": { "ar": "نَجَوتُ! اسمي لَيسَ في القائمة!" } }
+    ] },
+    { "id": "present", "min": 6, "tail": 0, "lines": [] },
+    { "id": "full", "min": 14, "tail": 1.4, "lines": [
+      { "id": "recess", "who": "sidi", "at": 3.4, "fr": "Madame… et la récré ?", "ar": "أستاذة… والاستراحة؟", "say": { "ar": "أُستاذة! والاستِراحة؟" } },
+      { "id": "long", "who": "fatimetou", "gap": 1.2, "fr": "Liste longue…", "ar": "قائمة طويلة…", "say": { "ar": "قائمةٌ طَويلة." } },
+      { "id": "longer", "who": "fatimetou", "gap": 1.7, "fr": "…récré longue.", "ar": "…واستراحة طويلة.", "say": { "fr": "Récré longue.", "ar": "واستِراحةٌ طَويلة." } },
+      { "id": "owed", "who": "N", "gap": 2.6, "fr": "Je leur devais bien cinq minutes.", "ar": "كنتُ مدينة لهم بخمس دقائق.", "say": { "ar": "كُنتُ مَدينةً لَهُم بِخَمسِ دَقائق." } }
+    ] },
+    { "id": "diary", "min": 14, "tail": 1.7, "strip": false, "lines": [
+      { "id": "alone", "who": "N", "at": 0.8, "fr": "Jeudi. La classe a fait l’appel toute seule.", "ar": "الخميس. أنجز القسم النداء وحده.", "say": { "ar": "الخَميس. أَنجَزَ القِسمُ النِّداءَ وَحدَه." } },
+      { "id": "verdict", "who": "N", "gap": 0.9, "fr": "Journée tout à fait normale.", "ar": "يوم عاديّ جدا.", "say": { "ar": "يَومٌ عادِيٌّ جِدًّا." } },
+      { "id": "ps", "who": "N", "gap": 2.6, "fr": "P.-S. Demain, je cache la craie.", "ar": "ملاحظة: غدا، أخبّئ الطباشير.", "say": { "fr": "Demain, je cache la craie.", "ar": "غدًا، أُخَبِّئُ الطَّباشير." } }
+    ] }
+  ]
+}
