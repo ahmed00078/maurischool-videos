@@ -192,7 +192,8 @@ export type SfxName =
   | 'hush'
   | 'murmur'
   | 'shout'
-  | 'run';
+  | 'run'
+  | 'cheer';
 
 /**
  * A sound effect at a frame of the current scene (nothing when the subtree is

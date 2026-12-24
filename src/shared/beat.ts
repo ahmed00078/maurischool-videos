@@ -29,9 +29,12 @@ export type VoiceLine = {
   speech: [number, number];
 };
 
-/** A voice.<lang>.json file. */
+/**
+ * A voice.<lang>.json file. A scene has one line (scripts/fit-voice.mjs), or
+ * several in `lines`, each with its own file (scripts/diary/lay-voice.mjs).
+ */
 export type VoiceFile = {
-  scenes: Record<string, VoiceLine & { beats: number; marks: Record<string, number> }>;
+  scenes: Record<string, (VoiceLine | { lines: VoiceLine[] }) & { beats: number; marks: Record<string, number> }>;
 };
 
 export type TimedScene<Id extends string = string> = {
@@ -47,6 +50,8 @@ export type TimedScene<Id extends string = string> = {
   /** Named beats the scene times itself to, measured from the voice. */
   marks: Record<string, number>;
   voice?: VoiceLine;
+  /** When the scene has several lines, each with its own file. */
+  lines?: VoiceLine[];
 };
 
 /**
@@ -76,7 +81,8 @@ export const buildTimeline = <Id extends string>(
       lead: inFrames / 2,
       frames: beats * BEAT + inFrames / 2 + outFrames / 2,
       marks: line?.marks ?? {},
-      voice: line ? { src: line.src, offsetSeconds: line.offsetSeconds, speech: line.speech } : undefined,
+      voice: line && 'src' in line ? { src: line.src, offsetSeconds: line.offsetSeconds, speech: line.speech } : undefined,
+      lines: line && 'lines' in line ? line.lines : undefined,
     };
     beat += beats;
     return scene;
@@ -87,13 +93,12 @@ export const totalFrames = (timeline: TimedScene[]) => timeline.reduce((sum, s) 
 
 /** Where speech is heard, in frames of the whole video: the music dips under it. */
 export const speechWindows = (timeline: TimedScene[]) =>
-  timeline
-    .filter((s) => s.voice)
-    .map((s) => {
+  timeline.flatMap((s) =>
+    (s.lines ?? (s.voice ? [s.voice] : [])).map(({ speech: [a, b] }) => {
       const cut = s.cutBeat * BEAT;
-      const [a, b] = s.voice!.speech;
       return [cut + Math.round(a * FPS), cut + Math.round(b * FPS)] as const;
-    });
+    }),
+  );
 
 /** The current scene's lead, so a scene can say "on beat 3" and mean it. */
 export const LeadContext = createContext(0);
