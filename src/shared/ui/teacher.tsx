@@ -1,6 +1,6 @@
 import React from 'react';
 import { spring, useCurrentFrame, useVideoConfig } from 'remotion';
-import { fill, TEACHER_COPY } from '../appCopy';
+import { attendanceCount, fill, TEACHER_COPY } from '../appCopy';
 import { CLASS_ROSTER, CLASS_SIZE, LESSON, PUPIL_CLASS, TEST } from '../demo';
 import { Bi, Lang, useBi, useLang } from '../lang';
 import { APP, pt, Theme } from '../tokens';
@@ -288,13 +288,20 @@ export const RegisterScreen: React.FC<{
 };
 
 /** AttendanceRegisterRow: the name over a hairline, then Présent / Absent. */
-const RegisterRow: React.FC<{ name: string; status?: 'present' | 'absent'; disabled: boolean }> = ({ name, status, disabled }) => {
+const RegisterRow: React.FC<{
+  name: string;
+  /** The matricule, under the name. */
+  code?: string;
+  status?: 'present' | 'absent';
+  disabled: boolean;
+  solid?: Record<'present' | 'absent', string>;
+}> = ({ name, code, status, disabled, solid = { present: APP.success, absent: APP.error } }) => {
   const bi = useBi();
   const { c } = useApp();
   const w = useWeights();
   const segment = (key: 'present' | 'absent') => {
     const checked = status === key;
-    const color = key === 'present' ? APP.success : APP.error;
+    const color = solid[key];
     return (
       <div
         style={{
@@ -326,7 +333,8 @@ const RegisterRow: React.FC<{ name: string; status?: 'present' | 'absent'; disab
           minWidth: 0,
           alignSelf: 'stretch',
           display: 'flex',
-          alignItems: 'center',
+          flexDirection: 'column',
+          justifyContent: 'center',
           borderBottom: `${pt(1)}px solid ${c.border}`,
           paddingInlineEnd: pt(10),
         }}
@@ -334,6 +342,7 @@ const RegisterRow: React.FC<{ name: string; status?: 'present' | 'absent'; disab
         <span style={{ fontSize: pt(15), fontWeight: w.medium, color: c.text, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
           {name}
         </span>
+        {code ? <span style={{ fontSize: pt(12), color: c.textSecondary, marginTop: pt(1) }}>{code}</span> : null}
       </div>
       <div style={{ display: 'flex', gap: pt(4) }}>
         {segment('present')}
@@ -342,6 +351,100 @@ const RegisterRow: React.FC<{ name: string; status?: 'present' | 'absent'; disab
     </div>
   );
 };
+
+/** One class's register: who is in it, and today's lesson. `codes` are the pupils' matricules, under their names. */
+export type RegisterClass = {
+  name: Bi;
+  roster: Bi[];
+  codes: string[];
+  /** How many pupils the class has, when `roster` holds only the rows on screen. */
+  size?: number;
+  lesson: { date: Date; subject: Bi; start: string; end: string };
+};
+
+/** The app's solid status fills (theme/colors.ts, colors.solid), darker than the status text's colours. */
+const SOLID = { present: '#16783b', absent: '#c62222' } as const;
+
+/** Where the register's list starts: status bar 44, header 72, progress 2, lesson 10 + 44, count 36, list top 2. */
+const SHEET_TOP = 44 + 72 + 2 + 54 + 36;
+const SHEET_ROW = 60;
+
+/**
+ * The register as the app draws it since 1 November 2026 (RegisterScreen is
+ * the one before it, with « Tous présents »). It opens on the lesson with
+ * nobody marked; the teacher taps the absent pupils only, and « Valider » says
+ * the register it will send, the others present. `marks` are her taps by row,
+ * `validated` turns the others present, `saved` is the footer once it is sent,
+ * and `scroll` moves the list, in points.
+ */
+export const RegisterSheetScreen: React.FC<{
+  klass: RegisterClass;
+  marks: Record<number, 'present' | 'absent' | undefined>;
+  validated?: boolean;
+  saved?: boolean;
+  press?: number;
+  scroll?: number;
+  theme?: Theme;
+}> = ({ klass, marks, validated = false, saved = false, press = 0, scroll = 0, theme = 'light' }) => {
+  const bi = useBi();
+  const { lang } = useLang();
+  const { c } = themeOf(theme);
+  const w = weightsOf(lang);
+  const total = klass.size ?? klass.roster.length;
+  const status = klass.roster.map((_, i) => marks[i] ?? (validated ? ('present' as const) : undefined));
+  const marked = validated ? total : status.filter(Boolean).length;
+  const absent = status.filter((s) => s === 'absent').length;
+  const r = TEACHER_COPY.register;
+  const { lesson } = klass;
+  return (
+    <AppScreen theme={theme}>
+      <BackHeader title={bi(klass.name)} />
+      <div style={{ height: pt(2), margin: `0 ${pt(16)}px`, background: c.border }}>
+        <div style={{ height: '100%', width: `${Math.round((marked / total) * 100)}%`, background: APP.brand[500] }} />
+      </div>
+      <div style={{ padding: `0 ${pt(16)}px` }}>
+        {/* One lesson today: the row only says which. With several it is a bordered switch. */}
+        <div style={{ display: 'flex', alignItems: 'center', marginTop: pt(10), height: pt(44), fontSize: pt(13), fontWeight: w.semiBold, color: c.text, whiteSpace: 'nowrap' }}>
+          {`${weekdayDate(lesson.date, lang)} · ${bi(lesson.subject)} ${lesson.start} – ${lesson.end}`}
+        </div>
+        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'flex-end', height: pt(36), fontSize: pt(13), fontWeight: w.semiBold, color: c.textSecondary }}>
+          <bdi dir="ltr">{fill(bi(TEACHER_COPY.attendance.progressShort), { marked, total })}</bdi>
+        </div>
+      </div>
+      <div style={{ position: 'absolute', left: 0, right: 0, top: pt(SHEET_TOP), bottom: 0, overflow: 'hidden' }}>
+        <div style={{ paddingTop: pt(2), translate: `0px ${-pt(scroll)}px` }}>
+          {klass.roster.map((name, i) => {
+            const y = i * SHEET_ROW - scroll;
+            // Only the rows on screen are drawn.
+            if (y < -SHEET_ROW || y > 844) return <div key={i} style={{ height: pt(SHEET_ROW) }} />;
+            return <RegisterRow key={i} name={bi(name)} code={klass.codes[i]} status={status[i]} disabled={false} solid={SOLID} />;
+          })}
+        </div>
+      </div>
+      <PinnedFooter>
+        {saved ? (
+          <div style={{ padding: `${pt(14)}px 0`, textAlign: 'center', fontSize: pt(13), fontWeight: w.semiBold, color: APP.success }}>{bi(r.saved)}</div>
+        ) : (
+          <AppButton
+            size="lg"
+            icon="checkmark-circle"
+            press={press}
+            title={fill(bi(r.validate), { absent: bi(attendanceCount('absent', absent)), present: bi(attendanceCount('present', total - absent)) })}
+          />
+        )}
+      </PinnedFooter>
+      <TeacherTabBar />
+    </AppScreen>
+  );
+};
+
+/** On RegisterSheetScreen, in screen px: where a row's segment is, and the « Valider » button's middle. */
+export const sheetSegmentAt = (row: number, key: 'present' | 'absent', scroll: number, rtl: boolean) => {
+  // The segments end 16 pt from the edge: absent 68 wide, a gap of 4, present 68.
+  const fromEnd = key === 'absent' ? 16 + 34 : 16 + 68 + 4 + 34;
+  return [pt(rtl ? fromEnd : 390 - fromEnd), pt(SHEET_TOP + 2 + row * SHEET_ROW + 30 - scroll)] as const;
+};
+export const SHEET_VALIDATE = [pt(195), pt(844 - TAB_INSET - 12 - 26)] as const;
 
 /** Where a register row's segment sits on the screen, in screen px, to aim a tap at it. */
 export const registerSegmentAt = (row: number, key: 'present' | 'absent', rtl: boolean) => {
