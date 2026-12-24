@@ -3,13 +3,13 @@ import { interpolate } from 'remotion';
 import type { Play } from '../../shared/cast/moves';
 import * as P from '../../shared/cast/props';
 import { act, Cue, FACE, Move } from '../../shared/cast/moves';
-import { jointX, jointY } from '../../shared/cast/rig';
-import { Actor, chalkAt, gripOf, personOf, Role, then } from '../../shared/diary/actor';
-import { BoardHeading, cellAt, ChalkWord, chalkSize, FLOOR, PLATFORM, tipOf } from '../../shared/diary/stage';
+import { Build, jointX, jointY } from '../../shared/cast/rig';
+import { Actor, ActorProps, chalkAt, gripOf, personOf, Role, then } from '../../shared/diary/actor';
+import { BoardHeading, cellAt, ChalkWord, chalkSize, FLOOR, PLATFORM, Retitled, tipOf } from '../../shared/diary/stage';
 import { useLang } from '../../shared/lang';
 import { clamp, EASE_IN_OUT, tween } from '../../shared/tokens';
 import { CHALK } from '../../shared/ui/Chalkboard';
-import { AMADOU, BOARD_DATE, BOARD_TITLE, NAMES, TWICE, YAHYA } from './copy';
+import { AMADOU, BOARD_DATE, BOARD_TITLE, NAMES, PRESENT, TWICE, YAHYA } from './copy';
 
 /**
  * What ép. 1 adds to the classroom: the list as it stands at any moment, the
@@ -43,12 +43,13 @@ export const yahyaPos = (lang: L2): Pt => {
 /**
  * The list: the names up to `upTo` (not included) are written, `twice` is
  * Sidi's « × 2 », and `stroke` gives a name being written now its frames.
+ * `now` is the heading crossed out for « Présents » (true: done already).
  */
-export const List: React.FC<{ upTo: number; twice?: Stroke | true; stroke?: (i: number) => Stroke | undefined }> = ({ upTo, twice, stroke }) => {
+export const List: React.FC<{ upTo: number; twice?: Stroke | true; stroke?: (i: number) => Stroke | undefined; now?: Omit<Retitled, 'text'> | true }> = ({ upTo, twice, stroke, now }) => {
   const { lang } = useLang();
   return (
     <>
-      <BoardHeading title={BOARD_TITLE} date={BOARD_DATE} />
+      <BoardHeading title={BOARD_TITLE} date={BOARD_DATE} now={now ? { text: PRESENT, ...(now === true ? { strike: done, write: done } : now) } : undefined} />
       {NAMES.map((word, i) => {
         const s = stroke?.(i) ?? (i < upTo ? done : undefined);
         if (!s) return null;
@@ -76,9 +77,6 @@ export const List: React.FC<{ upTo: number; twice?: Stroke | true; stroke?: (i: 
 const BUILD = personOf('amadou').build;
 /** His size at the board: from the platform he reaches the first line, his head just under it. */
 export const AT_BOARD = 1.25;
-/** His arm, and the height of his shoulders. */
-const REACH = BUILD.upper + BUILD.fore;
-const SHOULDER = BUILD.hipY + BUILD.torso - jointY(BUILD);
 
 /** Where his feet are, his size, where the end of his chalk is, and how much each arm is up there with it. */
 export type Spot = { x: number; y: number; s: number; tip: Pt; L: number; R: number };
@@ -100,13 +98,15 @@ export const between = (a: Spot, b: Spot, t: number): Spot => ({
  * arm on that side (`L`), or on its left (`R`). He writes the
  * first lines from the platform, and steps down for the last ones.
  */
-export const spotFor = (tip: Pt, side: 'L' | 'R', s = AT_BOARD, feet?: number): Spot => {
-  const [gx, gy] = gripOf(BUILD);
+export const spotFor = (tip: Pt, side: 'L' | 'R', s = AT_BOARD, feet?: number, b: Build = BUILD): Spot => {
+  const [gx, gy] = gripOf(b);
+  const REACH = b.upper + b.fore;
+  const SHOULDER = b.hipY + b.torso - jointY(b);
   const ideal = tip[1] + s * (gy + REACH * 0.92 + SHOULDER);
   const y = feet ?? (tip[1] < 980 ? Math.min(ideal, PLATFORM.y) : FLOOR);
   const up = (y - SHOULDER * s - tip[1]) / s - gy;
   const out = Math.min(0.8 * REACH, Math.max(0.3 * REACH, Math.sqrt(Math.max(0, (0.9 * REACH) ** 2 - up ** 2))));
-  return { x: tip[0] + (side === 'L' ? 1 : -1) * s * (jointX(BUILD) + out + gx), y, s, tip, L: side === 'L' ? 1 : 0, R: side === 'R' ? 1 : 0 };
+  return { x: tip[0] + (side === 'L' ? 1 : -1) * s * (jointX(b) + out + gx), y, s, tip, L: side === 'L' ? 1 : 0, R: side === 'R' ? 1 : 0 };
 };
 
 /** Which arm writes in each column: from the right of the name, but for the last column, which ends at the wall. */
@@ -121,16 +121,17 @@ export const writing = (i: number, p: number, lang: L2): Spot => {
 /** At the foot of the board, in front of the class, the chalk in the air. */
 export const PODIUM: Spot = { x: 540, y: 2128, s: 1.3, tip: [735, 1400], L: 0, R: 0 };
 
-/** Amadou: `spot` puts him somewhere and his chalk on the board, `play` does the rest of him. */
-export const Writer: React.FC<{ f: number; spot: (f: number) => Spot; play: Play; opacity?: number; empty?: boolean }> = ({ f, spot, play, opacity, empty }) => {
+/** Amadou (or the teacher, `who`): `spot` puts them somewhere and their chalk on the board, `play` does the rest. */
+export const Writer: React.FC<{ f: number; spot: (f: number) => Spot; play: Play; opacity?: number; empty?: boolean; who?: 'amadou' | 'fatimetou'; other?: ActorProps['holdR'] }> = ({ f, spot, play, opacity, empty, who = 'amadou', other }) => {
   const q = spot(f);
+  const build = personOf(who).build;
   const writes = then(play, (p, g) => {
     const w = spot(g);
     const tip: Pt = [(w.tip[0] - w.x) / w.s, (w.tip[1] - w.y) / w.s];
-    return chalkAt(BUILD, chalkAt(BUILD, p, 'L', tip, w.L), 'R', tip, w.R);
+    return chalkAt(build, chalkAt(build, p, 'L', tip, w.L), 'R', tip, w.R);
   });
   const right = q.R >= q.L;
-  return <Actor who="amadou" f={f} play={writes} at={[q.x, q.y]} s={q.s} opacity={opacity} shadow={false} holdL={!empty && !right ? P.chalk : undefined} holdR={!empty && right ? P.chalk : undefined} />;
+  return <Actor who={who} f={f} play={writes} at={[q.x, q.y]} s={q.s} opacity={opacity} shadow={false} holdL={!empty && !right ? P.chalk : undefined} holdR={!empty && right ? P.chalk : other} />;
 };
 
 // ── the 23 names of the rush ──
@@ -179,10 +180,10 @@ export const CLASS_S = 1.2;
 export const CLASS_Y = 2074;
 
 /** The six of them, each playing `plays[i]`; `at` is where they stand, `drop` how far under their place they still are. */
-export const Choir: React.FC<{ f: number; plays: Play[]; at?: readonly number[]; drop?: (i: number) => number }> = ({ f, plays, at = IN_CLASS, drop }) => (
+export const Choir: React.FC<{ f: number; plays: Play[]; at?: readonly number[]; drop?: (i: number) => number; s?: number }> = ({ f, plays, at = IN_CLASS, drop, s = CLASS_S }) => (
   <>
     {/* The outer ones last: they reach across the others. */}
-    {[2, 1, 0, 3, 4, 5].map((i) => <Actor key={i} who={CLASS[i]} f={f} play={plays[i]} at={[at[i], CLASS_Y + (i % 2) * 26 + (drop?.(i) ?? 0)]} s={CLASS_S} shadow={false} />)}
+    {[2, 1, 0, 3, 4, 5].map((i) => <Actor key={i} who={CLASS[i]} f={f} play={plays[i]} at={[at[i], CLASS_Y + (i % 2) * 26 + (drop?.(i) ?? 0)]} s={s} shadow={false} />)}
   </>
 );
 

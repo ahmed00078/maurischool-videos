@@ -13,8 +13,9 @@ export const G = 43;
 /** The goat's motif: a step up, a chromatic neighbour, a skip. Eighth notes; null is a rest. */
 export const MOTIF = [67, 69, 70, 71, null, 74, 71, null];
 
-export const score = (timelineUrl) => {
-  const timeline = JSON.parse(readFileSync(timelineUrl, 'utf8'));
+/** From a timeline.json's URL, or the same as an object: { bpm, scenes: [{ id, beats }] }. */
+export const score = (source) => {
+  const timeline = source instanceof URL ? JSON.parse(readFileSync(source, 'utf8')) : source;
   const BEAT = 60 / timeline.bpm;
   const at = {};
   let acc = 0;

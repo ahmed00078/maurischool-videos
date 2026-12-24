@@ -98,14 +98,33 @@ export const ChalkWord: React.FC<{ word: Word; pos: [number, number]; at: number
   );
 };
 
-/** The board's heading, underlined, at the start of its first line, and the day's date at the end of it, as every morning. */
-export const BoardHeading: React.FC<{ title: Bi; date: Bi }> = ({ title, date }) => {
+/** A heading crossed out, and what is written after it: when each is done, in frames. */
+export type Retitled = { text: Bi; strike: { at: number; dur: number }; write: { at: number; dur: number } };
+
+/**
+ * The board's heading, underlined, at the start of its first line, and the
+ * day's date at the end of it, as every morning. `now` crosses the heading out
+ * and writes another beside it.
+ */
+export const BoardHeading: React.FC<{ title: Bi; date: Bi; now?: Retitled }> = ({ title, date, now }) => {
+  const frame = useCurrentFrame();
   const bi = useBi();
   const { rtl } = useLang();
+  const cross = now ? interpolate(frame, [now.strike.at, now.strike.at + now.strike.dur], [0, 1], clamp) : 0;
   return (
     <div style={{ position: 'absolute', top: rtl ? 2 : 16, insetInline: 36, display: 'flex', alignItems: 'baseline', justifyContent: 'space-between' }}>
-      <div style={{ borderBottom: `5px solid ${CHALK.yellow}cc`, borderRadius: 3, lineHeight: 1 }}>
-        <ChalkLine text={bi(title)} at={-200} dur={10} size={rtl ? 62 : 66} weight={700} color={CHALK.yellow} stick={false} style={pressed(rtl)} />
+      <div style={{ display: 'flex', alignItems: 'baseline', gap: 38 }}>
+        <div style={{ position: 'relative', borderBottom: `5px solid ${CHALK.yellow}${now ? '66' : 'cc'}`, borderRadius: 3, lineHeight: 1 }}>
+          <div style={{ opacity: 1 - 0.5 * cross }}>
+            <ChalkLine text={bi(title)} at={-200} dur={10} size={rtl ? 62 : 66} weight={700} color={CHALK.yellow} stick={false} style={pressed(rtl)} />
+          </div>
+          {cross > 0 ? <div style={{ position: 'absolute', top: rtl ? '58%' : '52%', insetInlineStart: -12, width: `calc((100% + 24px) * ${cross})`, height: 8, borderRadius: 4, background: CHALK.white, rotate: rtl ? '2deg' : '-2deg', transformOrigin: rtl ? 'right' : 'left', filter: 'url(#chalk-stroke)' }} /> : null}
+        </div>
+        {now ? (
+          <div style={{ borderBottom: `5px solid ${CHALK.white}${frame >= now.write.at + now.write.dur ? 'dd' : '00'}`, borderRadius: 3, lineHeight: 1 }}>
+            <ChalkLine text={bi(now.text)} at={now.write.at} dur={now.write.dur} size={rtl ? 62 : 70} weight={700} color={CHALK.white} stick={false} style={pressed(rtl)} />
+          </div>
+        ) : null}
       </div>
       <ChalkLine text={bi(date)} at={-200} dur={10} size={rtl ? 38 : 40} weight={600} color={CHALK.blue} stick={false} />
     </div>

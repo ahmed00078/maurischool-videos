@@ -5,6 +5,7 @@
 //   public/shared/sfx/murmur.wav     a classroom talking all at once, louder and louder (7 s; cut it where it must stop)
 //   public/shared/sfx/shout.wav      a cartoon shout: a brass stab and a slap
 //   public/shared/sfx/run.wav        someone running up, nearer and nearer, then the door
+//   public/shared/sfx/cheer.wav      a class cheering: « ouaaais ! », and everyone claps (3 s)
 // Everything is oscillators, noise and filters, so there is nothing to license.
 import { mkdirSync, writeFileSync } from 'node:fs';
 
@@ -209,4 +210,51 @@ const click = (x, at, gain, fc = 2600) => {
   thud(x, 0.575, 1.1, 62);
   click(x, 0.6, 0.6);
   write('run', room(x, 0.25), undefined, -3);
+}
+
+// ── cheer: the murmur's voices on one long open vowel, each sliding up and over, and hands clapping ──
+{
+  const N = Math.floor(3 * SR);
+  const L = new Float32Array(N);
+  const R = new Float32Array(N);
+  for (let v = 0; v < 18; v++) {
+    const [f1, f2, f3] = [svf(), svf(), svf()];
+    const base = 300 + 170 * (rnd() * 0.5 + 0.5);
+    const pan = rnd() * 0.75;
+    const enter = 0.02 + 0.16 * Math.abs(rnd());
+    const last = 1.1 + 0.9 * Math.abs(rnd());
+    const wob = 5 + 2 * rnd();
+    let ph = 0;
+    for (let i = 0; i < N; i++) {
+      const t = i / SR - enter;
+      if (t < 0 || t > last + 0.4) continue;
+      const u = t / last;
+      // Up like a rocket, a wobble at the top, and down.
+      const pitch = base * (0.78 + 0.34 * Math.min(1, t / 0.16) - 0.22 * Math.max(0, u - 0.55)) * (1 + 0.02 * Math.sin(2 * Math.PI * wob * t));
+      ph += pitch / SR;
+      const buzz = 1 - 2 * (ph % 1) + rnd() * 0.25;
+      // « ou » opening to « è ».
+      const open = Math.min(1, Math.max(0, (t - 0.05) / 0.16));
+      const env = Math.min(1, t / 0.05) * (u < 0.7 ? 1 : Math.max(0, 1 - (u - 0.7) / 0.45));
+      const y = (f1(buzz, 380 + 400 * open, 0.18).band + 0.6 * f2(buzz, 850 + 1050 * open, 0.18).band + 0.25 * f3(buzz, 2900, 0.2).band) * env;
+      L[i] += y * (1 - pan);
+      R[i] += y * (1 + pan);
+    }
+  }
+  // Hands: each pupil claps at a pace of their own.
+  for (let v = 0; v < 10; v++) {
+    const pan = rnd() * 0.8;
+    const f = svf();
+    const tone = 1100 + 700 * rnd();
+    for (let t = 0.45 + 0.4 * Math.abs(rnd()); t < 2.7; t += 0.19 + 0.07 * Math.abs(rnd())) {
+      const s0 = Math.floor(t * SR);
+      const g = (1.4 + 0.5 * rnd()) * (t < 1.9 ? 1 : Math.max(0, 1 - (t - 1.9) / 0.85));
+      for (let i = 0; i < 0.05 * SR && s0 + i < N; i++) {
+        const y = f(rnd(), tone, 0.6).band * Math.exp(-i / SR / 0.009) * g * 2.2;
+        L[s0 + i] += y * (1 - pan);
+        R[s0 + i] += y * (1 + pan);
+      }
+    }
+  }
+  write('cheer', room(L, 0.35), room(R, 0.35), -4);
 }

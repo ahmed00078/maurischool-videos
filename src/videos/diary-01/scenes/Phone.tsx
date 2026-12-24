@@ -3,15 +3,15 @@ import { AbsoluteFill, spring } from 'remotion';
 import { attendanceCount, fill, TEACHER_COPY } from '../../../shared/appCopy';
 import { useBeat } from '../../../shared/beat';
 import { DIARY_CLASS } from '../../../shared/demo';
-import { NILA, YELLOW, Classroom, StageCam, useClock } from '../../../shared/diary/stage';
+import { useSaid, useSceneEnd } from '../../../shared/diary/script';
+import { Classroom, StageCam, useClock } from '../../../shared/diary/stage';
 import { Shot, CameraPath, Vignette } from '../../../shared/fx';
 import { useBi, useLang } from '../../../shared/lang';
-import { PhoneRig, Pose, screenToCanvas, Sfx, Tap, Top } from '../../../shared/rig';
+import { PhoneRig, Pose, screenToCanvas, Sfx, Tap } from '../../../shared/rig';
 import { APP, EASE_IN_OUT, tween } from '../../../shared/tokens';
 import { Device } from '../../../shared/ui/Device';
-import { Headline } from '../../../shared/ui/Headline';
 import { AppToast, RegisterSheetScreen, sheetSegmentAt, SHEET_VALIDATE } from '../../../shared/ui/teacher';
-import { AMADOU, COPY } from '../copy';
+import { AMADOU } from '../copy';
 import { List } from '../stage';
 
 /**
@@ -31,7 +31,7 @@ const Behind: React.FC = () => (
   <AbsoluteFill style={{ filter: 'blur(14px) brightness(1.04) saturate(0.85)', scale: '1.06' }}>
     <StageCam shots={[{ at: 0, zoom: 1.02, focus: [540, 430], to: [540, 300] }]}>
       <Classroom door={1}>
-        <List upTo={AMADOU + 1} twice />
+        <List upTo={AMADOU + 1} twice now />
       </Classroom>
     </StageCam>
   </AbsoluteFill>
@@ -47,41 +47,36 @@ const useClose = (at: number): Shot => {
 export const RegisterScene: React.FC = () => {
   const { f, fps } = useClock();
   const b = useBeat();
-  const bi = useBi();
-  const { lang, rtl } = useLang();
-  const tapAt = b(2.5);
+  const { rtl } = useLang();
+  const said = useSaid();
+  const missing = said('missing');
+  const tapAt = Math.round(missing.at + (missing.end - missing.at) * 0.62);
   const rise = spring({ frame: f + 2, fps, config: { damping: 17, stiffness: 130 } });
   const scroll = tween(f, [b(0.5), b(1.4)], [0, SCROLL], EASE_IN_OUT);
   const absent = sheetSegmentAt(ROW, 'absent', SCROLL, rtl);
-  const banner = spring({ frame: f - b(2.8), fps, config: { damping: 15, stiffness: 170 } });
   // Her finger is on its way to « Valider » when the door bangs.
-  const bang = b(5.6);
+  const hover = missing.end + 14;
+  const bang = useSceneEnd() - 6;
   const shake = f >= bang ? 8 : 0;
   return (
     <AbsoluteFill style={{ background: '#eadfc6', overflow: 'hidden' }}>
       <Behind />
       <AbsoluteFill style={{ translate: shake ? `${Math.sin(f * 2.3) * shake}px ${Math.cos(f * 1.9) * shake}px` : undefined }}>
-        <CameraPath move={16} shots={[{ at: 0, zoom: 1, focus: [540, 960] }, useClose(b(2.2))]}>
+        <CameraPath move={16} shots={[{ at: 0, zoom: 1, focus: [540, 960] }, useClose(b(2))]}>
           <PhoneRig pose={{ ...PHONE, y: PHONE.y! + (1 - rise) * 1500, rz: (1 - rise) * (rtl ? -8 : 8) }}>
             <Device time="08:07">
               <RegisterSheetScreen klass={DIARY_CLASS} marks={{ [ROW]: f >= tapAt ? 'absent' : undefined }} scroll={scroll} />
               <Tap x={absent[0]} y={absent[1]} at={tapAt} size={74} />
-              {f > b(4.8) ? <Hover from={[absent[0], absent[1] + 40]} to={[SHEET_VALIDATE[0], SHEET_VALIDATE[1] - 34]} at={b(4.8)} until={bang} /> : null}
+              {f > hover ? <Hover from={[absent[0], absent[1] + 40]} to={[SHEET_VALIDATE[0], SHEET_VALIDATE[1] - 34]} at={hover} until={bang} /> : null}
             </Device>
           </PhoneRig>
         </CameraPath>
       </AbsoluteFill>
       <Vignette strength={0.2} />
-      <Top style={{ top: 250 }}>
-        <div style={{ background: NILA, borderRadius: 34, padding: rtl ? '6px 44px 16px' : '22px 44px 26px', opacity: f < b(2.8) ? 0 : Math.min(1, banner * 1.4), scale: String(0.8 + 0.2 * banner), boxShadow: '0 14px 0 rgba(20,24,70,0.25)' }}>
-          <Headline text={bi(COPY.missing)} at={b(2.8)} size={lang === 'ar' ? 64 : 70} color="#ffffff" accent={YELLOW} />
-        </div>
-      </Top>
       <Sfx at={0} name="soft-whoosh" volume={0.5} />
       <Sfx at={b(0.5)} name="flick" volume={0.5} />
       <Sfx at={tapAt} name="mouse-click" volume={0.6} />
-      <Sfx at={b(2.8)} name="pop" volume={0.4} />
-      <Sfx at={b(4.4)} name="run" volume={0.7} />
+      <Sfx at={bang - 18} name="run" volume={0.7} />
     </AbsoluteFill>
   );
 };
