@@ -1,0 +1,186 @@
+import React, { createContext, useContext } from 'react';
+import { AbsoluteFill, interpolate, spring, useCurrentFrame, useVideoConfig } from 'remotion';
+import { SAFE } from '../fx';
+import { Bi, useBi, useLang } from '../lang';
+import { Sfx } from '../rig';
+import { APP, clamp, EASE_IN_OUT, OUTFIT, tween } from '../tokens';
+import { chalkFont } from '../ui/Chalkboard';
+import { LogoMark } from '../ui/LogoMark';
+import { EpisodeInfo, SERIES } from './series';
+import { INK, NILA, YELLOW } from './stage';
+
+/**
+ * The marks every episode of « Le journal de Mme Fatimetou » carries: the tag
+ * with the series' name and the episode's number, and the page of her diary
+ * that closes it.
+ */
+
+export const DiaryContext = createContext<EpisodeInfo | null>(null);
+export const useDiary = () => {
+  const ep = useContext(DiaryContext);
+  if (!ep) throw new Error('A diary scene needs a DiaryContext');
+  return ep;
+};
+
+/** The headline's colours on the classroom wall. */
+export const ON_WALL = { color: INK, accent: NILA } as const;
+
+/** The series' name on her melhfa's indigo, then the yellow « Ép. 1 ». On the hook from frame 0, so on the cover. */
+export const DiaryTag: React.FC<{ out?: number }> = ({ out }) => {
+  const frame = useCurrentFrame();
+  const bi = useBi();
+  const { font, dir, rtl } = useLang();
+  const ep = useDiary();
+  const leave = out === undefined ? 0 : tween(frame, [out, out + 8], [0, 1], EASE_IN_OUT);
+  return (
+    <div
+      dir={dir}
+      style={{
+        position: 'absolute',
+        top: SAFE.top + 4,
+        left: SAFE.side,
+        right: SAFE.right,
+        display: 'flex',
+        justifyContent: 'center',
+        alignItems: 'center',
+        gap: 14,
+        fontFamily: font,
+        fontWeight: 800,
+        fontSize: rtl ? 36 : 35,
+        lineHeight: rtl ? 1.35 : 1.2,
+        whiteSpace: 'nowrap',
+        opacity: 1 - leave,
+        zIndex: 20,
+      }}
+    >
+      <span style={{ background: NILA, color: '#fff', borderRadius: 40, padding: rtl ? '6px 30px 10px' : '10px 30px' }}>{bi(SERIES.name)}</span>
+      <span style={{ background: YELLOW, color: INK, borderRadius: 12, padding: rtl ? '5px 22px 9px' : '9px 22px', rotate: rtl ? '3deg' : '-3deg' }}>{bi(SERIES.label(ep.number))}</span>
+    </div>
+  );
+};
+
+/** One line of handwriting appearing in the reading direction, the pen riding its end. */
+const InkLine: React.FC<{ text: string; at: number; dur: number; size: number; color: string }> = ({ text, at, dur, size, color }) => {
+  const frame = useCurrentFrame();
+  const { lang, rtl } = useLang();
+  const p = interpolate(frame, [at, at + dur], [0, 1], clamp);
+  const edge = -4 + p * 108;
+  const mask = `linear-gradient(${rtl ? 'to left' : 'to right'}, #000 ${edge - 3}%, transparent ${edge + 2}%)`;
+  // The pen lingers a moment at the end of the line, then lifts.
+  const lift = tween(frame, [at + dur + 2, at + dur + 8]);
+  const hop = Math.sin(frame * 1.5) * 5;
+  return (
+    <div style={{ position: 'relative', display: 'inline-block', whiteSpace: 'nowrap', opacity: frame < at ? 0 : 1 }}>
+      <div style={{ padding: '0.5em 0.14em', margin: '-0.5em -0.14em', fontFamily: chalkFont(lang), fontWeight: 700, fontSize: size, lineHeight: '100px', color, maskImage: mask, WebkitMaskImage: mask }}>{text}</div>
+      {lift < 1 ? (
+        <svg width="10" height="10" style={{ position: 'absolute', overflow: 'visible', top: 62 + (p < 1 ? hop : 0) - lift * 60, [rtl ? 'right' : 'left']: `${Math.min(100, Math.max(0, edge))}%`, opacity: 1 - lift }}>
+          <g transform={rtl ? 'translate(10 0) scale(-1 1)' : undefined}>
+            <g transform="rotate(-52)">
+              <path d="M 0 0 L 34 -13 L 34 13 Z" fill="#f4d9b8" />
+              <path d="M 0 0 L 12 -5 L 12 5 Z" fill={color} />
+              <rect x="34" y="-13" width="210" height="26" rx="4" fill={color} />
+              <rect x="34" y="-13" width="210" height="9" rx="4" fill="#ffffff" opacity="0.28" />
+              <rect x="232" y="-15" width="34" height="30" rx="8" fill={INK} />
+            </g>
+          </g>
+        </svg>
+      ) : null}
+    </div>
+  );
+};
+
+/** Pen strokes drawn one after the other, over the page's lines. */
+const Sketch: React.FC<{ at: number; dur: number; strokes: string[]; x: number; y: number }> = ({ at, dur, strokes, x, y }) => {
+  const frame = useCurrentFrame();
+  const each = dur / strokes.length;
+  return (
+    <g transform={`translate(${x} ${y})`} fill="none" stroke="#26357f" strokeWidth="6" strokeLinecap="round" strokeLinejoin="round">
+      {strokes.map((d, i) => {
+        const p = interpolate(frame, [at + i * each, at + (i + 1) * each], [0, 1], clamp);
+        return p > 0 ? <path key={i} d={d} pathLength={1} strokeDasharray={p < 1 ? `${p} 2` : undefined} /> : null;
+      })}
+    </g>
+  );
+};
+
+/** A line of the diary: its words, and the frames it is written between. */
+export type DiaryLine = { text: Bi; at: number; dur: number };
+
+/**
+ * The page that closes an episode: her diary open on her desk, the day in blue
+ * ink, then the verdict in red, and only then, small, whose app it was. The
+ * page slides in at `at`.
+ */
+export const DiaryPage: React.FC<{
+  at: number;
+  lines: DiaryLine[];
+  verdict: { at: number; dur: number };
+  logo: number;
+  /** A small ink drawing under the verdict: SVG paths in a 740 × 350 box, drawn one after the other. */
+  sketch?: { at: number; dur: number; strokes: string[] };
+}> = ({ at, lines, verdict, logo, sketch }) => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const bi = useBi();
+  const { dir, rtl, font } = useLang();
+  const p = spring({ frame: frame - at, fps, config: { damping: 17, stiffness: 120 } });
+  const l = spring({ frame: frame - logo, fps, config: { damping: 15, stiffness: 150 } });
+  const PAGE = { x: 84, y: 300, w: 912, h: 1000 };
+  // Nothing is still while she writes: the page settles a hair closer.
+  const near = 1 + 0.02 * tween(frame, [at, at + 150], [0, 1], (t) => t);
+  return (
+    <AbsoluteFill style={{ background: 'linear-gradient(180deg, #c08a52 0%, #a87140 100%)', overflow: 'hidden' }}>
+      <svg width="1080" height="1920" style={{ position: 'absolute', inset: 0 }}>
+        {[140, 470, 830, 1240, 1610].map((y, i) => (
+          <path key={y} d={`M 0 ${y} Q 300 ${y + (i % 2 ? 26 : -20)} 620 ${y + 6} T 1080 ${y - 8}`} stroke="#8f5c31" strokeWidth="5" fill="none" opacity="0.35" />
+        ))}
+        <rect x="0" y="0" width="1080" height="1920" fill="#fff3d6" opacity="0.06" />
+      </svg>
+      <AbsoluteFill style={{ translate: `0px ${(1 - p) * 1500}px`, rotate: `${(rtl ? -1 : 1) * (-1.6 + (1 - p) * 7)}deg`, scale: String(near), transformOrigin: '540px 800px' }}>
+        <svg width="1080" height="1920" style={{ position: 'absolute', inset: 0, overflow: 'visible' }}>
+          <g transform={rtl ? 'translate(1080 0) scale(-1 1)' : undefined}>
+            <rect x={PAGE.x - 16} y={PAGE.y - 8} width={PAGE.w + 34} height={PAGE.h + 34} rx="28" fill="#6b4116" opacity="0.35" transform="translate(6 18)" />
+            <rect x={PAGE.x - 14} y={PAGE.y - 12} width={PAGE.w + 28} height={PAGE.h + 28} rx="28" fill="#e0a41f" />
+            <rect x={PAGE.x + 6} y={PAGE.y + 6} width={PAGE.w} height={PAGE.h} rx="18" fill="#e9dfc8" />
+            <rect x={PAGE.x} y={PAGE.y} width={PAGE.w} height={PAGE.h} rx="18" fill="#fffaf0" />
+            {Array.from({ length: 8 }, (_, i) => (
+              <path key={i} d={`M ${PAGE.x + 26} ${PAGE.y + 186 + i * 100} H ${PAGE.x + PAGE.w - 26}`} stroke="#c9dcef" strokeWidth="4" />
+            ))}
+            <path d={`M ${PAGE.x + 108} ${PAGE.y} V ${PAGE.y + PAGE.h}`} stroke="#f0a4a4" strokeWidth="4" />
+            {[170, 500, 830].map((y) => (
+              <circle key={y} cx={PAGE.x + 50} cy={PAGE.y + y} r="17" fill="#b98350" />
+            ))}
+            {sketch ? <Sketch {...sketch} x={PAGE.x + 134} y={PAGE.y + 632} /> : null}
+          </g>
+        </svg>
+        <div dir={dir} style={{ position: 'absolute', top: PAGE.y + (rtl ? 88 : 96), left: rtl ? PAGE.x + 30 : PAGE.x + 136, right: rtl ? 1080 - PAGE.x - PAGE.w + 136 : 1080 - PAGE.x - PAGE.w + 20 }}>
+          {lines.map((line, i) => (
+            <div key={i} style={{ height: 100 }}>
+              <InkLine text={bi(line.text)} at={line.at} dur={line.dur} size={rtl ? 70 : 78} color="#26357f" />
+            </div>
+          ))}
+          <div style={{ height: 100, marginTop: 100 }}>
+            <InkLine text={bi(SERIES.verdict)} at={verdict.at} dur={verdict.dur} size={rtl ? 104 : 76} color="#d42a2a" />
+          </div>
+        </div>
+      </AbsoluteFill>
+      <div style={{ position: 'absolute', top: 1352, left: 0, right: 0, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 10, opacity: Math.min(1, l * 1.4), translate: `0px ${(1 - l) * 40}px` }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 16, direction: 'ltr', background: '#fff', borderRadius: 26, padding: '12px 28px', boxShadow: '0 10px 0 rgba(80,45,10,0.22)' }}>
+          <LogoMark width={58} violet={APP.logo.violet} ink={APP.logo.ink} />
+          <span style={{ fontFamily: OUTFIT, fontWeight: 700, fontSize: 50, letterSpacing: -0.8, color: APP.logo.violet, lineHeight: 1.1 }}>
+            Mauri<span style={{ color: APP.logo.ink }}>School</span>
+          </span>
+        </div>
+        <div dir={dir} style={{ fontFamily: font, fontWeight: 700, fontSize: 32, color: '#fff7e6' }}>
+          {bi(SERIES.hashtag)}
+        </div>
+      </div>
+      <Sfx at={at} name="paper" volume={0.55} />
+      {lines.map((line, i) => (
+        <Sfx key={i} at={line.at} name="chalk" volume={0.12} rate={1.3} length={line.dur} />
+      ))}
+      {sketch ? <Sfx at={sketch.at} name="chalk" volume={0.1} rate={1.4} length={sketch.dur} /> : null}
+      <Sfx at={verdict.at} name="chalk" volume={0.16} rate={1.15} length={verdict.dur} />
+    </AbsoluteFill>
+  );
+};

@@ -340,3 +340,53 @@ export const GRADE_TEST = {
   /** Ép. 1's payment as it now reads in the inbox. */
   earlier: '12/10/2026',
 };
+
+/**
+ * « Le journal de Mme Fatimetou » (diary-*): her class, 1re B, and the maths
+ * lesson of Thursday 14 January 2027. The register lists all 28 pupils, in
+ * order, each with a matricule (<school code>S<4 digits>).
+ */
+export const DIARY_CLASS = {
+  name: { fr: '1re B', ar: 'الأولى ب' } as Bi,
+  lesson: {
+    date: new Date(2027, 0, 14),
+    subject: { fr: 'Mathématiques', ar: 'الرياضيات' } as Bi,
+    start: '08:00',
+    end: '10:00',
+  },
+  roster: [
+    { fr: 'Ahmedou Ould Cheikh', ar: 'أحمدو ولد الشيخ' },
+    { fr: 'Amadou Ba', ar: 'آمادو با' },
+    { fr: 'Aminetou Mint Ely', ar: 'أمينتو بنت اعلي' },
+    { fr: 'Binta Diop', ar: 'بينتا جوب' },
+    { fr: 'Cheikh Ould Mohamed', ar: 'الشيخ ولد محمد' },
+    { fr: 'Coumba Sarr', ar: 'كمبا صار' },
+    { fr: 'Demba Sow', ar: 'دمبا صو' },
+    { fr: 'Ely Ould Ahmed', ar: 'اعلي ولد أحمد' },
+    { fr: 'Hamadi Ould Salem', ar: 'حمادي ولد سالم' },
+    { fr: 'Hawa Sy', ar: 'حوا سي' },
+    { fr: 'Isselmou Ould Brahim', ar: 'اسلمو ولد إبراهيم' },
+    { fr: 'Khadijetou Mint Oumar', ar: 'خديجتو بنت عمر' },
+    { fr: 'Lalla Mint Sidi', ar: 'لاله بنت سيدي' },
+    { fr: 'Maïmouna Diallo', ar: 'ميمونة جالو' },
+    { fr: 'Mamadou Kane', ar: 'مامادو كان' },
+    { fr: 'Mariem Mint Salem', ar: 'مريم بنت سالم' },
+    { fr: 'Mohamedou Ould Ali', ar: 'محمدو ولد علي' },
+    { fr: 'Moussa Camara', ar: 'موسى كمرا' },
+    { fr: 'Oumar Sy', ar: 'عمر سي' },
+    { fr: 'Penda Ba', ar: 'بيندا با' },
+    { fr: 'Salem Ould Isselmou', ar: 'سالم ولد اسلمو' },
+    { fr: 'Salka Mint Ahmedou', ar: 'السالكة بنت أحمدو' },
+    { fr: 'Samba Diallo', ar: 'صمبا جالو' },
+    { fr: 'Sidi Ould Mocktar', ar: 'سيدي ولد المختار' },
+    { fr: 'Toutou Mint Cheikh', ar: 'توتو بنت الشيخ' },
+    { fr: 'Vatma Mint Mohamed', ar: 'فاطمة بنت محمد' },
+    { fr: 'Yahya Ould Brahim', ar: 'يحيى ولد إبراهيم' },
+    { fr: 'Zeinabou Mint Sidi', ar: 'زينبو بنت سيدي' },
+  ] as Bi[],
+  codes: [
+    'NEIS0142', 'NEIS0203', 'NEIS0118', 'NEIS0251', 'NEIS0096', 'NEIS0174', 'NEIS0229', 'NEIS0131', 'NEIS0245', 'NEIS0160',
+    'NEIS0109', 'NEIS0152', 'NEIS0238', 'NEIS0217', 'NEIS0195', 'NEIS0126', 'NEIS0181', 'NEIS0263', 'NEIS0147', 'NEIS0222',
+    'NEIS0168', 'NEIS0113', 'NEIS0256', 'NEIS0187', 'NEIS0234', 'NEIS0139', 'NEIS0271', 'NEIS0104',
+  ],
+};

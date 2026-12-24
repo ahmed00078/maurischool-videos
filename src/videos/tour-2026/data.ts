@@ -1,7 +1,8 @@
-import { CLASS_ROSTER, PUPIL_CLASS, REPORT_CARD, TEST } from '../../shared/demo';
+import { CLASS_ROSTER, CLASS_SIZE, LESSON, PUPIL_CLASS, PUPIL_CODE, REPORT_CARD, TEST } from '../../shared/demo';
 import type { Bi } from '../../shared/lang';
 import type { ChildTerm } from '../../shared/ui/childGrades';
 import type { FeesPayment } from '../../shared/ui/fees';
+import type { RegisterClass } from '../../shared/ui/teacher';
 
 /**
  * The tour's story, on the shared school: École Nour El Ilm in October. Khadi
@@ -22,6 +23,15 @@ export const KHADI: Bi = { fr: 'Khadi Mint Ahmed', ar: 'خدي بنت أحمد' 
  */
 const SWAP: Record<number, number> = { 0: 5, 5: 0, 4: 8, 8: 4 };
 export const ROSTER: Bi[] = CLASS_ROSTER.map((name, i) => (i === 2 ? KHADI : CLASS_ROSTER[SWAP[i] ?? i]));
+
+/** The register of that Monday's maths lesson: the rows on screen, each with its matricule. */
+export const REGISTER: RegisterClass = {
+  name: PUPIL_CLASS,
+  roster: ROSTER,
+  codes: ['NEIS0157', 'NEIS0121', PUPIL_CODE, 'NEIS0186', 'NEIS0203', 'NEIS0164', 'NEIS0138', 'NEIS0175', 'NEIS0219', 'NEIS0190'],
+  size: CLASS_SIZE,
+  lesson: LESSON,
+};
 
 /** The maths test with Khadi in class: her 16.5 is the one the teacher types and her father reads. */
 export const KHADI_ROW = 2;

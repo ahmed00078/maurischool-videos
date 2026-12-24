@@ -31,7 +31,7 @@ L'arabe est en arabe standard. À faire relire, ou réécrire en hassaniya si vo
 | 4 | 2 · Finances | Deux. Les finances. Ce qui est encaissé, ce qui est dépensé, le résultat du mois. Le taux de recouvrement, et qui est en retard. Vous n’attendez plus la fin du mois pour savoir. |
 | 5 | 3 · Paie | Trois. La paie des enseignants. Les heures viennent de leur présence. L’application prépare les fiches de paie ; vous vérifiez, vous validez. Une paie juste, que chacun peut vérifier. |
 | 6 | Acte 2 · Vos classes | Ensuite, vos classes. |
-| 7 | 4 · Présence | Quatre. La présence. L’enseignant marque toute la classe en un geste, puis l’élève absent. Le parent le sait le matin même. Et sans réseau, l’appel reste sur le téléphone et part dès que la connexion revient. |
+| 7 | 4 · Présence | Quatre. La présence. L’enseignant touche seulement les absents, puis il valide : les autres sont présents. Le parent le sait le matin même. Et sans réseau, l’appel reste sur le téléphone et part dès que la connexion revient. |
 | 8 | 5 · Notes | Cinq. Les notes. L’enseignant saisit le devoir de toute la classe et le publie. Chaque parent reçoit la note de son enfant. Personne n’attend plus la fin du trimestre pour savoir. |
 | 9 | 6 · Bulletins | Six. Les bulletins. Les moyennes et les rangs se calculent tout seuls. Vous clôturez le trimestre, et chaque bulletin est prêt : à vos couleurs, avec votre cachet, et dans le téléphone des parents. |
 | 10 | 7 · Emploi du temps | Sept. L’emploi du temps. La semaine de chaque classe, de chaque enseignant, de chaque salle. Et si un enseignant est déjà pris sur un créneau, l’application le bloque avant l’erreur. |
@@ -52,7 +52,7 @@ L'arabe est en arabe standard. À faire relire, ou réécrire en hassaniya si vo
 | 4 | 2 · المالية | ثانيًا. المالية. ما حُصِّل وما صُرف وصافي الشهر، ونسبة التحصيل ومن تأخّر في الدفع. لم تعودوا تنتظرون نهاية الشهر لتعرفوا. |
 | 5 | 3 · الرواتب | ثالثًا. رواتب المعلمين. تأتي الساعات من حضورهم، ويُعدّ التطبيق كشوف الرواتب، فتراجعونها وتعتمدونها. رواتب عادلة يتحقق منها الجميع. |
 | 6 | الباب 2 · أقسامكم | ثم أقسامكم. |
-| 7 | 4 · الحضور | رابعًا. الحضور. يسجّل المعلم القسم كله بلمسة ثم يحدّد الغائب، فيعلم وليّ الأمر في الصباح نفسه. وإن انقطعت الشبكة يبقى التسجيل على الهاتف ويُرسَل عند عودتها. |
+| 7 | 4 · الحضور | رابعًا. الحضور. يحدّد المعلم الغائبين فقط ثم يؤكّد، فيُسجَّل الباقون حاضرين. ويعلم وليّ الأمر في الصباح نفسه. وإن انقطعت الشبكة يبقى التسجيل على الهاتف ويُرسَل عند عودتها. |
 | 8 | 5 · الدرجات | خامسًا. الدرجات. يُدخل المعلم درجات القسم كله وينشرها، فيستلم كل وليّ أمر درجة ابنه. لا أحد ينتظر نهاية الفصل ليعرف. |
 | 9 | 6 · كشوف الدرجات | سادسًا. كشوف الدرجات. تُحسب المعدلات والترتيب تلقائيًا. تُقفلون الفصل فيكون كل كشف جاهزًا: بألوان مدرستكم وختمها، وفي هواتف الأولياء. |
 | 10 | 7 · جدول الحصص | سابعًا. جدول الحصص. أسبوع كل قسم وكل معلم وكل قاعة. وإذا كان المعلم مشغولًا في فترة ما، يمنع التطبيق الخطأ قبل وقوعه. |

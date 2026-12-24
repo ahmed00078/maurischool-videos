@@ -132,6 +132,17 @@ export const TEACHER_COPY = {
     },
     pendingSend: { fr: "En attente d'envoi", ar: 'في انتظار الإرسال' },
   },
+  /**
+   * The register since 1 November 2026: it opens empty, the teacher taps the
+   * absent, and one button answers present for the others and sends it.
+   * attendanceCount() gives the two counts their plural.
+   */
+  register: {
+    validate: { fr: 'Valider · {absent}, {present}', ar: 'تأكيد · {absent}، {present}' },
+    success: { fr: 'Appel enregistré', ar: 'تم تسجيل الحضور' },
+    successDetail: { fr: '{present}, {absent}', ar: '{present}، {absent}' },
+    saved: { fr: 'Enregistré', ar: 'تم الحفظ' },
+  },
   status: {
     present: { fr: 'Présent', ar: 'حاضر' },
     absent: { fr: 'Absent', ar: 'غائب' },
@@ -149,6 +160,24 @@ export const TEACHER_COPY = {
   },
   cancel: { fr: 'Annuler', ar: 'إلغاء' },
 } as const satisfies Record<string, unknown>;
+
+/** teacher.json attendance.presentCount_* and absentCount_*: « 1 absent », « 27 présents », « غائب واحد »، « 27 حاضراً ». */
+export const attendanceCount = (kind: 'present' | 'absent', n: number): Bi => {
+  const forms = {
+    present: {
+      fr: ['{n} présent', '{n} présents'],
+      ar: { zero: 'لا أحد حاضر', one: 'حاضر واحد', two: 'حاضران', few: '{n} حاضرين', many: '{n} حاضراً', other: '{n} حاضر' },
+    },
+    absent: {
+      fr: ['{n} absent', '{n} absents'],
+      ar: { zero: 'لا أحد غائب', one: 'غائب واحد', two: 'غائبان', few: '{n} غائبين', many: '{n} غائباً', other: '{n} غائب' },
+    },
+  }[kind];
+  // CLDR: French counts 0 and 1 as « one »; Arabic takes « few » for 3 to 10 and « many » for 11 to 99.
+  const m = n % 100;
+  const ar = n === 0 ? 'zero' : n === 1 ? 'one' : n === 2 ? 'two' : m >= 3 && m <= 10 ? 'few' : m >= 11 ? 'many' : 'other';
+  return { fr: forms.fr[n < 2 ? 0 : 1].replace('{n}', String(n)), ar: forms.ar[ar].replace('{n}', String(n)) };
+};
 
 /** Screens used by the feature scenes (mobile_app/src/i18n: teacher, common, finance). */
 export const SCREEN_COPY = {

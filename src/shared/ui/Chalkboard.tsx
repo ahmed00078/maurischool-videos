@@ -141,6 +141,58 @@ export const BoardScene: React.FC<{ children: React.ReactNode; safeZones?: boole
 );
 
 /**
+ * The same board hanging on a wall, `width` × `height` with its frame, its
+ * tray and the chalk in it: a classroom seen from the desks. Children are laid
+ * out inside the frame.
+ */
+export const WallBoard: React.FC<{ x: number; y: number; width: number; height: number; frame?: number; children?: React.ReactNode }> = ({
+  x,
+  y,
+  width,
+  height,
+  frame = 20,
+  children,
+}) => (
+  <div
+    style={{
+      position: 'absolute',
+      left: x,
+      top: y,
+      width,
+      height,
+      boxSizing: 'border-box',
+      background: BOARD.base,
+      border: `${frame}px solid ${BOARD.wood}`,
+      borderRadius: 10,
+      boxShadow: `0 16px 0 rgba(90,50,10,0.22), 0 0 0 3px ${BOARD.woodDark}, inset 0 0 0 3px ${BOARD.woodDark}, inset 0 0 70px rgba(0,0,0,0.4)`,
+    }}
+  >
+    <ChalkDefs />
+    {/* Old chalk, wiped but not washed. */}
+    {[
+      [0.24, 0.3, 0.42, 0.2, -8, 0.05],
+      [0.72, 0.62, 0.38, 0.22, 10, 0.045],
+      [0.4, 0.86, 0.5, 0.16, 3, 0.035],
+    ].map(([cx, cy, w, h, r, o], i) => (
+      <div
+        key={i}
+        style={{
+          position: 'absolute',
+          left: `${(cx - w / 2) * 100}%`,
+          top: `${(cy - h / 2) * 100}%`,
+          width: `${w * 100}%`,
+          height: `${h * 100}%`,
+          background: `radial-gradient(closest-side, rgba(255,255,255,${o}), transparent)`,
+          rotate: `${r}deg`,
+        }}
+      />
+    ))}
+    {children}
+    <div style={{ position: 'absolute', left: -frame - 14, right: -frame - 14, bottom: -frame - 22, height: 24, borderRadius: 6, background: `linear-gradient(${BOARD.wood}, ${BOARD.woodDark})` }} />
+  </div>
+);
+
+/**
  * One line of chalk writing itself between `at` and `at + dur`, from the start
  * of the line to its end in the reading direction, with the stick of chalk
  * riding the edge. Written lines stay; lay several out with ordinary flexbox.
@@ -152,14 +204,16 @@ export const ChalkLine: React.FC<{
   size: number;
   color?: string;
   weight?: number;
+  /** Draw the stick of chalk at the writing edge; off when someone on screen holds it. */
+  stick?: boolean;
   style?: React.CSSProperties;
-}> = ({ text, at, dur, size, color = CHALK.white, weight, style }) => {
+}> = ({ text, at, dur, size, color = CHALK.white, weight, stick = true, style }) => {
   const frame = useCurrentFrame();
   const { lang, rtl, dir } = useLang();
   const p = interpolate(frame, [at, at + dur], [0, 1], { ...clamp, easing: EASE_IN_OUT });
   // The mask's soft edge runs a little past both ends so the line starts and ends clean.
   const edge = -6 + p * 112;
-  const writing = p > 0 && p < 1;
+  const writing = stick && p > 0 && p < 1;
   const bob = Math.sin(frame * 1.7) * size * 0.08;
   return (
     <div
@@ -171,11 +225,11 @@ export const ChalkLine: React.FC<{
         ...style,
       }}
     >
-      {/* Padded past the advance width: script letters overhang it, and the mask would cut them. */}
+      {/* Padded past the text's own box on every side: script letters overhang it, Ruqaa's dots too, and the mask would cut them. */}
       <div
         style={{
-          padding: '0 0.16em',
-          margin: '0 -0.16em',
+          padding: '0.5em 0.16em',
+          margin: '-0.5em -0.16em',
           fontFamily: chalkFont(lang),
           fontSize: size,
           fontWeight: weight ?? (rtl ? 700 : 600),

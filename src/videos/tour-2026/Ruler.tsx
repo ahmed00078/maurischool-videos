@@ -9,8 +9,8 @@ import { ChildGradesScreen } from '../../shared/ui/childGrades';
 import { ParentFeesScreen } from '../../shared/ui/fees';
 import { FinanceScreen, HomeScreen } from '../../shared/ui/screens';
 import { PaymentScreen } from '../../shared/ui/screens2';
-import { EvaluationScreen, RegisterScreen } from '../../shared/ui/teacher';
-import { childTerm, feesPayment, KHADI, KHADI_ROW, ROSTER, SCORES } from './data';
+import { EvaluationScreen, RegisterSheetScreen } from '../../shared/ui/teacher';
+import { childTerm, feesPayment, KHADI, KHADI_ROW, REGISTER, ROSTER, SCORES } from './data';
 
 /**
  * A working tool, not a cut: the screens the tour uses, three to a frame,
@@ -23,7 +23,7 @@ export const Ruler: React.FC<{ lang: Lang; set: number }> = ({ lang, set }) => {
     ['finance', <FinanceScreen />],
     ['finance 300', <FinanceScreen scroll={300} />],
     ['payment', <PaymentScreen typed={1} value={3000} pupil={KHADI} />],
-    ['register', <RegisterScreen roster={ROSTER} filled={1} absent={[0, 0, 1]} />],
+    ['register', <RegisterSheetScreen klass={REGISTER} marks={{ [KHADI_ROW]: 'absent' }} />],
     ['evaluation', <EvaluationScreen roster={ROSTER} scores={SCORES} typedRow={KHADI_ROW} typed={1} />],
     ['composer', <AnnouncementComposerScreen draft={{ title: CLASS_ANNOUNCEMENT.title[lang], body: CLASS_ANNOUNCEMENT.body[lang], audience: 'class', className: PUPIL_CLASS[lang], total: CLASS_ANNOUNCEMENT.total, breakdown: [...CLASS_ANNOUNCEMENT.breakdown] }} scroll={150} />],
     ['child', <ChildGradesScreen name={KHADI} term={childTerm} />],

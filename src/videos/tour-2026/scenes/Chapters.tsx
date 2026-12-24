@@ -14,11 +14,11 @@ import { IconName, Ionicon } from '../../../shared/ui/Ionicon';
 import { LockScreen, Notification } from '../../../shared/ui/LockScreen';
 import { FinanceScreen, HomeScreen } from '../../../shared/ui/screens';
 import { PaymentScreen } from '../../../shared/ui/screens2';
-import { EvaluationScreen, RegisterScreen } from '../../../shared/ui/teacher';
+import { EvaluationScreen, RegisterSheetScreen } from '../../../shared/ui/teacher';
 import { Rect, useMirror } from '../../../shared/wide';
 import { Chapter, Step, StepClock } from '../chapter';
 import { ROLE } from '../copy';
-import { childTerm, feesPayment, KHADI, KHADI_ROW, KHADI_SCORE, PAYMENT, ROSTER, SCORES } from '../data';
+import { childTerm, feesPayment, KHADI, KHADI_ROW, KHADI_SCORE, PAYMENT, REGISTER, ROSTER, SCORES } from '../data';
 
 /**
  * The ten chapters, declared in the order they play (their `index` in
@@ -215,7 +215,7 @@ export const PayrollChapter: React.FC = () => {
   return <Chapter index={2} steps={steps} benefitAt={18} />;
 };
 
-/** 4 · Attendance: the whole class in one tap, the absent pupil, her parent told. */
+/** 4 · Attendance: the teacher taps the absent pupil and validates, the others are present, her parent is told. */
 export const AttendanceChapter: React.FC = () => {
   const bi = useBi();
   const n = NOTIFS.absence_marked;
@@ -226,17 +226,32 @@ export const AttendanceChapter: React.FC = () => {
       at: 2,
       phone: 'teacher',
       time: '08:05',
-      screen: (c) => <RegisterScreen roster={ROSTER} filled={tween(c.f, [c.beats(2.6), c.beats(4.2)])} absent={[0, 0, tween(c.f, [c.beats(6), c.beats(6.5)])]} allPress={tween(c.f, [c.beats(2.3), c.beats(2.6)]) - tween(c.f, [c.beats(2.6), c.beats(3)])} />,
+      screen: (c) => <RegisterSheetScreen klass={REGISTER} marks={{ [KHADI_ROW]: c.f >= c.beats(2.6) ? 'absent' : undefined }} />,
       rect: { x: 8, y: 176, w: 374, h: 336 },
-      taps: [
-        { at: 2.5, x: 56, y: 190 },
-        { at: 6, x: 340, y: 360 },
-      ],
-      sfx: [click(2.5), { at: 2.7, name: 'switch', volume: 0.5 }, click(6, 1.1)],
+      taps: [{ at: 2.6, x: 340, y: 360 }],
+      sfx: [click(2.6, 1.1)],
+    },
+    {
+      ...who('teacher'),
+      at: 6.5,
+      phone: 'teacher',
+      time: '08:05',
+      screen: (c) => (
+        <RegisterSheetScreen
+          klass={REGISTER}
+          marks={{ [KHADI_ROW]: 'absent' }}
+          press={tween(c.f, [c.beats(3), c.beats(3.2)]) - tween(c.f, [c.beats(3.3), c.beats(3.7)])}
+          validated={c.f >= c.beats(3.3)}
+          saved={c.f >= c.beats(4.1)}
+        />
+      ),
+      rect: { x: 8, y: 450, w: 374, h: 296 },
+      taps: [{ at: 3.1, x: 195, y: 712 }],
+      sfx: [click(3.1), { at: 3.3, name: 'switch', volume: 0.5 }],
     },
     {
       ...who('parent'),
-      at: 12,
+      at: 14.5,
       phone: 'parent',
       time: '08:06',
       lock: true,
