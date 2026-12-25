@@ -6,15 +6,17 @@ import * as M from '../../../shared/cast/moves';
 import * as P from '../../../shared/cast/props';
 import { HAND } from '../../../shared/cast/rig';
 import { Actor, personOf } from '../../../shared/diary/actor';
+import { Choir, CLASS, CLASS_S, classPlays } from '../../../shared/diary/crew';
 import { useSaid } from '../../../shared/diary/script';
 import { Bubble, cellAt, ChalkPuff, Classroom, FLOOR, INK, Layer, popUp, StageCam, tipOf, useClock, useSide } from '../../../shared/diary/stage';
+import { between, spotFor, Spot, Writer } from '../../../shared/diary/writer';
 import { Shot, Vignette } from '../../../shared/fx';
 import { useBi, useLang } from '../../../shared/lang';
 import { Sfx } from '../../../shared/rig';
 import { clamp, EASE_IN_OUT, tween } from '../../../shared/tokens';
 import { Confetti } from '../../../shared/ui/confetti';
 import { AMADOU, COPY, NAMES, YAHYA } from '../copy';
-import { AT_BOARD, between, Choir, CLASS, CLASS_S, classPlays, List, nameSize, spotFor, Spot, writing, Writer, yahyaPos } from '../stage';
+import { AT_BOARD, List, nameSize, writing, yahyaPos } from '../stage';
 
 const { FACE } = M;
 const buildOf = (who: Parameters<typeof personOf>[0]) => personOf(who).build;

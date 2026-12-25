@@ -6,15 +6,17 @@ import * as M from '../../../shared/cast/moves';
 import * as P from '../../../shared/cast/props';
 import { HAND, Pose } from '../../../shared/cast/rig';
 import { Actor, personOf } from '../../../shared/diary/actor';
+import { Choir, classPlays, IN_CLASS } from '../../../shared/diary/crew';
 import { useSaid, useSceneEnd } from '../../../shared/diary/script';
 import { Bubble, cellAt, ChalkPuff, Classroom, FLOOR, INK, Layer, PLATFORM, popUp, StageCam, tipOf, useClock, YELLOW } from '../../../shared/diary/stage';
+import { between, Spot, Writer } from '../../../shared/diary/writer';
 import { Vignette } from '../../../shared/fx';
 import { useBi, useLang } from '../../../shared/lang';
 import { Sfx } from '../../../shared/rig';
 import { BEAT, clamp, EASE_IN_OUT, tween } from '../../../shared/tokens';
 import { CHALK, chalkFont } from '../../../shared/ui/Chalkboard';
 import { AMADOU, COPY, NAMES } from '../copy';
-import { ASIDE, AWAY, between, Choir, classPlays, IN_CLASS, List, nameSize, PODIUM, RUSH, RUSH_END, RUSH_TO, rushSpot, Spot, step, writing, Writer } from '../stage';
+import { ASIDE, AWAY, List, nameSize, PODIUM, RUSH, RUSH_END, RUSH_TO, rushSpot, step, writing } from '../stage';
 
 const { FACE } = M;
 const buildOf = (who: Parameters<typeof personOf>[0]) => personOf(who).build;

@@ -7,7 +7,7 @@ import { blend } from './rig';
  * 0,0, at the figure's scale. No writing on any of them: the whole stage is
  * mirrored in the Arabic cut.
  */
-const book = (o: { cover: string; spine: string; w?: number; h?: number; rot?: number; mark?: React.ReactNode; ribbon?: string }): Prop => ({ level }) => {
+export const book = (o: { cover: string; spine: string; w?: number; h?: number; rot?: number; mark?: React.ReactNode; ribbon?: string }): Prop => ({ level }) => {
   const { cover, spine, w = 118, h = 150, rot = -5, mark, ribbon } = o;
   const line = blend(cover, '#160d1c', 0.55);
   return {

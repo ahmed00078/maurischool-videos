@@ -1,19 +1,15 @@
 import React from 'react';
 import { interpolate } from 'remotion';
-import type { Play } from '../../shared/cast/moves';
-import * as P from '../../shared/cast/props';
-import { act, Cue, FACE, Move } from '../../shared/cast/moves';
-import { Build, jointX, jointY } from '../../shared/cast/rig';
-import { Actor, ActorProps, chalkAt, gripOf, personOf, Role, then } from '../../shared/diary/actor';
-import { BoardHeading, cellAt, ChalkWord, chalkSize, FLOOR, PLATFORM, Retitled, tipOf } from '../../shared/diary/stage';
+import { BoardHeading, cellAt, ChalkWord, chalkSize, Retitled, tipOf } from '../../shared/diary/stage';
+import { between, Spot, spotFor } from '../../shared/diary/writer';
 import { useLang } from '../../shared/lang';
 import { clamp, EASE_IN_OUT, tween } from '../../shared/tokens';
 import { CHALK } from '../../shared/ui/Chalkboard';
 import { AMADOU, BOARD_DATE, BOARD_TITLE, NAMES, PRESENT, TWICE, YAHYA } from './copy';
 
 /**
- * What ép. 1 adds to the classroom: the list as it stands at any moment, the
- * class rep who writes it, and the class behind him.
+ * What ép. 1 adds to the classroom: the list as it stands at any moment, and
+ * the class rep who writes it.
  */
 type Pt = [number, number];
 type L2 = 'fr' | 'ar';
@@ -74,40 +70,8 @@ export const List: React.FC<{ upTo: number; twice?: Stroke | true; stroke?: (i: 
 
 // ── Amadou ──
 
-const BUILD = personOf('amadou').build;
 /** His size at the board: from the platform he reaches the first line, his head just under it. */
 export const AT_BOARD = 1.25;
-
-/** Where his feet are, his size, where the end of his chalk is, and how much each arm is up there with it. */
-export type Spot = { x: number; y: number; s: number; tip: Pt; L: number; R: number };
-const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
-/** Changing hands, one comes off the board before the other goes up to it. */
-const handOver = (a: number, b: number, t: number) => (a === b ? a : a * Math.max(0, 1 - 2 * t) + b * Math.max(0, (t - 0.7) / 0.3));
-export const between = (a: Spot, b: Spot, t: number): Spot => ({
-  x: lerp(a.x, b.x, t),
-  y: lerp(a.y, b.y, t),
-  s: lerp(a.s, b.s, t),
-  // Each hand keeps to its own end of the way: following the other's, it would cross his face.
-  tip: a.L !== b.L && a.R !== b.R ? (t < 0.5 ? a.tip : b.tip) : [lerp(a.tip[0], b.tip[0], t), lerp(a.tip[1], b.tip[1], t)],
-  L: handOver(a.L, b.L, t),
-  R: handOver(a.R, b.R, t),
-});
-
-/**
- * Where he stands to have the chalk at `tip`: on its right, writing with the
- * arm on that side (`L`), or on its left (`R`). He writes the
- * first lines from the platform, and steps down for the last ones.
- */
-export const spotFor = (tip: Pt, side: 'L' | 'R', s = AT_BOARD, feet?: number, b: Build = BUILD): Spot => {
-  const [gx, gy] = gripOf(b);
-  const REACH = b.upper + b.fore;
-  const SHOULDER = b.hipY + b.torso - jointY(b);
-  const ideal = tip[1] + s * (gy + REACH * 0.92 + SHOULDER);
-  const y = feet ?? (tip[1] < 980 ? Math.min(ideal, PLATFORM.y) : FLOOR);
-  const up = (y - SHOULDER * s - tip[1]) / s - gy;
-  const out = Math.min(0.8 * REACH, Math.max(0.3 * REACH, Math.sqrt(Math.max(0, (0.9 * REACH) ** 2 - up ** 2))));
-  return { x: tip[0] + (side === 'L' ? 1 : -1) * s * (jointX(b) + out + gx), y, s, tip, L: side === 'L' ? 1 : 0, R: side === 'R' ? 1 : 0 };
-};
 
 /** Which arm writes in each column: from the right of the name, but for the last column, which ends at the wall. */
 const armFor = (i: number) => (i % 3 === 2 ? 'R' : 'L');
@@ -120,19 +84,6 @@ export const writing = (i: number, p: number, lang: L2): Spot => {
 
 /** At the foot of the board, in front of the class, the chalk in the air. */
 export const PODIUM: Spot = { x: 540, y: 2128, s: 1.3, tip: [735, 1400], L: 0, R: 0 };
-
-/** Amadou (or the teacher, `who`): `spot` puts them somewhere and their chalk on the board, `play` does the rest. */
-export const Writer: React.FC<{ f: number; spot: (f: number) => Spot; play: Play; opacity?: number; empty?: boolean; who?: 'amadou' | 'fatimetou'; other?: ActorProps['holdR'] }> = ({ f, spot, play, opacity, empty, who = 'amadou', other }) => {
-  const q = spot(f);
-  const build = personOf(who).build;
-  const writes = then(play, (p, g) => {
-    const w = spot(g);
-    const tip: Pt = [(w.tip[0] - w.x) / w.s, (w.tip[1] - w.y) / w.s];
-    return chalkAt(build, chalkAt(build, p, 'L', tip, w.L), 'R', tip, w.R);
-  });
-  const right = q.R >= q.L;
-  return <Actor who={who} f={f} play={writes} at={[q.x, q.y]} s={q.s} opacity={opacity} shadow={false} holdL={!empty && !right ? P.chalk : undefined} holdR={!empty && right ? P.chalk : other} />;
-};
 
 // ── the 23 names of the rush ──
 
@@ -164,28 +115,10 @@ export const rushSpot = (f: number, from: Spot, lang: L2): Spot => {
   return between(now, writing(next.i, 0, lang), interpolate(f, [s.at + s.dur, next.at], [0, 1], clamp));
 };
 
-// ── the class ──
+// ── where the class stands ──
 
-/** Six of the class, nearer to us than the board, from the first row's left to its right: two leads we met, one we know, three we do not. */
-export const CLASS: Role[] = ['sidi', 2, 'mariem', 5, 'coumba', 0];
-/** Their places: three either side of the class rep, */
-export const IN_CLASS = [84, 234, 384, 696, 846, 996] as const;
-/** a step back from him, all of them at once, */
+/** A step back from him, all of them at once, */
 export const AWAY = [-62, 96, 256, 824, 984, 1142] as const;
 /** and making room for him at the end of the board. */
 export const ASIDE = [-20, 146, 300, 960, 1118, 1280] as const;
-export const step = (from: readonly number[], to: readonly number[], t: number) => from.map((x, i) => lerp(x, to[i], t));
-export const CLASS_S = 1.2;
-/** Their feet, out of the frame: the tall and the small keep their heads at about the same height, just under the board. */
-export const CLASS_Y = 2074;
-
-/** The six of them, each playing `plays[i]`; `at` is where they stand, `drop` how far under their place they still are. */
-export const Choir: React.FC<{ f: number; plays: Play[]; at?: readonly number[]; drop?: (i: number) => number; s?: number }> = ({ f, plays, at = IN_CLASS, drop, s = CLASS_S }) => (
-  <>
-    {/* The outer ones last: they reach across the others. */}
-    {[2, 1, 0, 3, 4, 5].map((i) => <Actor key={i} who={CLASS[i]} f={f} play={plays[i]} at={[at[i], CLASS_Y + (i % 2) * 26 + (drop?.(i) ?? 0)]} s={s} shadow={false} />)}
-  </>
-);
-
-/** A play for each of the class: `cues(i)`, on a face at rest. */
-export const classPlays = (cues: (i: number) => Cue[], base: (i: number) => Move = () => FACE.calm): Play[] => CLASS.map((who, i) => act(personOf(who).build, cues(i), { seed: i * 3 + 2, base: base(i) }));
+export const step = (from: readonly number[], to: readonly number[], t: number) => from.map((x, i) => x + (to[i] - x) * t);
