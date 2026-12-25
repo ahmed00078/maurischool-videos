@@ -218,11 +218,11 @@ export const score = (source) => {
   };
 
   /** Reverb (unless the score ran it itself, before a tape effect), normalized to -3 dBFS, written to public/<dir>/<file>. */
-  const write = (dir, file = 'music.wav', withReverb = true) => {
+  const write = (dir, file = 'music.wav', withReverb = true, peakDb = -3) => {
     if (withReverb) reverb();
     let peak = 0;
     for (let i = 0; i < N; i++) peak = Math.max(peak, Math.abs(L[i]), Math.abs(R[i]));
-    const gain = 10 ** (-3 / 20) / peak;
+    const gain = 10 ** (peakDb / 20) / peak;
     const buf = Buffer.alloc(44 + N * 4);
     buf.write('RIFF', 0);
     buf.writeUInt32LE(36 + N * 4, 4);

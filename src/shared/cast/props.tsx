@@ -108,6 +108,8 @@ const stick = (color: string, tip: string, l: number, w: number): Prop => () => 
 });
 export const redPen = stick('#d6322c', '#2a1d1a', 78, 10);
 export const chalk = stick('#fffdf4', '#fffdf4', 38, 11);
+/** What comes off the red pen before she writes. */
+export const penCap = stick('#8f1f1b', '#8f1f1b', 34, 14);
 
 /** The guard's ring of keys: they jingle under the hand. */
 export const keys: Prop = ({ level }) => ({

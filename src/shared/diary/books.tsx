@@ -52,10 +52,11 @@ export const openBook = (i: number): Prop => {
 /**
  * Open and flat on a desk, seen from the board: the pages lie back, and only
  * the rim of the cover shows its colour. `leaf` (0 to 1) is a page on its way
- * from one side to the other. The middle of the near edge is at 0,0.
+ * from one side to the other. The middle of the near edge is at 0,0. `look`
+ * gives it another cover than one of the seven.
  */
-export const FlatBook: React.FC<{ i: number; leaf?: number; shut?: boolean }> = ({ i, leaf, shut }) => {
-  const { cover, spine } = BOOKS[i];
+export const FlatBook: React.FC<{ i?: number; look?: { cover: string; spine: string }; leaf?: number; shut?: boolean }> = ({ i = 0, look, leaf, shut }) => {
+  const { cover, spine } = look ?? BOOKS[i];
   const edge = blend(cover, '#160d1c', 0.55);
   if (shut) {
     return (

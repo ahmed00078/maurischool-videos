@@ -7,6 +7,8 @@
 //   public/shared/sfx/run.wav        someone running up, nearer and nearer, then the door
 //   public/shared/sfx/cheer.wav      a class cheering: « ouaaais ! », and everyone claps (3 s)
 //   public/shared/sfx/birds.wav      a tree full of birds leaving it all at once: wings, a few cries, then nothing (2.2 s)
+//   public/shared/sfx/fly.wav        one fly in a great calm, coming, going, sitting down (3.4 s)
+//   public/shared/sfx/snore.wav      a small snore, in and out (1.7 s)
 // Everything is oscillators, noise and filters, so there is nothing to license.
 import { mkdirSync, writeFileSync } from 'node:fs';
 
@@ -293,4 +295,43 @@ const click = (x, at, gain, fc = 2600) => {
     }
   }
   write('birds', room(L, 0.25), room(R, 0.25), -5);
+}
+
+// ── fly: one, going round the microphone, and then it lands ──
+{
+  const LEN = 3.4;
+  const N = Math.floor(LEN * SR);
+  const L = new Float32Array(N);
+  const R = new Float32Array(N);
+  const [f1, f2] = [svf(), svf()];
+  let ph = 0;
+  for (let i = 0; i < N; i++) {
+    const t = i / SR;
+    const near = 0.25 + 0.75 * Math.max(0, Math.sin(2 * Math.PI * (0.34 * t + 0.04 * Math.sin(5 * t)))) ** 1.6;
+    ph += (196 + 26 * near + 9 * Math.sin(2 * Math.PI * 5.3 * t) + 5 * Math.sin(2 * Math.PI * 11.7 * t)) / SR;
+    const saw = 2 * (ph % 1) - 1;
+    const land = t < 3.05 ? 1 : Math.max(0, 1 - (t - 3.05) / 0.05);
+    const y = (f1(saw, 900 + 900 * near, 0.5).band + 0.5 * f2(saw, 2600, 0.5).band) * near * Math.min(1, t / 0.4) * land;
+    const pan = 0.75 * Math.sin(2 * Math.PI * 0.41 * t);
+    L[i] = y * (1 - pan);
+    R[i] = y * (1 + pan);
+  }
+  write('fly', L, R, -12);
+}
+
+// ── snore: air through a small nose, a rattle on the way in, a puff on the way out ──
+{
+  const LEN = 1.7;
+  const N = Math.floor(LEN * SR);
+  const x = new Float32Array(N);
+  const [f1, f2, f3] = [svf(), svf(), svf()];
+  for (let i = 0; i < N; i++) {
+    const t = i / SR;
+    const a = Math.sin(Math.PI * Math.min(1, t / 0.85)) ** 1.4 * (t < 0.85 ? 1 : 0);
+    const b = t > 0.98 ? Math.sin(Math.PI * Math.min(1, (t - 0.98) / 0.62)) ** 1.2 * Math.exp(-(t - 0.98) * 1.6) : 0;
+    const n = rnd();
+    const rattle = 0.35 + 0.65 * Math.max(0, Math.sin(2 * Math.PI * (31 + 8 * t) * t)) ** 3;
+    x[i] = (f1(n, 420 + 260 * t, 0.16).band * rattle + 0.35 * f2(n, 1150, 0.3).band * rattle) * a + f3(n, 950 - 380 * (t - 0.98), 0.34).band * 0.5 * b;
+  }
+  write('snore', room(x, 0.2), undefined, -8);
 }
