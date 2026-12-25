@@ -29,4 +29,5 @@ export const EPISODES: Record<number, EpisodeInfo> = {
   1: { number: 1, title: { fr: 'Les bavards', ar: 'أسماء المشاغبين' } },
   2: { number: 2, title: { fr: 'Quelle page ?', ar: 'أي صفحة؟' } },
   3: { number: 3, title: { fr: 'L’excuse n° 17', ar: 'العذر رقم 17' } },
+  4: { number: 4, title: { fr: 'La fenêtre', ar: 'النافذة' } },
 };

@@ -1,0 +1,51 @@
+{
+  "comment": "What is said in ép. 4 « La fenêtre », in order: the source of the subtitles, the bubbles, the voice files and the timing (see src/shared/diary/script.ts and briefs/diary-serie.md). Times are in beats (0.5 s): `at` from the scene's cut, or `gap` after the line before. who N is the narrator; brahim98 is M. Brahim in 1998, the same actor, younger. The Arabic is a placeholder in standard Arabic, to be rewritten in Hassaniya.",
+  "scenes": [
+    { "id": "hook", "min": 14, "tail": 1.6, "strip": false, "lines": [
+      {"id": "stuck", "who": "N", "at": 0.2, "fr": "M. Brahim dit que cette fenêtre est coincée.", "ar": "الأستاذ إبراهيم يقول إن هذه النافذة عالقة.", "say": {"fr": "Monsieur Brahim dit que cette fenêtre est coincée.", "ar": "الأُستاذ إبراهيم يَقولُ إنَّ هذِهِ النّافِذة عالِقة."}},
+      {"id": "since", "who": "N", "gap": 1.2, "fr": "Depuis 1998.", "ar": "منذ 1998.", "say": {"fr": "Depuis mille neuf cent quatre-vingt-dix-huit.", "ar": "مُنذُ ألفٍ وتِسعِمِئةٍ وثَمانيةٍ وتِسعين."}},
+      {"id": "why", "who": "N", "gap": 1.4, "fr": "Personne ne lui a jamais demandé pourquoi.", "ar": "ولم يسأله أحد: لماذا؟", "say": {"ar": "وَلَم يَسألهُ أحَد: لِماذا؟"}}
+    ] },
+    { "id": "rule", "min": 24, "tail": 1.4, "lines": [
+      {"id": "window", "who": "diallo", "at": 2.4, "fr": "Monsieur Brahim, la fenêtre !", "ar": "أستاذ إبراهيم، النافذة!", "say": {"ar": "أُستاذ إبراهيم، النّافِذة!"}},
+      {"id": "itis", "who": "brahim", "gap": 0.9, "fr": "Elle est coincée.", "ar": "إنها عالقة.", "say": {"ar": "إنَّها عالِقة."}},
+      {"id": "heat", "who": "N", "gap": 1.0, "fr": "La chaleur.", "ar": "الحر.", "say": {"ar": "الحَرّ."}},
+      {"id": "sand", "who": "N", "gap": 1.5, "fr": "Le sable.", "ar": "الرمل.", "say": {"ar": "الرَّمل."}},
+      {"id": "rain", "who": "N", "gap": 1.5, "fr": "La pluie.", "ar": "المطر.", "say": {"ar": "المَطَر."}},
+      {"id": "again", "who": "brahim", "gap": 1.8, "fr": "Coincée.", "ar": "عالقة.", "say": {"ar": "عالِقة."}},
+      {"id": "three", "who": "N", "gap": 1.3, "fr": "Trois directeurs ont essayé.", "ar": "ثلاثة مديرين حاولوا.", "say": {"ar": "ثَلاثةُ مُديرينَ حاوَلوا."}}
+    ] },
+    { "id": "visitor", "min": 28, "tail": 4.4, "lines": [
+      {"id": "sir", "who": "pilot", "at": 6.4, "fr": "Monsieur Brahim…", "ar": "أستاذ إبراهيم…", "say": {"ar": "أُستاذ إبراهيم…"}},
+      {"id": "forgot", "who": "pilot", "gap": 1.2, "fr": "Vous ne vous souvenez sûrement pas de moi.", "ar": "لا بد أنك لا تذكرني.", "say": {"ar": "لا بُدَّ أنَّكَ لا تَذكُرُني."}},
+      {"id": "third", "who": "brahim", "gap": 4.2, "fr": "Troisième place. Près de la fenêtre.", "ar": "المقعد الثالث. قرب النافذة.", "say": {"ar": "المَقعَدُ الثّالِث. قُربَ النّافِذة."}},
+      {"id": "names", "who": "N", "gap": 1.3, "fr": "Il oublie les prénoms. Jamais les places.", "ar": "ينسى الأسماء. ولا ينسى المقاعد.", "say": {"ar": "يَنسى الأسماء. ولا يَنسى المَقاعِد."}}
+    ] },
+    { "id": "past", "min": 32, "tail": 11, "lines": [
+      {"id": "board", "who": "brahim98", "at": 4.2, "fr": "Regarde le tableau.", "ar": "انظر إلى السبورة.", "say": {"ar": "اُنظُر إلى السَّبّورة."}},
+      {"id": "board2", "who": "brahim98", "gap": 3.4, "fr": "Le tableau.", "ar": "السبورة.", "say": {"ar": "السَّبّورة."}},
+      {"id": "sky", "who": "brahim98", "gap": 3.4, "fr": "Le ciel n’est pas au programme.", "ar": "السماء ليست في المقرر.", "say": {"ar": "السَّماءُ لَيسَت في المُقَرَّر."}},
+      {"id": "rose", "who": "N", "gap": 1.8, "fr": "Ce jour-là, il s’est levé pour la fermer.", "ar": "ذلك اليوم، قام ليغلقها.", "say": {"ar": "ذلِكَ اليَوم، قامَ لِيُغلِقَها."}}
+    ] },
+    { "id": "today", "min": 20, "tail": 4, "lines": [
+      {"id": "said", "who": "pilot", "at": 1.6, "fr": "Vous me disiez : le ciel n’est pas au programme.", "ar": "كنت تقول لي: السماء ليست في المقرر.", "say": {"ar": "كُنتَ تَقولُ لي: السَّماءُ لَيسَت في المُقَرَّر."}},
+      {"id": "mind", "who": "brahim", "gap": 1.6, "fr": "Je me souviens.", "ar": "أذكر ذلك.", "say": {"ar": "أذكُرُ ذلِك."}},
+      {"id": "sir", "who": "pilot", "gap": 2.0, "fr": "Monsieur…", "ar": "يا أستاذ…", "say": {"ar": "يا أُستاذ…"}},
+      {"id": "was", "who": "pilot", "gap": 0.9, "fr": "Il y était.", "ar": "كانت فيه.", "say": {"ar": "كانَت فيه."}}
+    ] },
+    { "id": "turn", "min": 28, "tail": 3, "lines": [
+      {"id": "poor", "who": "diallo", "at": 5.6, "fr": "Cette pauvre fenêtre, coincée depuis…", "ar": "هذه النافذة المسكينة، عالقة منذ…", "say": {"ar": "هذِهِ النّافِذة المِسكينة، عالِقةٌ مُنذُ…"}},
+      {"id": "never", "who": "N", "gap": 11, "fr": "Elle n’a jamais été coincée.", "ar": "لم تكن عالقة يوما.", "say": {"ar": "لَم تَكُن عالِقةً يَومًا."}}
+    ] },
+    { "id": "answer", "min": 28, "tail": 6, "lines": [
+      {"id": "leave", "who": "brahim", "at": 7, "fr": "Laissez-la ouverte.", "ar": "اتركوها مفتوحة.", "say": {"ar": "اُترُكوها مَفتوحة."}},
+      {"id": "others", "who": "brahim", "gap": 8, "fr": "Il y en aura d’autres.", "ar": "سيأتي غيره.", "say": {"ar": "سَيَأتي غَيرُه."}}
+    ] },
+    { "id": "diary", "min": 26, "tail": 2.4, "strip": false, "lines": [
+      {"id": "pilot", "who": "N", "at": 1.2, "fr": "Un pilote s’est assis à la troisième place.", "ar": "جلس طيار في المقعد الثالث.", "say": {"ar": "جَلَسَ طَيّارٌ في المَقعَدِ الثّالِث."}},
+      {"id": "verdict", "who": "N", "gap": 1.2, "fr": "Journée…", "ar": "يوم…", "say": {"fr": "Journée…", "ar": "يَومٌ…"}},
+      {"id": "changed", "who": "N", "gap": 2.6, "fr": "pas tout à fait normale.", "ar": "ليس عاديا تماما.", "say": {"ar": "لَيسَ عاديًّا تَمامًا."}},
+      {"id": "ps", "who": "N", "gap": 3.6, "fr": "P.-S. Dans ma classe aussi, une fenêtre est coincée.", "ar": "ملاحظة: في قسمي أيضا، صارت نافذة عالقة.", "say": {"fr": "Dans ma classe aussi, une fenêtre est coincée.", "ar": "في قِسمي أيضًا، صارَت نافِذةٌ عالِقة."}}
+    ] }
+  ]
+}
