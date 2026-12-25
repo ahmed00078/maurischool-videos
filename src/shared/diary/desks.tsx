@@ -58,7 +58,8 @@ export const handsDown: Move = (_, b) => hands(b);
 export type OnDesk = { leaf?: number; shut?: boolean; none?: boolean; bag?: number };
 
 const WOOD = { top: '#c98d55', far: '#dca46b', front: '#9a6538', dark: '#744a26' };
-const Desk: React.FC<{ on: OnDesk; book: number }> = ({ on, book }) => (
+/** One pupil's desk, seen from in front of it, the middle of its far edge at 0,0. */
+export const Desk: React.FC<{ on: OnDesk; book: number }> = ({ on, book }) => (
   <g strokeLinejoin="round">
     <path d="M -110 62 H 110 V 450 H -110 Z" fill={WOOD.front} stroke={WOOD.dark} strokeWidth="3" />
     <path d="M -84 102 H 84 V 216 H -84 Z M -84 246 H 84 V 400 H -84 Z" fill={WOOD.dark} opacity="0.22" />
@@ -71,7 +72,7 @@ const Desk: React.FC<{ on: OnDesk; book: number }> = ({ on, book }) => (
 
 const BAGS = ['#e0564a', '#2f6fc4', '#3f9a5a', '#f08a24', '#7a4bb0', '#1fa5a8', '#d9568f'];
 /** A school bag on the desk, wide open: `shake` moves it about while somebody digs in it. */
-const Bag: React.FC<{ color: string; shake: number }> = ({ color, shake }) => (
+export const Bag: React.FC<{ color: string; shake: number }> = ({ color, shake }) => (
   <g transform={`translate(${n1(Math.sin(shake * 1.3) * 5)} 58) rotate(${n1(Math.sin(shake) * 3)})`} strokeLinejoin="round" stroke={INK} strokeWidth="3.4">
     <path d="M -78 -112 Q 0 -146 78 -112 L 70 -92 H -70 Z" fill="#2a2440" />
     <path d="M -84 -104 Q 0 -78 84 -104 L 76 -6 Q 0 8 -76 -6 Z" fill={color} />
@@ -82,11 +83,11 @@ const Bag: React.FC<{ color: string; shake: number }> = ({ color, shake }) => (
 );
 
 /** What of an arm lies on the desk: the hand again, with what it holds, over the desk that hides it. */
-export const HandsOver: React.FC<{ who: Role; play: Play; f: number; hold?: Partial<Record<Side, Prop>> }> = ({ who, play, f, hold = {} }) => {
+export const HandsOver: React.FC<{ who: Role; play: Play; f: number; hold?: Partial<Record<Side, Prop>>; shown?: number }> = ({ who, play, f, hold = {}, shown = SHOWN }) => {
   const { build, skin } = personOf(who);
   const p = play(f);
   const j = solve(build, p);
-  const edge = -(build.hipY + build.torso * (1 - SHOWN));
+  const edge = -(build.hipY + build.torso * (1 - shown));
   return (
     <>
       {SIDES.map((s) => {
