@@ -1,10 +1,11 @@
 import React from 'react';
 import { AbsoluteFill } from 'remotion';
+import type { Prop } from '../cast/figure';
 import type { Cue, Move, Play } from '../cast/moves';
 import { act, FACE } from '../cast/moves';
 import { HandArt } from '../cast/hand';
 import { Build, HAND, jointX, n1, reachNear, sgn, SIDES, solve } from '../cast/rig';
-import type { Pose } from '../cast/rig';
+import type { Pose, Side } from '../cast/rig';
 import { useLang } from '../lang';
 import { Actor, ActorProps, personOf, Role } from './actor';
 import { FlatBook } from './books';
@@ -34,7 +35,7 @@ export const seatOf = (who: Role) => SEATS.findIndex((s) => s.who === who);
 /** The far edge of each row's desks, and the size of who sits there. */
 export const ROWS = [{ y: 1392, s: 1.3 }, { y: 936, s: 1.06 }] as const;
 /** How much of the body shows above the desk, in torsos. */
-const SHOWN = 0.62;
+export const SHOWN = 0.62;
 /** Where the feet of somebody sitting there would be: behind the desk, nobody sees them. */
 export const feetAt = (i: number): [number, number] => {
   const { who, x, row } = SEATS[i];
@@ -80,8 +81,8 @@ const Bag: React.FC<{ color: string; shake: number }> = ({ color, shake }) => (
   </g>
 );
 
-/** What of an arm lies on the desk: the hand again, over the desk that hides it. */
-const HandsOver: React.FC<{ who: Role; play: Play; f: number }> = ({ who, play, f }) => {
+/** What of an arm lies on the desk: the hand again, with what it holds, over the desk that hides it. */
+export const HandsOver: React.FC<{ who: Role; play: Play; f: number; hold?: Partial<Record<Side, Prop>> }> = ({ who, play, f, hold = {} }) => {
   const { build, skin } = personOf(who);
   const p = play(f);
   const j = solve(build, p);
@@ -94,7 +95,7 @@ const HandsOver: React.FC<{ who: Role; play: Play; f: number }> = ({ who, play, 
         if (y < edge - 42 || y > edge + 14 || Math.abs(x) > build.shoulder * 1.3) return null;
         return (
           <g key={s} transform={`translate(${n1(x)} ${n1(y)}) rotate(${n1(-j.foreAng[s] - sgn(s) * (p[`w${s}`] as number))}) scale(${n1(sgn(s) * build.hand * 100) / 100} ${build.hand})`}>
-            <HandArt shape={p[`h${s}`]} skin={skin} />
+            <HandArt shape={p[`h${s}`]} skin={skin} under={hold[s]?.({ skin, side: s, level: '' }).under} />
           </g>
         );
       })}
@@ -130,6 +131,30 @@ const Window: React.FC<{ x: number; y: number; w: number; h: number; id: string 
     <rect x={x - 26} y={y + h + 14} width={w + 52} height="16" rx="4" fill="#fff4dc" stroke="#d9b184" strokeWidth="2.4" />
   </g>
 );
+
+/** The back of the classroom: its wall, two windows, the clock (when it is given the time) and the floor. Inside a <Layer>. */
+export const BackWall: React.FC<{ minutes?: number; second?: number }> = ({ minutes, second }) => {
+  const id = React.useId().replace(/[^a-zA-Z0-9]/g, '');
+  return (
+    <>
+      <defs>
+        <linearGradient id={`w${id}`} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#f7dfb3" /><stop offset="1" stopColor="#ebc68f" /></linearGradient>
+        <linearGradient id={`d${id}`} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#3aa39a" /><stop offset="1" stopColor="#257a76" /></linearGradient>
+        <linearGradient id={`s${id}`} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#8fd0ea" /><stop offset="1" stopColor="#dff1f2" /></linearGradient>
+      </defs>
+      <rect x="-900" y="-500" width="2900" height="1400" fill={`url(#w${id})`} />
+      <rect x="-900" y="800" width="2900" height="330" fill={`url(#d${id})`} />
+      <rect x="-900" y="790" width="2900" height="13" fill="#fff4dc" opacity="0.85" />
+      <rect x="-900" y="1108" width="2900" height="24" fill="#1f625f" />
+      <rect x="-900" y="1130" width="2900" height="1400" fill="#d9b184" />
+      {[0, 1, 2, 3, 4].map((k) => <path key={k} d={`M -900 ${1180 + k * 74 + k * k * 22} H 2000`} stroke="#c39a6b" strokeWidth={3 + k * 0.8} />)}
+      {Array.from({ length: 13 }, (_, k) => <path key={k} d={`M ${540 + (k - 6) * 150} 1130 L ${540 + (k - 6) * 330} 2500`} stroke="#c39a6b" strokeWidth="3.5" />)}
+      <Window x={70} y={462} w={262} h={236} id={`s${id}`} />
+      <Window x={728} y={462} w={262} h={236} id={`s${id}`} />
+      {minutes === undefined ? null : <WallClock {...CLOCK} minutes={minutes} second={second} />}
+    </>
+  );
+};
 
 export type ClassProps = {
   f: number;
@@ -178,21 +203,9 @@ export const ClassAtDesks: React.FC<ClassProps> = ({ f, plays, desk, with: given
     <AbsoluteFill>
       <Layer>
         <defs>
-          <linearGradient id={`w${id}`} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#f7dfb3" /><stop offset="1" stopColor="#ebc68f" /></linearGradient>
-          <linearGradient id={`d${id}`} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#3aa39a" /><stop offset="1" stopColor="#257a76" /></linearGradient>
-          <linearGradient id={`s${id}`} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#8fd0ea" /><stop offset="1" stopColor="#dff1f2" /></linearGradient>
           <linearGradient id={`b${id}`} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#fff6d2" stopOpacity="0" /><stop offset="0.45" stopColor="#fff6d2" /><stop offset="1" stopColor="#fff6d2" stopOpacity="0.5" /></linearGradient>
         </defs>
-        <rect x="-900" y="-500" width="2900" height="1400" fill={`url(#w${id})`} />
-        <rect x="-900" y="800" width="2900" height="330" fill={`url(#d${id})`} />
-        <rect x="-900" y="790" width="2900" height="13" fill="#fff4dc" opacity="0.85" />
-        <rect x="-900" y="1108" width="2900" height="24" fill="#1f625f" />
-        <rect x="-900" y="1130" width="2900" height="1400" fill="#d9b184" />
-        {[0, 1, 2, 3, 4].map((k) => <path key={k} d={`M -900 ${1180 + k * 74 + k * k * 22} H 2000`} stroke="#c39a6b" strokeWidth={3 + k * 0.8} />)}
-        {Array.from({ length: 13 }, (_, k) => <path key={k} d={`M ${540 + (k - 6) * 150} 1130 L ${540 + (k - 6) * 330} 2500`} stroke="#c39a6b" strokeWidth="3.5" />)}
-        <Window x={70} y={462} w={262} h={236} id={`s${id}`} />
-        <Window x={728} y={462} w={262} h={236} id={`s${id}`} />
-        <WallClock {...CLOCK} minutes={minutes} second={second} />
+        <BackWall minutes={minutes} second={second} />
         {row(1)}
         {aisle}
         {row(0)}

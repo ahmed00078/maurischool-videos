@@ -60,7 +60,7 @@ export const DiaryTag: React.FC<{ out?: number }> = ({ out }) => {
 };
 
 /** One line of handwriting appearing in the reading direction, the pen riding its end. */
-const InkLine: React.FC<{ text: string; at: number; dur: number; size: number; color: string; next?: number }> = ({ text, at, dur, size, color, next = Infinity }) => {
+export const InkLine: React.FC<{ text: string; at: number; dur: number; size: number; color: string; next?: number }> = ({ text, at, dur, size, color, next = Infinity }) => {
   const frame = useCurrentFrame();
   const { lang, rtl } = useLang();
   const p = interpolate(frame, [at, at + dur], [0, 1], clamp);
@@ -88,6 +88,26 @@ const InkLine: React.FC<{ text: string; at: number; dur: number; size: number; c
     </div>
   );
 };
+
+/** The blue and the red of her pens. */
+export const PENS = { blue: '#26357f', red: '#d42a2a' } as const;
+
+/** A page of her diary: the yellow cover's edge round it, `rows` ruled lines from `first` down, `pitch` apart, the margin, the holes. Inside an SVG. */
+export const PageArt: React.FC<{ x: number; y: number; w: number; h: number; rows?: number; first?: number; pitch?: number; margin?: number; holes?: number[] }> = ({ x, y, w, h, rows = 8, first = 186, pitch = 100, margin = 108, holes = [170, 500, 830] }) => (
+  <>
+    <rect x={x - 16} y={y - 8} width={w + 34} height={h + 34} rx="28" fill="#6b4116" opacity="0.35" transform="translate(6 18)" />
+    <rect x={x - 14} y={y - 12} width={w + 28} height={h + 28} rx="28" fill="#e0a41f" />
+    <rect x={x + 6} y={y + 6} width={w} height={h} rx="18" fill="#e9dfc8" />
+    <rect x={x} y={y} width={w} height={h} rx="18" fill="#fffaf0" />
+    {Array.from({ length: rows }, (_, i) => (
+      <path key={i} d={`M ${x + 26} ${y + first + i * pitch} H ${x + w - 26}`} stroke="#c9dcef" strokeWidth="4" />
+    ))}
+    <path d={`M ${x + margin} ${y} V ${y + h}`} stroke="#f0a4a4" strokeWidth="4" />
+    {holes.map((q) => (
+      <circle key={q} cx={x + 50} cy={y + q} r="17" fill="#b98350" />
+    ))}
+  </>
+);
 
 /** Pen strokes drawn one after the other, over the page's lines. */
 const Sketch: React.FC<{ at: number; dur: number; strokes: string[]; x: number; y: number }> = ({ at, dur, strokes, x, y }) => {
@@ -120,7 +140,9 @@ export const DiaryPage: React.FC<{
   ps?: DiaryLine;
   /** A small ink drawing at the foot of the page: SVG paths in a 740 × 350 box, drawn one after the other. */
   sketch?: { at: number; dur: number; strokes: string[] };
-}> = ({ at, lines, verdict, logo, ps, sketch }) => {
+  /** A few words in red beside the drawing, from its end. */
+  note?: Bi;
+}> = ({ at, lines, verdict, logo, ps, sketch, note }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const bi = useBi();
@@ -141,35 +163,30 @@ export const DiaryPage: React.FC<{
       <AbsoluteFill style={{ translate: `0px ${(1 - p) * 1500}px`, rotate: `${(rtl ? -1 : 1) * (-1.6 + (1 - p) * 7)}deg`, scale: String(near), transformOrigin: '540px 800px' }}>
         <svg width="1080" height="1920" style={{ position: 'absolute', inset: 0, overflow: 'visible' }}>
           <g transform={rtl ? 'translate(1080 0) scale(-1 1)' : undefined}>
-            <rect x={PAGE.x - 16} y={PAGE.y - 8} width={PAGE.w + 34} height={PAGE.h + 34} rx="28" fill="#6b4116" opacity="0.35" transform="translate(6 18)" />
-            <rect x={PAGE.x - 14} y={PAGE.y - 12} width={PAGE.w + 28} height={PAGE.h + 28} rx="28" fill="#e0a41f" />
-            <rect x={PAGE.x + 6} y={PAGE.y + 6} width={PAGE.w} height={PAGE.h} rx="18" fill="#e9dfc8" />
-            <rect x={PAGE.x} y={PAGE.y} width={PAGE.w} height={PAGE.h} rx="18" fill="#fffaf0" />
-            {Array.from({ length: 8 }, (_, i) => (
-              <path key={i} d={`M ${PAGE.x + 26} ${PAGE.y + 186 + i * 100} H ${PAGE.x + PAGE.w - 26}`} stroke="#c9dcef" strokeWidth="4" />
-            ))}
-            <path d={`M ${PAGE.x + 108} ${PAGE.y} V ${PAGE.y + PAGE.h}`} stroke="#f0a4a4" strokeWidth="4" />
-            {[170, 500, 830].map((y) => (
-              <circle key={y} cx={PAGE.x + 50} cy={PAGE.y + y} r="17" fill="#b98350" />
-            ))}
+            <PageArt {...PAGE} />
             {sketch ? <g transform={ps ? `translate(${(PAGE.x + 134) * 0.22 + 60} ${(PAGE.y + 716) - (PAGE.y + 632) * 0.76}) scale(0.76)` : undefined}><Sketch {...sketch} x={PAGE.x + 134} y={PAGE.y + 632} /></g> : null}
           </g>
         </svg>
         <div dir={dir} style={{ position: 'absolute', top: PAGE.y + (rtl ? 88 : 96), left: rtl ? PAGE.x + 30 : PAGE.x + 136, right: rtl ? 1080 - PAGE.x - PAGE.w + 136 : 1080 - PAGE.x - PAGE.w + 20 }}>
           {lines.map((line, i) => (
             <div key={i} style={{ height: 100 }}>
-              <InkLine text={bi(line.text)} at={line.at} dur={line.dur} next={lines[i + 1]?.at ?? verdict.at} size={rtl ? 70 : 78} color="#26357f" />
+              <InkLine text={bi(line.text)} at={line.at} dur={line.dur} next={lines[i + 1]?.at ?? verdict.at} size={rtl ? 70 : 78} color={PENS.blue} />
             </div>
           ))}
           <div style={{ height: 100, marginTop: 100 }}>
-            <InkLine text={bi(SERIES.verdict)} at={verdict.at} dur={verdict.dur} size={rtl ? 104 : 76} color="#d42a2a" />
+            <InkLine text={bi(SERIES.verdict)} at={verdict.at} dur={verdict.dur} size={rtl ? 104 : 76} color={PENS.red} />
           </div>
           {ps ? (
             <div style={{ height: 100 }}>
-              <InkLine text={bi(ps.text)} at={ps.at} dur={ps.dur} size={rtl ? 56 : 58} color="#26357f" />
+              <InkLine text={bi(ps.text)} at={ps.at} dur={ps.dur} size={rtl ? 56 : 58} color={PENS.blue} />
             </div>
           ) : null}
         </div>
+        {sketch && note ? (
+          <div dir={dir} style={{ position: 'absolute', top: PAGE.y + 868, insetInlineStart: PAGE.x + 468, rotate: rtl ? '4deg' : '-4deg' }}>
+            <InkLine text={bi(note)} at={sketch.at + sketch.dur} dur={16} size={rtl ? 60 : 66} color={PENS.red} />
+          </div>
+        ) : null}
       </AbsoluteFill>
       <div style={{ position: 'absolute', top: 1352, left: 0, right: 0, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 10, opacity: Math.min(1, l * 1.4), translate: `0px ${(1 - l) * 40}px` }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 16, direction: 'ltr', background: '#fff', borderRadius: 26, padding: '12px 28px', boxShadow: '0 10px 0 rgba(80,45,10,0.22)' }}>

@@ -1,0 +1,348 @@
+{
+ "comment": "Written by scripts/diary/lay-voice.mjs from script.json and public/diary-03/voice/ar/. Do not edit.",
+ "scenes": {
+  "hook": {
+   "beats": 18,
+   "marks": {
+    "all": 0.2,
+    "all.end": 8.18,
+    "count": 9.28,
+    "count.end": 16.1
+   },
+   "lines": [
+    {
+     "src": "diary-03/voice/ar/hook-all.wav",
+     "offsetSeconds": 0.06,
+     "speech": [
+      0.1,
+      4.09
+     ]
+    },
+    {
+     "src": "diary-03/voice/ar/hook-count.wav",
+     "offsetSeconds": 4.6,
+     "speech": [
+      4.64,
+      8.05
+     ]
+    }
+   ]
+  },
+  "rule": {
+   "beats": 26,
+   "marks": {
+    "ask": 1.8,
+    "ask.end": 4.96,
+    "night": 6.26,
+    "night.end": 9.26,
+    "go": 11.16,
+    "go.end": 16.48,
+    "one": 17.68,
+    "one.end": 23.5
+   },
+   "lines": [
+    {
+     "src": "diary-03/voice/ar/rule-ask.wav",
+     "offsetSeconds": 0.86,
+     "speech": [
+      0.9,
+      2.48
+     ]
+    },
+    {
+     "src": "diary-03/voice/ar/rule-night.wav",
+     "offsetSeconds": 3.09,
+     "speech": [
+      3.13,
+      4.63
+     ]
+    },
+    {
+     "src": "diary-03/voice/ar/rule-go.wav",
+     "offsetSeconds": 5.54,
+     "speech": [
+      5.58,
+      8.24
+     ]
+    },
+    {
+     "src": "diary-03/voice/ar/rule-one.wav",
+     "offsetSeconds": 8.8,
+     "speech": [
+      8.84,
+      11.75
+     ]
+    }
+   ]
+  },
+  "goat": {
+   "beats": 20,
+   "marks": {
+    "ate": 0.8,
+    "ate.end": 2.98,
+    "checked": 5.98,
+    "checked.end": 13.82,
+    "true": 15.72,
+    "true.end": 17.56
+   },
+   "lines": [
+    {
+     "src": "diary-03/voice/ar/goat-ate.wav",
+     "offsetSeconds": 0.36,
+     "speech": [
+      0.4,
+      1.49
+     ]
+    },
+    {
+     "src": "diary-03/voice/ar/goat-checked.wav",
+     "offsetSeconds": 2.95,
+     "speech": [
+      2.99,
+      6.91
+     ]
+    },
+    {
+     "src": "diary-03/voice/ar/goat-true.wav",
+     "offsetSeconds": 7.82,
+     "speech": [
+      7.86,
+      8.78
+     ]
+    }
+   ]
+  },
+  "wind": {
+   "beats": 18,
+   "marks": {
+    "blew": 0.8,
+    "blew.end": 2.64,
+    "calm": 7.64,
+    "calm.end": 15.04
+   },
+   "lines": [
+    {
+     "src": "diary-03/voice/ar/wind-blew.wav",
+     "offsetSeconds": 0.36,
+     "speech": [
+      0.4,
+      1.32
+     ]
+    },
+    {
+     "src": "diary-03/voice/ar/wind-calm.wav",
+     "offsetSeconds": 3.78,
+     "speech": [
+      3.82,
+      7.52
+     ]
+    }
+   ]
+  },
+  "nap": {
+   "beats": 20,
+   "marks": {
+    "lent": 0.8,
+    "lent.end": 4.28,
+    "looking": 8.28,
+    "looking.end": 16.62
+   },
+   "lines": [
+    {
+     "src": "diary-03/voice/ar/nap-lent.wav",
+     "offsetSeconds": 0.36,
+     "speech": [
+      0.4,
+      2.14
+     ]
+    },
+    {
+     "src": "diary-03/voice/ar/nap-looking.wav",
+     "offsetSeconds": 4.1,
+     "speech": [
+      4.14,
+      8.31
+     ]
+    }
+   ]
+  },
+  "runs": {
+   "beats": 15,
+   "marks": {
+    "sister": 0.8,
+    "sister.end": 2.52,
+    "four": 3.02,
+    "four.end": 4.78,
+    "taxi": 5.48,
+    "taxi.end": 6.54,
+    "eleven": 6.84,
+    "eleven.end": 9.14,
+    "camel": 9.64,
+    "camel.end": 10.46,
+    "six": 10.66,
+    "six.end": 12.74
+   },
+   "lines": [
+    {
+     "src": "diary-03/voice/ar/runs-sister.wav",
+     "offsetSeconds": 0.36,
+     "speech": [
+      0.4,
+      1.26
+     ]
+    },
+    {
+     "src": "diary-03/voice/ar/runs-four.wav",
+     "offsetSeconds": 1.47,
+     "speech": [
+      1.51,
+      2.39
+     ]
+    },
+    {
+     "src": "diary-03/voice/ar/runs-taxi.wav",
+     "offsetSeconds": 2.7,
+     "speech": [
+      2.74,
+      3.27
+     ]
+    },
+    {
+     "src": "diary-03/voice/ar/runs-eleven.wav",
+     "offsetSeconds": 3.38,
+     "speech": [
+      3.42,
+      4.57
+     ]
+    },
+    {
+     "src": "diary-03/voice/ar/runs-camel.wav",
+     "offsetSeconds": 4.78,
+     "speech": [
+      4.82,
+      5.23
+     ]
+    },
+    {
+     "src": "diary-03/voice/ar/runs-six.wav",
+     "offsetSeconds": 5.29,
+     "speech": [
+      5.33,
+      6.37
+     ]
+    }
+   ]
+  },
+  "turn": {
+   "beats": 32,
+   "marks": {
+    "forgot": 9.6,
+    "forgot.end": 13.06,
+    "never": 17.66,
+    "never.end": 21.5,
+    "ok": 24.1,
+    "ok.end": 28.52
+   },
+   "lines": [
+    {
+     "src": "diary-03/voice/ar/turn-forgot.wav",
+     "offsetSeconds": 4.76,
+     "speech": [
+      4.8,
+      6.53
+     ]
+    },
+    {
+     "src": "diary-03/voice/ar/turn-never.wav",
+     "offsetSeconds": 8.79,
+     "speech": [
+      8.83,
+      10.75
+     ]
+    },
+    {
+     "src": "diary-03/voice/ar/turn-ok.wav",
+     "offsetSeconds": 12.01,
+     "speech": [
+      12.05,
+      14.26
+     ]
+    }
+   ]
+  },
+  "last": {
+   "beats": 30,
+   "marks": {
+    "believe": 4.4,
+    "believe.end": 9.58,
+    "taken": 10.18,
+    "taken.end": 14.56,
+    "bis": 24.56,
+    "bis.end": 27.64
+   },
+   "lines": [
+    {
+     "src": "diary-03/voice/ar/last-believe.wav",
+     "offsetSeconds": 2.16,
+     "speech": [
+      2.2,
+      4.79
+     ]
+    },
+    {
+     "src": "diary-03/voice/ar/last-taken.wav",
+     "offsetSeconds": 5.05,
+     "speech": [
+      5.09,
+      7.28
+     ]
+    },
+    {
+     "src": "diary-03/voice/ar/last-bis.wav",
+     "offsetSeconds": 12.24,
+     "speech": [
+      12.28,
+      13.82
+     ]
+    }
+   ]
+  },
+  "diary": {
+   "beats": 22,
+   "marks": {
+    "truth": 1.2,
+    "truth.end": 7.92,
+    "verdict": 8.82,
+    "verdict.end": 11.94,
+    "ps": 15.54,
+    "ps.end": 18.92
+   },
+   "lines": [
+    {
+     "src": "diary-03/voice/ar/diary-truth.wav",
+     "offsetSeconds": 0.56,
+     "speech": [
+      0.6,
+      3.96
+     ]
+    },
+    {
+     "src": "diary-03/voice/ar/diary-verdict.wav",
+     "offsetSeconds": 4.37,
+     "speech": [
+      4.41,
+      5.97
+     ]
+    },
+    {
+     "src": "diary-03/voice/ar/diary-ps.wav",
+     "offsetSeconds": 7.73,
+     "speech": [
+      7.77,
+      9.46
+     ]
+    }
+   ]
+  }
+ }
+}

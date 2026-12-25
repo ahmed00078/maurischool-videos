@@ -194,7 +194,9 @@ export type SfxName =
   | 'shout'
   | 'run'
   | 'cheer'
-  | 'birds';
+  | 'birds'
+  | 'fly'
+  | 'snore';
 
 /**
  * A sound effect at a frame of the current scene (nothing when the subtree is
