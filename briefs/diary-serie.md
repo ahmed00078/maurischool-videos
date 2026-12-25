@@ -2,7 +2,7 @@
 
 يوميات الأستاذة فاطمتو
 
-Five episodes of 1½ to 2 minutes, told by Mme Fatimetou reading her own diary. Episodes 1 and 2 are built on their scripts, in French and Arabic, with a temporary computer voice. Episodes 3 to 5 are complete scripts, one tab each.
+Five episodes of 1½ to 2 minutes, told by Mme Fatimetou reading her own diary. Episodes 1 to 3 are built on their scripts, in French and Arabic, with a temporary computer voice. Episodes 4 and 5 are complete scripts, one tab each.
 
 The Arabic is simple standard Arabic, there to hold the place: rewrite it directly in these tabs in Hassaniya, the way people really say it.
 
@@ -456,7 +456,9 @@ Her diary, and a drawing of seven little books. The page turns onto the giant 42
 
 Sidi has an excuse for everything and his teacher numbers them. The 17th is one she has never heard: the truth.
 
-**Feeling:** Laugh, then a lump in the throat, then laugh. **It should bring:** comments: their best excuse. **Length:** about 1 min 35. **Planned:** 28 January 2027. **Status:** script ready.
+**Feeling:** Laugh, then a lump in the throat, then laugh. **It should bring:** comments: their best excuse. **Length:** 1 min 40 in French, 1 min 41 in Arabic. **Planned:** 28 January 2027. **Status:** built with a guide voice (`src/videos/diary-03`), waiting for the recordings.
+
+**What building it added.** The sixteen excuses are all written out on her list, in both languages, for whoever pauses the picture (« Je l’ai fait. En rêve. », « Quel cahier ? »). A tear-off calendar beside her desk gives each excuse its month. For the wind, the flag became a child’s paper windmill, so that no national flag is part of a joke. Each time, she goes and looks herself, diary in hand: she never says that he lies.
 
 **Why it works.** The rule “never the same one twice” forces the truth out, and then turns on him the next day, when the goat really has eaten his copybook.
 
@@ -492,9 +494,9 @@ At her desk, a pile of copybooks. One is missing. She uncaps her red pen.
 | Mme Fatimetou | Numéro 17. Je t’écoute. | رقم 17. أسمعك. |
 | Narrator | Une seule règle : jamais deux fois la même. | قاعدة واحدة: لا عذر يتكرر. |
 
-#### 0:18 N° 1
+#### 0:20 N° 1
 
-October. A courtyard at home. The goat chews squared paper, looks at us, and does not stop.
+October. Sidi makes horns with his fingers. A courtyard at home: the goat chews squared paper, looks at us, and does not stop. Next to her, the teacher writes it down.
 
 **Sound:** Chewing, on the beat.
 
@@ -504,9 +506,9 @@ October. A courtyard at home. The goat chews squared paper, looks at us, and doe
 | Narrator | Octobre. Numéro 1. J’ai vérifié. | أكتوبر. رقم 1. تحققتُ من الأمر. |
 | Narrator | C’était vrai. | كان صحيحا. |
 
-#### 0:27 N° 9
+#### 0:30 N° 9
 
-November. Washing on a line, perfectly still. A flag, perfectly still. A feather falls straight down.
+November. Washing on a line, perfectly still. A paper windmill, perfectly still. The teacher holds up a finger to feel the wind. A feather falls straight down.
 
 **Sound:** Total calm. One fly.
 
@@ -515,7 +517,7 @@ November. Washing on a line, perfectly still. A flag, perfectly still. A feather
 | Sidi | Le vent l’a emporté ! | أخذته الريح! |
 | Narrator | Novembre. Numéro 9. Un vent terrible. | نوفمبر. رقم 9. ريح شديدة. |
 
-#### 0:35 N° 14
+#### 0:40 N° 14
 
 December. Sidi swears, hand on heart. Right behind him Yahya sleeps, his cheek on Sidi’s copybook.
 
@@ -526,7 +528,7 @@ December. Sidi swears, hand on heart. Right behind him Yahya sleeps, his cheek o
 | Sidi | Je l’ai prêté… je ne sais plus à qui ! | أعرتُه… نسيتُ لمن! |
 | Narrator | Décembre. Numéro 14. Nous cherchons toujours. | ديسمبر. رقم 14. ما زلنا نبحث. |
 
-#### 0:44 He runs out
+#### 0:51 He runs out
 
 Back at the desk. He opens his mouth; she turns a page; it is taken. Faster and faster, like a tennis match. The class’s heads go left and right.
 
@@ -538,7 +540,7 @@ Back at the desk. He opens his mouth; she turns a page; it is taken. Faster and 
 | Sidi / Mme Fatimetou | Le taxi… — Numéro 11. | التاكسي… — رقم 11. |
 | Sidi / Mme Fatimetou | Un chameau… — Numéro 6. | جمل… — رقم 6. |
 
-#### 0:55 The turn
+#### 0:58 The turn
 
 Nothing left. He looks for one on the ceiling, on the floor. He lowers his head. The class leans in. Her pen stops above the paper… then writes, in red: « N° 17 : la vérité. »
 
@@ -550,7 +552,7 @@ Nothing left. He looks for one on the ceiling, on the floor. He lowers his head.
 | Narrator | Celle-là, je ne l’avais jamais entendue. | هذا العذر لم أسمعه من قبل. |
 | Mme Fatimetou | Acceptée. Tu l’apportes demain. | مقبول. تحضره غدا. |
 
-#### 1:08 Last blow
+#### 1:14 Last blow
 
 The next morning. Sidi runs in, his copybook over his head like a cup: everything is done… and a neat bite is missing from it. In the window behind him, slowly, the goat’s head rises, a strip of squared paper in her mouth. The teacher and the goat look at each other.
 
@@ -562,7 +564,7 @@ The next morning. Sidi runs in, his copybook over his head like a cup: everythin
 | Mme Fatimetou | Déjà prise. Numéro 1. | مستعمَل. رقم 1. |
 | Mme Fatimetou | …Numéro 1 bis. | …رقم 1 مكرر. |
 
-#### 1:22 The page
+#### 1:28 The page
 
 Her diary: « 1 bis : vérifié. » and a drawing of the goat. The page turns onto the list.
 
