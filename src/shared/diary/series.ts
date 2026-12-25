@@ -27,4 +27,5 @@ export type EpisodeInfo = { number: number; title: Bi };
 /** Every episode so far, in order. */
 export const EPISODES: Record<number, EpisodeInfo> = {
   1: { number: 1, title: { fr: 'Les bavards', ar: 'أسماء المشاغبين' } },
+  2: { number: 2, title: { fr: 'Quelle page ?', ar: 'أي صفحة؟' } },
 };

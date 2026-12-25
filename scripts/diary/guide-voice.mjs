@@ -27,6 +27,11 @@ const VOICES = {
     amadou: { voice: 'Microsoft Paul', size: 1.24, pitch: 22, rate: 0.95 },
     mariem: { voice: 'Microsoft Julie', size: 1.2, pitch: 20, rate: 1 },
     yahya: { voice: 'Microsoft Paul', size: 1.18, pitch: 14, rate: 1.05 },
+    brahim: { voice: 'Microsoft Paul', size: 0.92, pitch: -20, rate: 0.84 },
+    diallo: { voice: 'Microsoft Paul', size: 0.98, pitch: -4, rate: 1 },
+    p0: { voice: 'Microsoft Paul', size: 1.22, pitch: 18, rate: 1.08 },
+    p2: { voice: 'Microsoft Paul', size: 1.3, pitch: 40, rate: 1 },
+    p5: { voice: 'Microsoft Hortense', size: 1.2, pitch: 14, rate: 1.05 },
   },
   ar: {
     N: { voice: 'Microsoft Naayf', size: 1.17, pitch: 34, rate: 1.16 },
@@ -36,8 +41,15 @@ const VOICES = {
     amadou: { voice: 'Microsoft Naayf', size: 1.28, pitch: 30, rate: 1.2 },
     mariem: { voice: 'Microsoft Naayf', size: 1.36, pitch: 56, rate: 1.25 },
     yahya: { voice: 'Microsoft Naayf', size: 1.22, pitch: 24, rate: 1.3 },
+    brahim: { voice: 'Microsoft Naayf', size: 0.94, pitch: -12, rate: 1 },
+    diallo: { voice: 'Microsoft Naayf', size: 1, pitch: 0, rate: 1.15 },
+    p0: { voice: 'Microsoft Naayf', size: 1.24, pitch: 22, rate: 1.4 },
+    p2: { voice: 'Microsoft Naayf', size: 1.32, pitch: 48, rate: 1.35 },
+    p5: { voice: 'Microsoft Naayf', size: 1.38, pitch: 64, rate: 1.4 },
   },
 }[lang];
+/** Everybody at once, not quite together: whose voices, and how late each of them is, in seconds. */
+const CLASS = [['sidi', 0], ['coumba', 0.012], ['amadou', 0.03], ['mariem', 0.02], ['p0', 0.045], ['p2', 0.008], ['p5', 0.036]];
 const SR = 44100;
 /** Every line at the same loudness (the narrator a little nearer), in dBFS while speaking. */
 const LEVEL = { N: -19, other: -20.5 };
@@ -46,7 +58,9 @@ const script = JSON.parse(readFileSync(`src/videos/${video}/script.json`, 'utf8'
 const dir = resolve(`public/${video}/voice/${lang}`);
 mkdirSync(dir, { recursive: true });
 const tmp = mkdtempSync(join(tmpdir(), 'guide-'));
-const lines = script.scenes.flatMap((s) => s.lines.map((l) => ({ ...l, file: `${s.id}-${l.id}.wav` }))).filter((l) => l.len === undefined && (!only.length || only.includes(l.id)));
+const asked = script.scenes.flatMap((s) => s.lines.map((l) => ({ ...l, file: `${s.id}-${l.id}.wav` }))).filter((l) => l.len === undefined && (!only.length || only.includes(l.id)));
+/** What is to be spoken: a line, or for the whole class each of its voices, laid on each other at the end. */
+const lines = asked.flatMap((l) => (l.who === 'class' ? CLASS.map(([who, late]) => ({ ...l, who, late })) : [l]));
 const pct = (v) => `${v >= 0 ? '+' : ''}${Math.round(v)}%`;
 const jobs = lines.map((l, i) => {
   const v = VOICES[l.who];
@@ -56,6 +70,7 @@ const jobs = lines.map((l, i) => {
 writeFileSync(join(tmp, 'jobs.json'), JSON.stringify(jobs));
 execFileSync('powershell', ['-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', resolve('scripts/diary/windows-voices.ps1'), join(tmp, 'jobs.json')], { stdio: 'inherit' });
 
+const chorus = new Map();
 lines.forEach((l, i) => {
   const { x, sr } = readWav(jobs[i].out);
   // Played faster by `size`, the slowed-down line is back at its own speed with everything in it higher.
@@ -83,8 +98,17 @@ lines.forEach((l, i) => {
     const edge = Math.min(1, k / 200, (cut.length - k) / 900);
     cut[k] = Math.tanh(cut[k] * gain * 1.05) * edge;
   }
-  writeWav(join(dir, l.file), cut, SR);
+  if (l.late === undefined) return writeWav(join(dir, l.file), cut, SR);
+  const mix = chorus.get(l.file) ?? new Float32Array(SR * 4);
+  const from0 = Math.round(l.late * SR);
+  for (let k = 0; k < cut.length && from0 + k < mix.length; k++) mix[from0 + k] += cut[k] * 0.62;
+  chorus.set(l.file, mix);
 });
+for (const [file, mix] of chorus) {
+  let end = mix.length;
+  while (end > 1 && Math.abs(mix[end - 1]) < 1e-4) end--;
+  writeWav(join(dir, file), mix.slice(0, end).map((v) => Math.tanh(v * 1.5) * 0.9), SR);
+}
 if (existsSync(tmp)) rmSync(tmp, { recursive: true });
-console.log(`${lines.length} lines → public/${video}/voice/${lang}/`);
+console.log(`${asked.length} lines → public/${video}/voice/${lang}/`);
 execFileSync('node', ['scripts/diary/lay-voice.mjs', video, lang], { stdio: 'inherit' });

@@ -6,6 +6,7 @@
 //   public/shared/sfx/shout.wav      a cartoon shout: a brass stab and a slap
 //   public/shared/sfx/run.wav        someone running up, nearer and nearer, then the door
 //   public/shared/sfx/cheer.wav      a class cheering: « ouaaais ! », and everyone claps (3 s)
+//   public/shared/sfx/birds.wav      a tree full of birds leaving it all at once: wings, a few cries, then nothing (2.2 s)
 // Everything is oscillators, noise and filters, so there is nothing to license.
 import { mkdirSync, writeFileSync } from 'node:fs';
 
@@ -257,4 +258,39 @@ const click = (x, at, gain, fc = 2600) => {
     }
   }
   write('cheer', room(L, 0.35), room(R, 0.35), -4);
+}
+
+// ── birds: each a burst of wing beats and a cry or two, going away to one side ──
+{
+  const LEN = 2.2;
+  const N = Math.floor(LEN * SR);
+  const L = new Float32Array(N);
+  const R = new Float32Array(N);
+  for (let v = 0; v < 9; v++) {
+    const [f1, f2] = [svf(), svf()];
+    const t0 = 0.02 + v * 0.035;
+    const rate = 13 + 4 * Math.abs(rnd());
+    const tone = 900 + 700 * Math.abs(rnd());
+    const pan = -0.3 + v * 0.12;
+    const cries = [0.08 + 0.3 * Math.abs(rnd()), 0.55 + 0.5 * Math.abs(rnd())];
+    const pitch = 2300 + 900 * Math.abs(rnd());
+    let ph = 0;
+    for (let i = Math.floor(t0 * SR); i < N; i++) {
+      const t = i / SR - t0;
+      const away = Math.exp(-t / 0.62);
+      const beat = Math.max(0, Math.sin(2 * Math.PI * rate * t)) ** 2;
+      const n = rnd();
+      let y = (f1(n, tone, 0.6).band * 0.8 + f2(n, 300, 0.7).low * 0.5) * beat * away;
+      for (const c of cries) {
+        const u = (t - c) / 0.09;
+        if (v % 2 === 0 && u > 0 && u < 1) {
+          ph += (pitch * (1.16 - 0.34 * u)) / SR;
+          y += Math.sin(2 * Math.PI * ph) * Math.sin(Math.PI * u) * 0.32 * away;
+        }
+      }
+      L[i] += y * (1 - pan);
+      R[i] += y * (1 + pan);
+    }
+  }
+  write('birds', room(L, 0.25), room(R, 0.25), -5);
 }

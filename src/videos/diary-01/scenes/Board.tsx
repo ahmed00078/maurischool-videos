@@ -4,16 +4,18 @@ import * as M from '../../../shared/cast/moves';
 import * as P from '../../../shared/cast/props';
 import { HAND, jointX, Pose, reachNear } from '../../../shared/cast/rig';
 import { Actor, personOf } from '../../../shared/diary/actor';
+import { near, NEAR_S } from '../../../shared/diary/crew';
 import { DiaryTag } from '../../../shared/diary/marks';
 import { Strip } from '../../../shared/diary/narrator';
 import { useSaid, useSceneEnd } from '../../../shared/diary/script';
 import { Bubble, cellAt, ChalkPuff, Classroom, FLOOR, Layer, popUp, StageCam, tipOf, useClock } from '../../../shared/diary/stage';
+import { between, Spot, spotFor, Writer } from '../../../shared/diary/writer';
 import { Shot, Vignette } from '../../../shared/fx';
 import { useBi, useLang } from '../../../shared/lang';
 import { Sfx } from '../../../shared/rig';
 import { clamp, EASE_IN_OUT, tween } from '../../../shared/tokens';
 import { NAMES, TWICE } from '../copy';
-import { between, List, Spot, spotFor, twicePos, writing, Writer } from '../stage';
+import { List, twicePos, writing } from '../stage';
 
 const { FACE } = M;
 const buildOf = (who: Parameters<typeof personOf>[0]) => personOf(who).build;
@@ -25,13 +27,6 @@ const useBoardShot = () => {
 };
 /** Under a strip of one or two lines, the first row of names. */
 const TOP = 428;
-
-/** One of the class right in front of us, from the chest up: the middle of the face at (x, 1470). */
-const NEAR_S = 2.1;
-const near = (who: Parameters<typeof personOf>[0], x: number): [number, number] => {
-  const b = buildOf(who);
-  return [x, 1470 + (b.hipY + b.torso + b.headUp) * NEAR_S];
-};
 
 /** « Moi ? »: a finger on one's own chest. */
 const me = (s: 'L' | 'R'): M.Move => (_, b) => ({ ...reachNear(b, s, -jointX(b) + b.shoulder * 0.5, b.torso * 0.16, 24, 0.94), [`w${s}`]: 4, [`h${s}`]: HAND.point }) as Partial<Pose>;
