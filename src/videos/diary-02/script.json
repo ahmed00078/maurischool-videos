@@ -1,0 +1,54 @@
+{
+  "comment": "What is said in ép. 2 « Quelle page ? », in order: the source of the subtitles, the bubbles, the voice files and the timing (see src/shared/diary/script.ts and briefs/diary-serie.md). Times are in beats (0.5 s): `at` from the scene's cut, or `gap` after the line before. who N is the narrator; p0, p2, p5 are pupils of the class; `class` is all of them at once. The Arabic is a placeholder in standard Arabic, to be rewritten in Hassaniya.",
+  "scenes": [
+    { "id": "hook", "min": 9, "tail": 1.6, "strip": false, "lines": [
+      { "id": "page", "who": "N", "at": 0.2, "fr": "J’ai dit : « Page 42. »", "ar": "قلتُ: «الصفحة 42».", "say": { "fr": "J’ai dit : page quarante-deux.", "ar": "قُلتُ: الصَّفحة اثنَينِ وأربَعين." } },
+      { "id": "eleven", "who": "N", "gap": 1.3, "fr": "Il nous a fallu onze minutes.", "ar": "احتجنا إلى إحدى عشرة دقيقة.", "say": { "ar": "اِحتَجنا إلى إحدى عَشرَةَ دَقيقة." } }
+    ] },
+    { "id": "rule", "min": 16, "tail": 1.6, "lines": [
+      { "id": "open", "who": "fatimetou", "at": 3.2, "fr": "Ouvrez à la page 42.", "ar": "افتحوا الصفحة 42.", "say": { "fr": "Ouvrez à la page quarante-deux.", "ar": "اِفتَحوا الصَّفحة اثنَينِ وأربَعين." } },
+      { "id": "which", "who": "coumba", "gap": 0.7, "fr": "Madame ! Quelle page ?", "ar": "أستاذة! أي صفحة؟", "say": { "ar": "أُستاذة! أيُّ صَفحة؟" } },
+      { "id": "again", "who": "fatimetou", "gap": 0.9, "fr": "42.", "ar": "42.", "say": { "fr": "Quarante-deux.", "ar": "اِثنَينِ وأربَعين." } },
+      { "id": "normal", "who": "N", "gap": 1.1, "fr": "Une question. C’est normal.", "ar": "سؤال واحد. هذا طبيعي.", "say": { "ar": "سُؤالٌ واحِد. هذا طَبيعيّ." } }
+    ] },
+    { "id": "write", "min": 18, "tail": 6, "lines": [
+      { "id": "heard", "who": "mariem", "at": 0.7, "fr": "Vous avez dit 24 ?", "ar": "قلتِ 24؟", "say": { "fr": "Vous avez dit vingt-quatre ?", "ar": "قُلتِ أربَعةً وعِشرين؟" } },
+      { "id": "wrote", "who": "N", "gap": 1.3, "fr": "Alors je l’ai écrit. Pour être claire.", "ar": "فكتبتُه. حتى يكون واضحا.", "say": { "ar": "فَكَتَبتُه. حتّى يَكونَ واضِحًا." } },
+      { "id": "answer", "who": "sidi", "gap": 3.6, "fr": "C’est la page… ou la réponse ?", "ar": "هذه هي الصفحة… أم الجواب؟", "say": { "ar": "هذِهِ هِيَ الصَّفحة؟ أم الجَواب؟" } }
+    ] },
+    { "id": "amadou", "min": 20, "tail": 6.6, "lines": [
+      { "id": "ask", "who": "amadou", "at": 0.8, "fr": "Page ?", "ar": "الصفحة؟", "say": { "fr": "Page ?", "ar": "الصَّفحة؟" } },
+      { "id": "one", "who": "p2", "gap": 0.35, "fr": "42.", "ar": "42.", "say": { "fr": "Quarante-deux.", "ar": "اِثنَينِ وأربَعين." } },
+      { "id": "two", "who": "p5", "gap": 1.1, "fr": "42.", "ar": "42.", "say": { "fr": "Quarante-deux.", "ar": "اِثنَينِ وأربَعين." } },
+      { "id": "three", "who": "sidi", "gap": 0.6, "fr": "42.", "ar": "42.", "say": { "fr": "Quarante-deux.", "ar": "اِثنَينِ وأربَعين." } },
+      { "id": "helped", "who": "N", "gap": 2.2, "fr": "Amadou a voulu aider. Il a vérifié tout le monde.", "ar": "أراد آمادو المساعدة. فسأل الجميع.", "say": { "ar": "أرادَ آمادو المُساعَدة. فَسَألَ الجَميع." } }
+    ] },
+    { "id": "shout", "min": 18, "tail": 7.6, "lines": [
+      { "id": "late", "who": "yahya", "at": 2.6, "fr": "On est à quelle page ?", "ar": "في أي صفحة نحن؟", "say": { "ar": "في أيِّ صَفحةٍ نَحن؟" } },
+      { "id": "all", "who": "class", "gap": 2.4, "fr": "42 !!!", "ar": "42!!!", "say": { "fr": "Quarante-deux !", "ar": "اِثنَينِ وأربَعين!" } }
+    ] },
+    { "id": "travels", "min": 26, "tail": 1.8, "lines": [
+      { "id": "too", "who": "brahim", "at": 1.6, "fr": "Merci. Ma classe y est aussi.", "ar": "شكرا. قسمي وصل إليها أيضا.", "say": { "ar": "شُكرًا. قِسمي وَصَلَ إلَيها أيضًا." } },
+      { "id": "well", "who": "diallo", "gap": 3.2, "fr": "Tout va bien ?", "ar": "كل شيء على ما يرام؟", "say": { "ar": "كُلُّ شَيءٍ عَلى ما يُرام؟" } },
+      { "id": "said", "who": "fatimetou", "gap": 0.8, "fr": "Page 42.", "ar": "الصفحة 42.", "say": { "fr": "Page quarante-deux.", "ar": "الصَّفحة اثنَينِ وأربَعين." } },
+      { "id": "murmur", "who": "diallo", "gap": 1.1, "fr": "42…", "ar": "42…", "say": { "fr": "Quarante-deux…", "ar": "اِثنَينِ وأربَعين…" } },
+      { "id": "school", "who": "N", "gap": 1.7, "fr": "À 8 h 19, toute l’école était à la page 42.", "ar": "في الساعة 8:19، كانت المدرسة كلها في الصفحة 42.", "say": { "fr": "À huit heures dix-neuf, toute l’école était à la page quarante-deux.", "ar": "في الثّامِنةِ وتِسعَ عَشرةَ دَقيقة، كانَتِ المَدرَسةُ كُلُّها في الصَّفحة اثنَينِ وأربَعين." } }
+    ] },
+    { "id": "calm", "min": 13, "tail": 2.2, "lines": [
+      { "id": "quiet", "who": "N", "at": 1.4, "fr": "Silence. Vingt-huit livres ouverts.", "ar": "سكون. ثمانية وعشرون كتابا مفتوحا.", "say": { "ar": "سُكون. ثَمانيةٌ وعِشرونَ كِتابًا مَفتوحًا." } },
+      { "id": "chalk", "who": "N", "gap": 1.8, "fr": "J’ai repris la craie.", "ar": "أمسكتُ الطباشير.", "say": { "ar": "أمسَكتُ الطَّباشير." } }
+    ] },
+    { "id": "turn", "min": 16, "tail": 10.4, "lines": [
+      { "id": "book", "who": "sidi", "at": 3, "fr": "Madame… dans quel livre ?", "ar": "أستاذة… في أي كتاب؟", "say": { "ar": "أُستاذة… في أيِّ كِتاب؟" } }
+    ] },
+    { "id": "last", "min": 11, "tail": 1.6, "lines": [
+      { "id": "tomorrow", "who": "fatimetou", "at": 5, "fr": "Demain : page 43.", "ar": "غدا: الصفحة 43.", "say": { "fr": "Demain, page quarante-trois.", "ar": "غَدًا: الصَّفحة ثَلاثةٍ وأربَعين." } },
+      { "id": "again", "who": "coumba", "gap": 0.8, "fr": "Quelle page ?", "ar": "أي صفحة؟", "say": { "ar": "أيُّ صَفحة؟" } }
+    ] },
+    { "id": "diary", "min": 20, "tail": 1.6, "strip": false, "lines": [
+      { "id": "seven", "who": "N", "at": 1.2, "fr": "Nous avons atteint la page 42. Dans sept livres différents.", "ar": "وصلنا إلى الصفحة 42. في سبعة كتب مختلفة.", "say": { "fr": "Nous avons atteint la page quarante-deux. Dans sept livres différents.", "ar": "وَصَلنا إلى الصَّفحة اثنَينِ وأربَعين. في سَبعةِ كُتُبٍ مُختَلِفة." } },
+      { "id": "verdict", "who": "N", "gap": 0.9, "fr": "Journée tout à fait normale.", "ar": "يوم عاديّ جدا.", "say": { "ar": "يَومٌ عاديٌّ جِدًّا." } },
+      { "id": "ps", "who": "N", "gap": 2.4, "fr": "P.-S. Demain, je dirai aussi le titre.", "ar": "ملاحظة: غدا، سأقول اسم الكتاب أيضا.", "say": { "fr": "Demain, je dirai aussi le titre.", "ar": "غَدًا، سَأقولُ اسمَ الكِتابِ أيضًا." } }
+    ] }
+  ]
+}
