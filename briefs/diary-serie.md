@@ -2,7 +2,7 @@
 
 يوميات الأستاذة فاطمتو
 
-Five episodes of 1½ to 2 minutes, told by Mme Fatimetou reading her own diary. Episode 1 is already built on its script, in French and Arabic, with a temporary computer voice. Episodes 2 to 5 are complete scripts, one tab each.
+Five episodes of 1½ to 2 minutes, told by Mme Fatimetou reading her own diary. Episodes 1 and 2 are built on their scripts, in French and Arabic, with a temporary computer voice. Episodes 3 to 5 are complete scripts, one tab each.
 
 The Arabic is simple standard Arabic, there to hold the place: rewrite it directly in these tabs in Hassaniya, the way people really say it.
 
@@ -293,7 +293,9 @@ Her diary. Two lines in blue, the verdict in red, a P.S., a small drawing. The p
 
 She says “page 42” once. It takes eleven minutes and the whole school to get there, and then Sidi asks the real question.
 
-**Feeling:** Pure laugh, fast. **It should bring:** shares: tag a teacher. **Length:** about 1 min 25. **Planned:** 21 January 2027. **Status:** script ready.
+**Feeling:** Pure laugh, fast. **It should bring:** shares: tag a teacher. **Length:** 1 min 36 in French, 1 min 50 in Arabic. **Planned:** 21 January 2027. **Status:** built with a guide voice (`src/videos/diary-02`), waiting for the recordings.
+
+**What building it added.** The giant 42 of the first frame is written at the end of the first try, after Sidi’s question. The colour of each pupil’s book shows on their desk from the start, for whoever watches twice. Only Coumba, the one who always asks, has the same book as the teacher. Ammi Mahmoud ends up with a book open on page 42 too.
 
 **Why it works.** Every teacher has lived it. The number travels further each time (a pupil, the class, the next class, the head) until everybody is on page 42 of a different book.
 
@@ -316,7 +318,7 @@ Frame 0: a chalk « 42 » taller than she is; she is finishing the 2. In front, 
 | Narrator | J’ai dit : « Page 42. » | قلتُ: «الصفحة 42». |
 | Narrator | Il nous a fallu onze minutes. | احتجنا إلى إحدى عشرة دقيقة. |
 
-#### 0:06 The rule
+#### 0:05 The rule
 
 Eleven minutes earlier: a clean board, 8:08 on the wall clock. Coumba’s finger is up before the sentence ends.
 
@@ -331,7 +333,7 @@ Eleven minutes earlier: a clean board, 8:08 on the wall clock. Coumba’s finger
 
 #### 0:15 First try: write it
 
-She writes 42 on the board, small and clear. Everyone looks at the board, then at each other.
+She writes 42 on the board, small and clear. Everyone looks at the board, then at each other. After Sidi’s question she wipes it and writes it again, taller than she is.
 
 **Sound:** Chalk; a wrong note on “24”.
 
@@ -341,9 +343,9 @@ She writes 42 on the board, small and clear. Everyone looks at the board, then a
 | Narrator | Alors je l’ai écrit. Pour être claire. | فكتبتُه. حتى يكون واضحا. |
 | Sidi | C’est la page… ou la réponse ? | هذه هي الصفحة… أم الجواب؟ |
 
-#### 0:25 Second try: Amadou helps
+#### 0:27 Second try: Amadou helps
 
-Amadou takes his list and asks everyone, one by one. Tick, tick, tick. Behind him, those already asked start looking for the page again.
+Amadou takes his list and asks everyone, one by one. Tick, tick, tick. Then every finger goes up again, and he looks at his list.
 
 **Sound:** A tick per pupil, faster and faster.
 
@@ -353,9 +355,9 @@ Amadou takes his list and asks everyone, one by one. Tick, tick, tick. Behind hi
 | The class, one by one | 42. — 42. — 42. | 42. — 42. — 42. |
 | Narrator | Amadou a voulu aider. Il a vérifié tout le monde. | أراد آمادو المساعدة. فسأل الجميع. |
 
-#### 0:35 Third try: shout it
+#### 0:39 Third try: shout it
 
-The door bangs. Yahya, late. The class answers with one voice: a yellow burst fills the frame. In the courtyard the birds leave the tree; Ammi Mahmoud’s tea jumps in its glass.
+The door bangs. Yahya, late, right beside the giant 42. The class answers with one voice: a yellow burst fills the frame. In the courtyard the birds leave the tree; Ammi Mahmoud’s tea jumps in its glass.
 
 **Sound:** Door, shout, birds, a ringing silence.
 
@@ -364,7 +366,7 @@ The door bangs. Yahya, late. The class answers with one voice: a yellow burst fi
 | Yahya | On est à quelle page ? | في أي صفحة نحن؟ |
 | The whole class | 42 !!! | 42!!! |
 
-#### 0:43 It travels
+#### 0:48 It travels
 
 M. Brahim appears at the door, his green register open. Then the head, his tie straight, who leaves murmuring “42…”. Wide shot of the school: every window, a class opening its books.
 
@@ -377,7 +379,7 @@ M. Brahim appears at the door, his green register open. Then the head, his tie s
 | Mme Fatimetou | Page 42. | الصفحة 42. |
 | Narrator | À 8 h 19, toute l’école était à la page 42. | في الساعة 8:19، كانت المدرسة كلها في الصفحة 42. |
 
-#### 0:55 The calm
+#### 1:02 The calm
 
 Twenty-eight open books. Sun on the desks. She takes the chalk, breathes in, smiles.
 
@@ -388,7 +390,7 @@ Twenty-eight open books. Sun on the desks. She takes the chalk, breathes in, smi
 | Narrator | Silence. Vingt-huit livres ouverts. | سكون. ثمانية وعشرون كتابا مفتوحا. |
 | Narrator | J’ai repris la craie. | أمسكتُ الطباشير. |
 
-#### 1:02 The turn
+#### 1:09 The turn
 
 One finger goes up, slowly, very politely. Sidi’s. A beat. Then everyone turns their book over to look at the cover: red, green, blue, yellow… seven colours. Nobody breathes.
 
@@ -398,7 +400,7 @@ One finger goes up, slowly, very politely. Sidi’s. A beat. Then everyone turns
 | --- | --- | --- |
 | Sidi | Madame… dans quel livre ? | أستاذة… في أي كتاب؟ |
 
-#### 1:11 Last blow
+#### 1:18 Last blow
 
 She looks at the seven colours. She closes her own book, gently.
 
@@ -409,7 +411,7 @@ She looks at the seven colours. She closes her own book, gently.
 | Mme Fatimetou | Demain : page 43. | غدا: الصفحة 43. |
 | Coumba | Quelle page ? | أي صفحة؟ |
 
-#### 1:16 The page
+#### 1:24 The page
 
 Her diary, and a drawing of seven little books. The page turns onto the giant 42.
 
