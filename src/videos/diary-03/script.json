@@ -1,0 +1,51 @@
+{
+  "comment": "What is said in ép. 3 « L’excuse n° 17 », in order: the source of the subtitles, the bubbles, the voice files and the timing (see src/shared/diary/script.ts and briefs/diary-serie.md). Times are in beats (0.5 s): `at` from the scene's cut, or `gap` after the line before. who N is the narrator. The Arabic is a placeholder in standard Arabic, to be rewritten in Hassaniya.",
+  "scenes": [
+    { "id": "hook", "min": 10, "tail": 1.5, "strip": false, "lines": [
+      {"id": "all", "who": "N", "at": 0.2, "fr": "Sidi a une excuse pour tout. Je les numérote.", "ar": "سيدي عنده عذر لكل شيء. وأنا أرقّمها.", "say": {"ar": "سيدي عِندَهُ عُذرٌ لِكُلِّ شَيء. وأنا أُرَقِّمُها."}},
+      {"id": "count", "who": "N", "gap": 1.1, "fr": "Ce matin, nous en étions à la dix-septième.", "ar": "هذا الصباح، وصلنا إلى الرقم 17.", "say": {"ar": "هذا الصَّباح، وَصَلنا إلى الرَّقمِ سَبعةَ عَشَر."}}
+    ] },
+    { "id": "rule", "min": 16, "tail": 1.6, "lines": [
+      {"id": "ask", "who": "fatimetou", "at": 1.8, "fr": "Ton cahier, Sidi ?", "ar": "دفترك يا سيدي؟", "say": {"ar": "دَفتَرُكَ يا سيدي؟"}},
+      {"id": "night", "who": "sidi", "gap": 1.3, "fr": "Madame, hier soir…", "ar": "أستاذة، البارحة…", "say": {"ar": "أُستاذة، البارِحة…"}},
+      {"id": "go", "who": "fatimetou", "gap": 1.9, "fr": "Numéro 17. Je t’écoute.", "ar": "رقم 17. أسمعك.", "say": {"fr": "Numéro dix-sept. Je t’écoute.", "ar": "رَقم سَبعةَ عَشَر. أسمَعُك."}},
+      {"id": "one", "who": "N", "gap": 1.2, "fr": "Une seule règle : jamais deux fois la même.", "ar": "قاعدة واحدة: لا عذر يتكرر.", "say": {"ar": "قاعِدةٌ واحِدة: لا عُذرَ يَتَكَرَّر."}}
+    ] },
+    { "id": "goat", "min": 14, "tail": 2.4, "lines": [
+      {"id": "ate", "who": "sidi", "at": 0.8, "fr": "La chèvre l’a mangé !", "ar": "أكلته العنز!", "say": {"ar": "أكَلَتهُ العَنز!"}},
+      {"id": "checked", "who": "N", "gap": 3.0, "fr": "Octobre. Numéro 1. J’ai vérifié.", "ar": "أكتوبر. رقم 1. تحققتُ من الأمر.", "say": {"fr": "Octobre. Numéro un. J’ai vérifié.", "ar": "أُكتوبَر. رَقم واحِد. تَحَقَّقتُ مِنَ الأمر."}},
+      {"id": "true", "who": "N", "gap": 1.9, "join": true, "fr": "C’était vrai.", "ar": "كان صحيحا.", "say": {"ar": "كانَ صَحيحًا."}}
+    ] },
+    { "id": "wind", "min": 14, "tail": 2.4, "lines": [
+      {"id": "blew", "who": "sidi", "at": 0.8, "fr": "Le vent l’a emporté !", "ar": "أخذته الريح!", "say": {"ar": "أخَذَتهُ الرّيح!"}},
+      {"id": "calm", "who": "N", "gap": 5.0, "fr": "Novembre. Numéro 9. Un vent terrible.", "ar": "نوفمبر. رقم 9. ريح شديدة.", "say": {"fr": "Novembre. Numéro neuf. Un vent terrible.", "ar": "نوفَمبَر. رَقم تِسعة. ريحٌ شَديدة."}}
+    ] },
+    { "id": "nap", "min": 14, "tail": 2.6, "lines": [
+      {"id": "lent", "who": "sidi", "at": 0.8, "fr": "Je l’ai prêté… je ne sais plus à qui !", "ar": "أعرتُه… نسيتُ لمن!", "say": {"ar": "أعَرتُه… نَسيتُ لِمَن!"}},
+      {"id": "looking", "who": "N", "gap": 4.0, "fr": "Décembre. Numéro 14. Nous cherchons toujours.", "ar": "ديسمبر. رقم 14. ما زلنا نبحث.", "say": {"fr": "Décembre. Numéro quatorze. Nous cherchons toujours.", "ar": "ديسَمبَر. رَقم أربَعةَ عَشَر. ما زِلنا نَبحَث."}}
+    ] },
+    { "id": "runs", "min": 12, "tail": 1.4, "lines": [
+      {"id": "sister", "who": "sidi", "at": 0.8, "fr": "Ma petite sœur…", "ar": "أختي الصغيرة…", "say": {"ar": "أُختي الصَّغيرة…"}},
+      {"id": "four", "who": "fatimetou", "gap": 0.5, "fr": "Numéro 4.", "ar": "رقم 4.", "say": {"fr": "Numéro quatre.", "ar": "رَقم أربَعة."}},
+      {"id": "taxi", "who": "sidi", "gap": 0.7, "fr": "Le taxi…", "ar": "التاكسي…", "say": {"ar": "التّاكسي…"}},
+      {"id": "eleven", "who": "fatimetou", "gap": 0.3, "fr": "Numéro 11.", "ar": "رقم 11.", "say": {"fr": "Numéro onze.", "ar": "رَقم أحَدَ عَشَر."}},
+      {"id": "camel", "who": "sidi", "gap": 0.5, "fr": "Un chameau…", "ar": "جمل…", "say": {"ar": "جَمَل…"}},
+      {"id": "six", "who": "fatimetou", "gap": 0.2, "fr": "Numéro 6.", "ar": "رقم 6.", "say": {"fr": "Numéro six.", "ar": "رَقم سِتّة."}}
+    ] },
+    { "id": "turn", "min": 28, "tail": 2.8, "lines": [
+      {"id": "forgot", "who": "sidi", "at": 9.6, "fr": "…J’ai oublié, Madame.", "ar": "…نسيتُ، يا أستاذة.", "say": {"fr": "J’ai oublié, Madame.", "ar": "نَسيتُ، يا أُستاذة."}},
+      {"id": "never", "who": "N", "gap": 4.6, "fr": "Celle-là, je ne l’avais jamais entendue.", "ar": "هذا العذر لم أسمعه من قبل.", "say": {"ar": "هذا العُذرُ لَم أسمَعهُ مِن قَبل."}},
+      {"id": "ok", "who": "fatimetou", "gap": 2.6, "fr": "Acceptée. Tu l’apportes demain.", "ar": "مقبول. تحضره غدا.", "say": {"ar": "مَقبول. تُحضِرُهُ غَدًا."}}
+    ] },
+    { "id": "last", "min": 26, "tail": 2.2, "lines": [
+      {"id": "believe", "who": "sidi", "at": 4.4, "fr": "Madame, vous n’allez pas me croire : la chèvre…", "ar": "أستاذة، لن تصدّقيني: العنز…", "say": {"ar": "أُستاذة، لَن تُصَدِّقيني: العَنز…"}},
+      {"id": "taken", "who": "fatimetou", "gap": 0.6, "fr": "Déjà prise. Numéro 1.", "ar": "مستعمَل. رقم 1.", "say": {"fr": "Déjà prise. Numéro un.", "ar": "مُستَعمَل. رَقم واحِد."}},
+      {"id": "bis", "who": "fatimetou", "gap": 10, "fr": "…Numéro 1 bis.", "ar": "…رقم 1 مكرر.", "say": {"fr": "Numéro un bis.", "ar": "رَقم واحِد مُكَرَّر."}}
+    ] },
+    { "id": "diary", "min": 20, "tail": 2.2, "strip": false, "lines": [
+      {"id": "truth", "who": "N", "at": 1.2, "fr": "Sidi a dit la vérité. Deux jours de suite.", "ar": "سيدي قال الحقيقة. يومين متتاليين.", "say": {"ar": "سيدي قالَ الحَقيقة. يَومَينِ مُتَتالِيَين."}},
+      {"id": "verdict", "who": "N", "gap": 0.9, "fr": "Journée tout à fait normale.", "ar": "يوم عاديّ جدا.", "say": {"ar": "يَومٌ عاديٌّ جِدًّا."}},
+      {"id": "ps", "who": "N", "gap": 3.6, "fr": "P.-S. Il me faut un deuxième carnet.", "ar": "ملاحظة: أحتاج إلى دفتر ثانٍ.", "say": {"fr": "Il me faut un deuxième carnet.", "ar": "أحتاجُ إلى دَفتَرٍ ثانٍ."}}
+    ] }
+  ]
+}
