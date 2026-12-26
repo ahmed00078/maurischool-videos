@@ -9,6 +9,11 @@
 //   public/shared/sfx/birds.wav      a tree full of birds leaving it all at once: wings, a few cries, then nothing (2.2 s)
 //   public/shared/sfx/fly.wav        one fly in a great calm, coming, going, sitting down (3.4 s)
 //   public/shared/sfx/snore.wav      a small snore, in and out (1.7 s)
+//   public/shared/sfx/wind.wav       a sandstorm coming in by the window (9 s; cut it where it must stop)
+//   public/shared/sfx/rain.wav       a downpour, and drops on a desk (4 s)
+//   public/shared/sfx/knock.wav      three polite knocks on a wooden door
+//   public/shared/sfx/plane.wav      a plane, very high, going over (7 s)
+//   public/shared/sfx/shutter.wav    a wooden shutter folded back against the wall: a small creak, a soft knock
 // Everything is oscillators, noise and filters, so there is nothing to license.
 import { mkdirSync, writeFileSync } from 'node:fs';
 
@@ -334,4 +339,109 @@ const click = (x, at, gain, fc = 2600) => {
     x[i] = (f1(n, 420 + 260 * t, 0.16).band * rattle + 0.35 * f2(n, 1150, 0.3).band * rattle) * a + f3(n, 950 - 380 * (t - 0.98), 0.34).band * 0.5 * b;
   }
   write('snore', room(x, 0.2), undefined, -8);
+}
+
+// ── wind: a storm at the window, in gusts, with a whistle in the frame and sand on the paper ──
+{
+  const LEN = 9;
+  const N = Math.floor(LEN * SR);
+  const L = new Float32Array(N);
+  const R = new Float32Array(N);
+  const [a, b, c, d, e] = [svf(), svf(), svf(), svf(), svf()];
+  for (let i = 0; i < N; i++) {
+    const t = i / SR;
+    const gust = 0.62 + 0.38 * Math.sin(2 * Math.PI * 0.23 * t + 0.9) * Math.sin(2 * Math.PI * 0.41 * t + 0.4);
+    const flap = 0.75 + 0.25 * Math.sin(2 * Math.PI * 5.1 * t + 2 * Math.sin(2 * Math.PI * 0.7 * t));
+    const [n, m] = [rnd(), rnd()];
+    const low = a(n, 240 + 330 * gust, 0.5).band * 1.5 * gust;
+    const whistle = b(m, 620 + 420 * gust + 40 * Math.sin(2 * Math.PI * 1.7 * t), 0.035).band * 0.16 * gust ** 3;
+    const hiss = c(n, 4200, 0.7).high * 0.06 * gust * flap;
+    const edge = Math.min(1, t / 0.05, (LEN - t) / 0.6);
+    L[i] = (low + whistle + hiss + d(m, 420, 0.6).band * 0.3 * flap) * edge;
+    R[i] = (low + whistle * 0.7 + hiss * 1.2 + e(rnd(), 380, 0.6).band * 0.3 * flap) * edge;
+  }
+  write('wind', L, R, -6);
+}
+
+// ── rain: a downpour outside, and the drops that come in ──
+{
+  const LEN = 4;
+  const N = Math.floor(LEN * SR);
+  const L = new Float32Array(N);
+  const R = new Float32Array(N);
+  const [a, b, c] = [svf(), svf(), svf()];
+  for (let i = 0; i < N; i++) {
+    const t = i / SR;
+    const edge = Math.min(1, t / 0.04, (LEN - t) / 0.4);
+    const mid = c(rnd(), 900, 0.8).band * 0.24;
+    L[i] = (a(rnd(), 3400, 0.9).band * 0.3 + mid) * edge;
+    R[i] = (b(rnd(), 3700, 0.9).band * 0.3 + mid) * edge;
+  }
+  for (let k = 0; k < 46; k++) {
+    const t0 = 0.05 + (k / 46) * 3.6 + 0.05 * Math.abs(rnd());
+    const f0 = 640 + 900 * Math.abs(rnd());
+    const g = 0.1 + 0.16 * Math.abs(rnd());
+    const pan = rnd() * 0.7;
+    let ph = 0;
+    for (let i = 0; i < 0.06 * SR; i++) {
+      const u = i / SR;
+      ph += (2 * Math.PI * f0 * (1 + 7 * u)) / SR;
+      const y = Math.sin(ph) * Math.exp(-u / 0.012) * g;
+      const q = Math.floor(t0 * SR) + i;
+      if (q >= N) break;
+      L[q] += y * (1 - pan);
+      R[q] += y * (1 + pan);
+    }
+  }
+  write('rain', L, R, -8);
+}
+
+// ── knock: three, not too loud: he was well brought up ──
+{
+  const x = new Float32Array(Math.floor(1.1 * SR));
+  [[0, 0.85], [0.2, 0.7], [0.42, 1]].forEach(([at, g]) => {
+    thud(x, 0.02 + at, 0.8 * g, 165);
+    click(x, 0.02 + at, 0.5 * g, 1250);
+  });
+  write('knock', room(x, 0.5), undefined, -6);
+}
+
+// ── plane: far too high to be loud ──
+{
+  const LEN = 7;
+  const N = Math.floor(LEN * SR);
+  const L = new Float32Array(N);
+  const R = new Float32Array(N);
+  const [a, b, c] = [svf(), svf(), svf()];
+  let ph = 0;
+  for (let i = 0; i < N; i++) {
+    const t = i / SR;
+    const u = t / LEN;
+    const near = Math.sin(Math.PI * u) ** 1.7;
+    const n = rnd();
+    // It drops as it goes over.
+    const f = 1.12 - 0.24 / (1 + Math.exp(-(u - 0.5) * 9));
+    ph += (118 * f) / SR;
+    const y = (a(n, 210 * f, 0.6).band * 1.3 + b(n, 560 * f, 0.7).band * 0.3 + 0.05 * Math.sin(2 * Math.PI * ph) + c(n, 1500 * f, 0.4).band * 0.05 * near) * near * (0.86 + 0.14 * Math.sin(2 * Math.PI * 0.9 * t));
+    const pan = 0.6 - 1.2 * u;
+    L[i] = y * (1 - pan);
+    R[i] = y * (1 + pan);
+  }
+  write('plane', L, R, -9);
+}
+
+// ── shutter: it has been oiled; it folds back against the wall ──
+{
+  const x = new Float32Array(Math.floor(1.2 * SR));
+  const f = svf();
+  let ph = 0;
+  for (let i = 0; i < 0.6 * SR; i++) {
+    const t = i / SR;
+    ph += (74 + 60 * t + 10 * Math.sin(2 * Math.PI * 3 * t)) / SR;
+    const stick = 2 * (ph % 1) - 1;
+    x[i] += f(stick, 760 + 500 * t, 0.12).band * 0.05 * Math.sin((Math.PI * t) / 0.6) ** 2;
+  }
+  thud(x, 0.62, 0.55, 120);
+  thud(x, 0.74, 0.2, 130);
+  write('shutter', room(x, 0.35), undefined, -9);
 }

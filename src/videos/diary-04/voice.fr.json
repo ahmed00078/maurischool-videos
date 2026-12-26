@@ -1,0 +1,361 @@
+{
+ "comment": "Written by scripts/diary/lay-voice.mjs from script.json and public/diary-04/voice/fr/. Do not edit.",
+ "scenes": {
+  "hook": {
+   "beats": 20,
+   "marks": {
+    "stuck": 0.2,
+    "stuck.end": 6.08,
+    "since": 7.28,
+    "since.end": 11.9,
+    "why": 13.3,
+    "why.end": 18.06
+   },
+   "lines": [
+    {
+     "src": "diary-04/voice/fr/hook-stuck.wav",
+     "offsetSeconds": 0.06,
+     "speech": [
+      0.1,
+      3.04
+     ]
+    },
+    {
+     "src": "diary-04/voice/fr/hook-since.wav",
+     "offsetSeconds": 3.6,
+     "speech": [
+      3.64,
+      5.95
+     ]
+    },
+    {
+     "src": "diary-04/voice/fr/hook-why.wav",
+     "offsetSeconds": 6.61,
+     "speech": [
+      6.65,
+      9.03
+     ]
+    }
+   ]
+  },
+  "rule": {
+   "beats": 27,
+   "marks": {
+    "window": 2.4,
+    "window.end": 5.9,
+    "itis": 6.8,
+    "itis.end": 8.76,
+    "heat": 9.76,
+    "heat.end": 11.34,
+    "sand": 12.84,
+    "sand.end": 14.36,
+    "rain": 15.86,
+    "rain.end": 17.1,
+    "again": 18.9,
+    "again.end": 20.18,
+    "three": 21.48,
+    "three.end": 24.78
+   },
+   "lines": [
+    {
+     "src": "diary-04/voice/fr/rule-window.wav",
+     "offsetSeconds": 1.16,
+     "speech": [
+      1.2,
+      2.95
+     ]
+    },
+    {
+     "src": "diary-04/voice/fr/rule-itis.wav",
+     "offsetSeconds": 3.36,
+     "speech": [
+      3.4,
+      4.38
+     ]
+    },
+    {
+     "src": "diary-04/voice/fr/rule-heat.wav",
+     "offsetSeconds": 4.84,
+     "speech": [
+      4.88,
+      5.67
+     ]
+    },
+    {
+     "src": "diary-04/voice/fr/rule-sand.wav",
+     "offsetSeconds": 6.38,
+     "speech": [
+      6.42,
+      7.18
+     ]
+    },
+    {
+     "src": "diary-04/voice/fr/rule-rain.wav",
+     "offsetSeconds": 7.89,
+     "speech": [
+      7.93,
+      8.55
+     ]
+    },
+    {
+     "src": "diary-04/voice/fr/rule-again.wav",
+     "offsetSeconds": 9.41,
+     "speech": [
+      9.45,
+      10.09
+     ]
+    },
+    {
+     "src": "diary-04/voice/fr/rule-three.wav",
+     "offsetSeconds": 10.7,
+     "speech": [
+      10.74,
+      12.39
+     ]
+    }
+   ]
+  },
+  "visitor": {
+   "beats": 37,
+   "marks": {
+    "sir": 6.4,
+    "sir.end": 8.36,
+    "forgot": 9.56,
+    "forgot.end": 13.5,
+    "third": 17.7,
+    "third.end": 24.52,
+    "names": 25.82,
+    "names.end": 31.84
+   },
+   "lines": [
+    {
+     "src": "diary-04/voice/fr/visitor-sir.wav",
+     "offsetSeconds": 3.16,
+     "speech": [
+      3.2,
+      4.18
+     ]
+    },
+    {
+     "src": "diary-04/voice/fr/visitor-forgot.wav",
+     "offsetSeconds": 4.74,
+     "speech": [
+      4.78,
+      6.75
+     ]
+    },
+    {
+     "src": "diary-04/voice/fr/visitor-third.wav",
+     "offsetSeconds": 8.81,
+     "speech": [
+      8.85,
+      12.26
+     ]
+    },
+    {
+     "src": "diary-04/voice/fr/visitor-names.wav",
+     "offsetSeconds": 12.87,
+     "speech": [
+      12.91,
+      15.92
+     ]
+    }
+   ]
+  },
+  "past": {
+   "beats": 36,
+   "marks": {
+    "board": 4.2,
+    "board.end": 6.24,
+    "board2": 9.64,
+    "board2.end": 10.96,
+    "sky": 14.36,
+    "sky.end": 17.86,
+    "rose": 19.66,
+    "rose.end": 24.5
+   },
+   "lines": [
+    {
+     "src": "diary-04/voice/fr/past-board.wav",
+     "offsetSeconds": 2.06,
+     "speech": [
+      2.1,
+      3.12
+     ]
+    },
+    {
+     "src": "diary-04/voice/fr/past-board2.wav",
+     "offsetSeconds": 4.78,
+     "speech": [
+      4.82,
+      5.48
+     ]
+    },
+    {
+     "src": "diary-04/voice/fr/past-sky.wav",
+     "offsetSeconds": 7.14,
+     "speech": [
+      7.18,
+      8.93
+     ]
+    },
+    {
+     "src": "diary-04/voice/fr/past-rose.wav",
+     "offsetSeconds": 9.79,
+     "speech": [
+      9.83,
+      12.25
+     ]
+    }
+   ]
+  },
+  "today": {
+   "beats": 20,
+   "marks": {
+    "said": 1.6,
+    "said.end": 7.12,
+    "mind": 8.72,
+    "mind.end": 10.58,
+    "sir": 12.58,
+    "sir.end": 13.72,
+    "was": 14.62,
+    "was.end": 15.86
+   },
+   "lines": [
+    {
+     "src": "diary-04/voice/fr/today-said.wav",
+     "offsetSeconds": 0.76,
+     "speech": [
+      0.8,
+      3.56
+     ]
+    },
+    {
+     "src": "diary-04/voice/fr/today-mind.wav",
+     "offsetSeconds": 4.32,
+     "speech": [
+      4.36,
+      5.29
+     ]
+    },
+    {
+     "src": "diary-04/voice/fr/today-sir.wav",
+     "offsetSeconds": 6.26,
+     "speech": [
+      6.29,
+      6.86
+     ]
+    },
+    {
+     "src": "diary-04/voice/fr/today-was.wav",
+     "offsetSeconds": 7.27,
+     "speech": [
+      7.31,
+      7.93
+     ]
+    }
+   ]
+  },
+  "turn": {
+   "beats": 28,
+   "marks": {
+    "poor": 5.6,
+    "poor.end": 9.98,
+    "never": 20.98,
+    "never.end": 24.24
+   },
+   "lines": [
+    {
+     "src": "diary-04/voice/fr/turn-poor.wav",
+     "offsetSeconds": 2.76,
+     "speech": [
+      2.8,
+      4.99
+     ]
+    },
+    {
+     "src": "diary-04/voice/fr/turn-never.wav",
+     "offsetSeconds": 10.45,
+     "speech": [
+      10.49,
+      12.12
+     ]
+    }
+   ]
+  },
+  "answer": {
+   "beats": 28,
+   "marks": {
+    "leave": 7,
+    "leave.end": 9.66,
+    "others": 17.66,
+    "others.end": 20.1
+   },
+   "lines": [
+    {
+     "src": "diary-04/voice/fr/answer-leave.wav",
+     "offsetSeconds": 3.46,
+     "speech": [
+      3.5,
+      4.83
+     ]
+    },
+    {
+     "src": "diary-04/voice/fr/answer-others.wav",
+     "offsetSeconds": 8.79,
+     "speech": [
+      8.83,
+      10.05
+     ]
+    }
+   ]
+  },
+  "diary": {
+   "beats": 26,
+   "marks": {
+    "pilot": 1.2,
+    "pilot.end": 6.34,
+    "verdict": 7.54,
+    "verdict.end": 8.6,
+    "changed": 11.2,
+    "changed.end": 13.84,
+    "ps": 17.44,
+    "ps.end": 23.12
+   },
+   "lines": [
+    {
+     "src": "diary-04/voice/fr/diary-pilot.wav",
+     "offsetSeconds": 0.56,
+     "speech": [
+      0.6,
+      3.17
+     ]
+    },
+    {
+     "src": "diary-04/voice/fr/diary-verdict.wav",
+     "offsetSeconds": 3.73,
+     "speech": [
+      3.77,
+      4.3
+     ]
+    },
+    {
+     "src": "diary-04/voice/fr/diary-changed.wav",
+     "offsetSeconds": 5.56,
+     "speech": [
+      5.6,
+      6.92
+     ]
+    },
+    {
+     "src": "diary-04/voice/fr/diary-ps.wav",
+     "offsetSeconds": 8.68,
+     "speech": [
+      8.72,
+      11.56
+     ]
+    }
+   ]
+  }
+ }
+}

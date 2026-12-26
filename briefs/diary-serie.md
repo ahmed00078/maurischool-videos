@@ -2,7 +2,7 @@
 
 يوميات الأستاذة فاطمتو
 
-Five episodes of 1½ to 2 minutes, told by Mme Fatimetou reading her own diary. Episodes 1 to 3 are built on their scripts, in French and Arabic, with a temporary computer voice. Episodes 4 and 5 are complete scripts, one tab each.
+Five episodes of 1½ to 2 minutes, told by Mme Fatimetou reading her own diary. Episodes 1 to 4 are built on their scripts, in French and Arabic, with a temporary computer voice. Episode 5 is a complete script.
 
 The Arabic is simple standard Arabic, there to hold the place: rewrite it directly in these tabs in Hassaniya, the way people really say it.
 
@@ -13,7 +13,7 @@ The Arabic is simple standard Arabic, there to hold the place: rewrite it direct
 | 1. Les bavards · أسماء المشاغبين | Ne donnez jamais la craie à Amadou. | Laugh, then warm | 14 January |
 | 2. Quelle page ? · أي صفحة؟ | J’ai dit : « Page 42. » | Pure laugh, fast | 21 January |
 | 3. L’excuse n° 17 · العذر رقم 17 | Sidi a une excuse pour tout. Je les numérote. | Laugh, then a lump in the throat, then laugh | 28 January |
-| 4. La fenêtre · النافذة | Depuis 1998, M. Brahim dit que cette fenêtre est coincée. | The one that makes you cry | 4 February |
+| 4. La fenêtre · النافذة | M. Brahim dit que cette fenêtre est coincée. Depuis 1998. | The one that makes you cry | 4 February |
 | 5. Pourquoi pas 15 ? · ولماذا ليس 15؟ | Un papa est venu à l’école chercher un point. | Laugh, then hug | 11 February |
 
 Dates are Thursdays in 2027. Ramadan starts around 8 February, so the last two may swap. Have three episodes finished before the first is posted.
@@ -610,7 +610,9 @@ Her diary: « 1 bis : vérifié. » and a drawing of the goat. The page turns on
 
 Since 1998, M. Brahim has said this window is stuck. A pilot comes back to sit in the third place, by the window, and we understand why it was never closed.
 
-**Feeling:** The one that makes you cry. **It should bring:** shares: thank a teacher. **Length:** about 1 min 45. **Planned:** 4 February 2027. **Status:** script ready.
+**Feeling:** The one that makes you cry. **It should bring:** shares: thank a teacher. **Length:** 1 min 51 in French, 1 min 56 in Arabic. **Planned:** 4 February 2027. **Status:** built with a guide voice (`src/videos/diary-04`), waiting for the recordings.
+
+**What building it added.** The answer is in the picture from the first frame: M. Brahim’s hand lies on the shutter in the wind, the heat and the rain, and while three directors push. Nobody notices it, and a second viewing is worth it. His hand leaves it for the first time when his eyes are on the pilot, and it is when both his hands are busy with his glasses that one finger is enough to close it. The pilot helps him open it again, one shutter each. Coumba ends the lesson with the pilot’s cap on her head.
 
 **Why it works.** A small running joke (“it is stuck”) becomes the secret of a whole career. One finger proves it, and nobody has to explain.
 
@@ -618,24 +620,25 @@ Since 1998, M. Brahim has said this window is stuck. A pilot comes back to sit i
 
 | Français | العربية |
 | --- | --- |
-| Depuis 1998, il dit qu’elle est coincée. | منذ 1998 وهو يقول إنها عالقة. |
+| M. Brahim dit que cette fenêtre est coincée. | الأستاذ إبراهيم يقول إن هذه النافذة عالقة. |
 
 ### Script
 
 #### 0:00 Hook
 
-Frame 0: sand and copybook pages flying through a classroom. In the middle of it, perfectly calm, M. Brahim, his register under his arm, in front of a wide open window.
+Frame 0: sand and copybook pages flying through a classroom. In the middle of it, perfectly calm, M. Brahim, his register under his arm, one hand on the shutter of a wide open window. A page lands flat on his register; he looks at it, and leaves it there.
 
 **Sound:** Wind; one low string.
 
 | Who | Français | العربية |
 | --- | --- | --- |
-| Narrator | Depuis 1998, M. Brahim dit que cette fenêtre est coincée. | منذ 1998، يقول الأستاذ إبراهيم إن هذه النافذة عالقة. |
+| Narrator | M. Brahim dit que cette fenêtre est coincée. | الأستاذ إبراهيم يقول إن هذه النافذة عالقة. |
+| Narrator | Depuis 1998. | منذ 1998. |
 | Narrator | Personne ne lui a jamais demandé pourquoi. | ولم يسأله أحد: لماذا؟ |
 
-#### 0:08 The rule
+#### 0:10 The rule
 
-Three short pictures, the same frame: the heat (everyone fans themselves), the sand (a small dune on a desk), the rain (schoolbags on heads). Each time the head puts his face round the door.
+Three short pictures, the same frame: the heat (everyone fans themselves), the sand (a small dune on a desk), the rain (schoolbags on heads). Each time the head puts his face round the door, the last time under an umbrella. Then the three directors, one after the other, pushing with all their weight, while M. Brahim goes from black hair to white beside them.
 
 **Sound:** The tune, a little lame, three times.
 
@@ -645,9 +648,9 @@ Three short pictures, the same frame: the heat (everyone fans themselves), the s
 | M. Brahim | Elle est coincée. | إنها عالقة. |
 | Narrator | La chaleur. Le sable. La pluie. | الحر. والرمل. والمطر. |
 | M. Brahim | Coincée. | عالقة. |
-| Narrator | Trois directeurs ont essayé. | حاول ثلاثة مديرين. |
+| Narrator | Trois directeurs ont essayé. | ثلاثة مديرين حاولوا. |
 
-#### 0:21 The visitor
+#### 0:23 The visitor
 
 A knock. A man in a pilot’s uniform, his cap in his hands like a pupil who is late. The class stops breathing. M. Brahim does not open his register. He pushes his glasses up.
 
@@ -659,9 +662,9 @@ A knock. A man in a pilot’s uniform, his cap in his hands like a pupil who is 
 | M. Brahim | Troisième place. Près de la fenêtre. | المقعد الثالث. قرب النافذة. |
 | Narrator | Il oublie les prénoms. Jamais les places. | ينسى الأسماء. ولا ينسى المقاعد. |
 
-#### 0:35 1998
+#### 0:42 1998
 
-The same room, faded colours; his beard is black. A small boy in the third place looks out of the window. The shadow of a plane slides over the desks. M. Brahim gets up and puts his hand on the shutter. He looks at the boy. He looks at the sky. The hand does not move. Cut.
+The same room, faded colours; his beard is black. A small boy in the third place looks out of the window. The shadow of a plane slides over the desks. M. Brahim walks to the window and puts his hand on the shutter. He looks at the boy. He looks at the sky. The hand does not move. Cut.
 
 **Sound:** A plane, far away.
 
@@ -672,7 +675,7 @@ The same room, faded colours; his beard is black. A small boy in the third place
 | M. Brahim | Le ciel n’est pas au programme. | السماء ليست في المقرر. |
 | Narrator | Ce jour-là, il s’est levé pour la fermer. | ذلك اليوم، قام ليغلقها. |
 
-#### 0:51 Today
+#### 1:00 Today
 
 The two men, face to face. The pilot smiles.
 
@@ -684,20 +687,20 @@ The two men, face to face. The pilot smiles.
 | M. Brahim | Je me souviens. | أذكر ذلك. |
 | The pilot | Monsieur… il y était. | يا أستاذ… كانت فيه. |
 
-#### 1:04 The turn
+#### 1:10 The turn
 
-The pilot sits in the third place, his knees too high. The head, helpful, leans on the shutter with one finger. It closes. Without a sound. Every head turns to M. Brahim, who cleans his glasses.
+The pilot sits in the third place, his knees too high. The head, helpful, puts one finger on the shutter. It closes, as easily as that, and the other one follows. The room is dark. Every head turns to M. Brahim, who cleans his glasses.
 
-**Sound:** Four seconds of real silence before the voice.
+**Sound:** Two soft knocks of wood, then four seconds of real silence before the voice.
 
 | Who | Français | العربية |
 | --- | --- | --- |
 | The head | Cette pauvre fenêtre, coincée depuis… | هذه النافذة المسكينة، عالقة منذ… |
 | Narrator | Elle n’a jamais été coincée. | لم تكن عالقة يوما. |
 
-#### 1:16 The answer
+#### 1:24 The answer
 
-He gets up and opens it again. The light comes back over the desks. The camera goes down to the row: next to the pilot, Coumba is not listening. She is looking at the sky. M. Brahim has seen her. He says nothing, and goes on with the lesson.
+He and the pilot open it again, one shutter each. The light comes back over the desks. The camera goes down to the row: next to the pilot, Coumba, his cap on her head, is not listening. She is looking at the sky. M. Brahim has seen her. He smiles, and looks at the sky too.
 
 **Sound:** The tune, whole at last, very softly.
 
@@ -706,9 +709,9 @@ He gets up and opens it again. The light comes back over the desks. The camera g
 | M. Brahim | Laissez-la ouverte. | اتركوها مفتوحة. |
 | M. Brahim | Il y en aura d’autres. | سيأتي غيره. |
 
-#### 1:29 The page
+#### 1:38 The page
 
-Her diary. The red pen begins the usual verdict… and stops. For the first time, it changes. Drawing: a window, a small plane.
+Her diary. The red pen begins the usual verdict… and stops. For the first time, it changes. Drawing: a window, a small plane. The page turns onto the storm.
 
 **Sound:** Harp; no comic note.
 

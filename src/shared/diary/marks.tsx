@@ -59,21 +59,21 @@ export const DiaryTag: React.FC<{ out?: number }> = ({ out }) => {
   );
 };
 
-/** One line of handwriting appearing in the reading direction, the pen riding its end. */
-export const InkLine: React.FC<{ text: string; at: number; dur: number; size: number; color: string; next?: number }> = ({ text, at, dur, size, color, next = Infinity }) => {
+/** One line of handwriting appearing in the reading direction, the pen riding its end. `waits`: it stays there, not sure, until `next`. */
+export const InkLine: React.FC<{ text: string; at: number; dur: number; size: number; color: string; next?: number; waits?: boolean }> = ({ text, at, dur, size, color, next = Infinity, waits }) => {
   const frame = useCurrentFrame();
   const { lang, rtl } = useLang();
   const p = interpolate(frame, [at, at + dur], [0, 1], clamp);
   const edge = -4 + p * 108;
   const mask = `linear-gradient(${rtl ? 'to left' : 'to right'}, #000 ${edge - 3}%, transparent ${edge + 2}%)`;
   // The pen lingers a moment at the end of the line, then lifts; at `next` it is already on another one.
-  const lift = tween(frame, [at + dur + 2, at + dur + 8]);
+  const lift = waits ? 0.32 * tween(frame, [at + dur + 6, at + dur + 20]) : tween(frame, [at + dur + 2, at + dur + 8]);
   const hop = Math.sin(frame * 1.5) * 5;
   return (
     <div style={{ position: 'relative', display: 'inline-block', whiteSpace: 'nowrap', opacity: frame < at ? 0 : 1 }}>
       <div style={{ padding: '0.5em 0.14em', margin: '-0.5em -0.14em', fontFamily: chalkFont(lang), fontWeight: 700, fontSize: size, lineHeight: '100px', color, maskImage: mask, WebkitMaskImage: mask }}>{text}</div>
       {lift < 1 && frame < next ? (
-        <svg width="10" height="10" style={{ position: 'absolute', overflow: 'visible', top: 62 + (p < 1 ? hop : 0) - lift * 60, [rtl ? 'right' : 'left']: `${Math.min(100, Math.max(0, edge))}%`, opacity: 1 - lift }}>
+        <svg width="10" height="10" style={{ position: 'absolute', overflow: 'visible', top: 62 + (p < 1 ? hop : 0) - lift * 60, [rtl ? 'right' : 'left']: `${Math.min(100, Math.max(0, edge))}%`, opacity: waits ? 1 : 1 - lift }}>
           <g transform={rtl ? 'translate(10 0) scale(-1 1)' : undefined}>
             <g transform="rotate(-52)">
               <path d="M 0 0 L 34 -13 L 34 13 Z" fill="#f4d9b8" />
@@ -134,19 +134,22 @@ export type DiaryLine = { text: Bi; at: number; dur: number };
 export const DiaryPage: React.FC<{
   at: number;
   lines: DiaryLine[];
-  verdict: { at: number; dur: number };
+  /** The series' own, unless the day was not like the others: then `words`, the usual beginning, and what comes after it on the next line. */
+  verdict: { at: number; dur: number; words?: [DiaryLine, DiaryLine] };
   logo: number;
-  /** What she adds under the verdict: it leads back to the first line of the film. */
-  ps?: DiaryLine;
+  /** What she adds under the verdict, on one line or two: it leads back to the first line of the film. */
+  ps?: DiaryLine | DiaryLine[];
   /** A small ink drawing at the foot of the page: SVG paths in a 740 × 350 box, drawn one after the other. */
   sketch?: { at: number; dur: number; strokes: string[] };
   /** A few words in red beside the drawing, from its end. */
   note?: Bi;
-}> = ({ at, lines, verdict, logo, ps, sketch, note }) => {
+}> = ({ at, lines, verdict, logo, ps: after, sketch, note }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const bi = useBi();
   const { dir, rtl, font } = useLang();
+  const ps = after === undefined ? [] : Array.isArray(after) ? after : [after];
+  const red: DiaryLine[] = verdict.words ?? [{ text: SERIES.verdict, at: verdict.at, dur: verdict.dur }];
   const p = spring({ frame: frame - at, fps, config: { damping: 17, stiffness: 120 } });
   const l = spring({ frame: frame - logo, fps, config: { damping: 15, stiffness: 150 } });
   const PAGE = { x: 84, y: 300, w: 912, h: 1000 };
@@ -164,7 +167,7 @@ export const DiaryPage: React.FC<{
         <svg width="1080" height="1920" style={{ position: 'absolute', inset: 0, overflow: 'visible' }}>
           <g transform={rtl ? 'translate(1080 0) scale(-1 1)' : undefined}>
             <PageArt {...PAGE} />
-            {sketch ? <g transform={ps ? `translate(${(PAGE.x + 134) * 0.22 + 60} ${(PAGE.y + 716) - (PAGE.y + 632) * 0.76}) scale(0.76)` : undefined}><Sketch {...sketch} x={PAGE.x + 134} y={PAGE.y + 632} /></g> : null}
+            {sketch ? <g transform={ps.length ? `translate(${(PAGE.x + 134) * 0.22 + 60} ${(PAGE.y + 716) - (PAGE.y + 632) * 0.76}) scale(0.76)` : undefined}><Sketch {...sketch} x={PAGE.x + 134} y={PAGE.y + 632} /></g> : null}
           </g>
         </svg>
         <div dir={dir} style={{ position: 'absolute', top: PAGE.y + (rtl ? 88 : 96), left: rtl ? PAGE.x + 30 : PAGE.x + 136, right: rtl ? 1080 - PAGE.x - PAGE.w + 136 : 1080 - PAGE.x - PAGE.w + 20 }}>
@@ -173,14 +176,16 @@ export const DiaryPage: React.FC<{
               <InkLine text={bi(line.text)} at={line.at} dur={line.dur} next={lines[i + 1]?.at ?? verdict.at} size={rtl ? 70 : 78} color={PENS.blue} />
             </div>
           ))}
-          <div style={{ height: 100, marginTop: 100 }}>
-            <InkLine text={bi(SERIES.verdict)} at={verdict.at} dur={verdict.dur} size={rtl ? 104 : 76} color={PENS.red} />
-          </div>
-          {ps ? (
-            <div style={{ height: 100 }}>
-              <InkLine text={bi(ps.text)} at={ps.at} dur={ps.dur} size={rtl ? 56 : 58} color={PENS.blue} />
+          {red.map((line, i) => (
+            <div key={i} style={{ height: 100, marginTop: i === 0 && red.length === 1 ? 100 : 0 }}>
+              <InkLine text={bi(line.text)} at={line.at} dur={line.dur} next={red[i + 1]?.at} waits={i < red.length - 1} size={rtl ? (red.length > 1 ? 92 : 104) : red.length > 1 ? 88 : 76} color={PENS.red} />
             </div>
-          ) : null}
+          ))}
+          {ps.map((line, i) => (
+            <div key={i} style={{ height: 100 }}>
+              <InkLine text={bi(line.text)} at={line.at} dur={line.dur} next={ps[i + 1]?.at} size={rtl ? 56 : 58} color={PENS.blue} />
+            </div>
+          ))}
         </div>
         {sketch && note ? (
           <div dir={dir} style={{ position: 'absolute', top: PAGE.y + 868, insetInlineStart: PAGE.x + 468, rotate: rtl ? '4deg' : '-4deg' }}>
@@ -203,9 +208,13 @@ export const DiaryPage: React.FC<{
       {lines.map((line, i) => (
         <Sfx key={i} at={line.at} name="chalk" volume={0.12} rate={1.3} length={line.dur} />
       ))}
-      {ps ? <Sfx at={ps.at} name="chalk" volume={0.12} rate={1.3} length={ps.dur} /> : null}
+      {ps.map((line, i) => (
+        <Sfx key={i} at={line.at} name="chalk" volume={0.12} rate={1.3} length={line.dur} />
+      ))}
       {sketch ? <Sfx at={sketch.at} name="chalk" volume={0.1} rate={1.4} length={sketch.dur} /> : null}
-      <Sfx at={verdict.at} name="chalk" volume={0.16} rate={1.15} length={verdict.dur} />
+      {red.map((line, i) => (
+        <Sfx key={i} at={line.at} name="chalk" volume={0.16} rate={1.15} length={line.dur} />
+      ))}
     </AbsoluteFill>
   );
 };

@@ -136,3 +136,32 @@ export const handbag = (color: string): Prop => ({ level }) => ({
     </g>
   ),
 });
+
+/** A pilot's cap, off its head: seen from in front, its middle at 0,0. */
+export const PilotCap: React.FC = () => (
+  <g strokeLinejoin="round">
+    <path d="M -74 4 C -104 -34 -66 -62 0 -62 C 66 -62 104 -34 74 4 Z" fill="#f7f6f1" stroke="#5d6478" strokeWidth="3" />
+    <path d="M -72 -34 Q -30 -54 34 -54" fill="none" stroke="#ffffff" strokeWidth="7" strokeLinecap="round" />
+    <path d="M -76 -12 Q 0 -32 76 -12 L 74 14 Q 0 -6 -74 14 Z" fill="#18223f" stroke="#0b1226" strokeWidth="2.6" />
+    <path d="M -60 9 Q 0 -8 60 9 Q 46 34 0 35 Q -46 34 -60 9 Z" fill="#121a33" stroke="#080d1c" strokeWidth="2.6" />
+    <path d="M -40 24 Q 0 32 40 24" fill="none" stroke="#e6b84a" strokeWidth="4" strokeLinecap="round" />
+    <g transform="translate(0 -24)"><path d="M 0 0 L -27 -9 L -20 3 L -7 7 Z M 0 0 L 27 -9 L 20 3 L 7 7 Z" fill="#e6b84a" stroke="#7d5a14" strokeWidth="1.8" /><circle r="8.5" fill="#e6b84a" stroke="#7d5a14" strokeWidth="2" /></g>
+  </g>
+);
+/** The same in a hand, held by its rim. `dx` and `dy` place it about the grip. */
+export const pilotCap = (dx = 0, dy = -6): Prop => ({ level }) => ({ behind: <g transform={level}><g transform={`translate(${dx} ${dy}) scale(0.86)`}><PilotCap /></g></g> });
+
+/** Round glasses, off the nose, held by one arm. */
+export const spectacles: Prop = ({ level }) => ({
+  over: (
+    <g transform={level}>
+      <g transform="translate(14 -22) rotate(-8) scale(1.3)" fill="none" stroke="#3a2a22" strokeWidth="4.4" strokeLinecap="round">
+        <path d="M -20 0 L -34 16 M 72 0 L 80 14" />
+        <circle cx="0" cy="0" r="20" fill="#eaf6fb" fillOpacity="0.75" />
+        <circle cx="52" cy="0" r="20" fill="#eaf6fb" fillOpacity="0.75" />
+        <path d="M 20 -4 Q 26 -11 32 -4" />
+        <path d="M -8 -9 l 9 -4 M 44 -9 l 9 -4" stroke="#ffffff" strokeWidth="4" />
+      </g>
+    </g>
+  ),
+});

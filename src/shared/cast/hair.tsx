@@ -332,6 +332,15 @@ export const tuft = (color: string): HeadPart => (v, s) => {
   return <g>{[lock(-13, 26, 9, -16, 0), lock(12, 30, 9, 20, 1), lock(0, 44, 11, 7, 2)]}</g>;
 };
 
+/** One lock at the front that goes its own way whatever the comb says, up and over to one side. */
+export const lick = (color: string, k = 1): HeadPart => (v, s) => {
+  const { top } = v.look;
+  const x = -v.yaw * 8 - 8;
+  const y = -top;
+  const [sx, sy] = [s.x * 0.45, s.y * 0.2];
+  return <path d={ribbon([[x - 16, y + 24], [x - 10, y + 2], [x + 6 * k + sx * 0.4, y - 17 * k + sy * 0.5], [x + 30 * k + sx * 0.8, y - 20 * k + sy], [x + 46 * k + sx, y - 8 * k + sy]], [15 * k, 14 * k, 11 * k, 7 * k, 0.5])} fill={color} stroke={blend(color, '#0c0608', 0.45)} strokeWidth="2.2" strokeLinejoin="round" />;
+};
+
 /** Plaits with coloured beads: they hang from the hairline and swing with the head. */
 export const plaits = (o: { color: string; beads: string[]; len?: number }): { back: HeadPart; over: HeadPart } => {
   const { color, beads, len = 118 } = o;

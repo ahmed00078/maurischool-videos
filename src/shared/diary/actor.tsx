@@ -3,7 +3,7 @@ import { EXTRAS } from '../cast/extras';
 import { Figure, FigureProps, Person } from '../cast/figure';
 import type { Play } from '../cast/moves';
 import { CAST, Who } from '../cast/people';
-import { Build, HAND, mixPose, Pose, reach, Side, sgn, solve, V2 } from '../cast/rig';
+import { Build, HAND, mixPose, Pose, reach, reachArm, reachNear, Side, sgn, solve, V2 } from '../cast/rig';
 import { useLang } from '../lang';
 
 /**
@@ -14,9 +14,9 @@ import { useLang } from '../lang';
  * the staging round while the person keeps their own left and right.
  */
 
-/** Somebody by name, or one of the class's background pupils by number. */
-export type Role = Who | number;
-export const personOf = (who: Role): Person => (typeof who === 'number' ? EXTRAS[who] : CAST[who].person);
+/** Somebody by name, one of the class's background pupils by number, or a person drawn for one episode (cast/guests.tsx). */
+export type Role = Who | number | Person;
+export const personOf = (who: Role): Person => (typeof who === 'object' ? who : typeof who === 'number' ? EXTRAS[who] : CAST[who].person);
 
 export type ActorProps = Omit<FigureProps, 'who' | 'mirrored'> & { who: Role; at: V2; s: number; opacity?: number };
 export const Actor: React.FC<ActorProps> = ({ who, at: [x, y], s, opacity, ...figure }) => {
@@ -51,6 +51,21 @@ export const chalkAt = (b: Build, p: Pose, s: Side, tip: V2, k = 1): Pose => {
   const r = reach(b, d * (tip[0] - S[0]) - gx, tip[1] - S[1] + gy, 1);
   const w = ((AIM - (r.a + r.b) + 540) % 360) - 180;
   return mixPose(p, { [`a${s}`]: r.a + d * 0.6 * p.lean, [`b${s}`]: r.b, [`u${s}`]: 1, [`k${s}`]: 1, [`w${s}`]: w, [`flip${s}`]: 1, [`h${s}`]: HAND.pinch, [`sh${s}`]: 7 } as Partial<Pose>, Math.min(1, k));
+};
+
+/**
+ * A pose with the wrist of hand `s` at `target` (from the feet, in the
+ * figure's units), `k` of the way there from what the arm was doing. `flex` is
+ * which way the elbow gives when the arm is stretched.
+ */
+export const wristAt = (b: Build, p: Pose, s: Side, target: V2, o: { k?: number; flex?: 1 | -1; h?: number[]; w?: number; flip?: number; out?: number } = {}): Pose => {
+  const { k = 1, flex = -1, h = HAND.flat, w = 0, flip = 1, out = 24 } = o;
+  if (k <= 0) return p;
+  const d = sgn(s);
+  const S = solve(b, p).S[s];
+  const [x, y] = [d * (target[0] - S[0]), target[1] - S[1]];
+  const r = (Math.hypot(x, y) > 0.66 * (b.upper + b.fore) ? reachArm(b, s, x, y, flex) : reachNear(b, s, x, y, out, 1, flex > 0)) as Record<string, number>;
+  return mixPose(p, { ...r, [`a${s}`]: r[`a${s}`] + d * 0.6 * p.lean, [`w${s}`]: w, [`h${s}`]: h, [`flip${s}`]: flip } as Partial<Pose>, Math.min(1, k));
 };
 
 /** A play carried on by another: `add` changes the pose of each frame. */
